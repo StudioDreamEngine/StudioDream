@@ -105,7 +105,7 @@ function ViewportManager.RenderViewport3D(Viewport, Buffer)
             Runtime.Backend3D.PresentAdorns()
 
             for i,v in pairs(Viewport.RenderContainer.Lights) do
-                --Dream:addLight(v)
+                Dream:addLight(v)
             end
 
             local Camera = Viewport:GetCamera()

@@ -73,7 +73,7 @@ function Sky:SetSunBrightness(Number)
 end
 
 function Sky:UpdateValues()
-    if self.Parent:IsA("Lighting") then
+    if self.Parent and self.Parent:IsA("Lighting") then
         SkyRenderer.Time = self.Time
         SkyRenderer.Latitude = self.Latitude
         SkyRenderer.MoonBrightness = self.MoonBrightness

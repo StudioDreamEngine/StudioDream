@@ -27,6 +27,9 @@ function Environment:new()
     self.Objects = {}
     self.Lights = {}
 
+    self.PhysicsWorld = Jolt.NewPhysicsWorld()
+    self.PhysicsWorld.SetGravity(self.Gravity)
+
     --self.PhysicsWorld = Bullet.btDiscreteDynamicsWorld(dispatcher, overlappingPairCache, solver, collisionConfiguration)
     --self.PhysicsWorld:setGravity(self.Gravity:ToBullet())
 

@@ -46,7 +46,7 @@ return function ()
 
     -- Load the second stage of globals
     return function()
-        local Jolt = require("Shared.Packages.JoltPhys")
+        Jolt = require("Shared.Packages.JoltPhys")
         Jolt.Init()
     end
 end
