@@ -11,6 +11,8 @@ local Classes = {}
 Things.API = {}
 Things.ClassDump = {} -- Copy of classes for stuff such as IsA
 
+Things.Benchmarks = {}
+
 Things.TreeChanged = Signal:New("HierachyChanged")
 
 local Templates
@@ -36,6 +38,18 @@ end
 
 function Things.GetTemplates()
     return Templates
+end
+
+function Things.AddBenchmark(Name, Value)
+    if (not Things.Benchmarks[Name]) then
+        Things.Benchmarks[Name] = 0
+    end
+
+    Things.Benchmarks[Name] = Things.Benchmarks[Name] + Value
+end
+
+function Things.GetBenchmark(Name)
+    return Things.Benchmarks[Name] or 0
 end
 
 function Things.CreateApiDump()
@@ -286,6 +300,7 @@ function Things.UpdatePass(Name, dt, Function)
 end
 
 function Things.Update(dt)
+    Things.Benchmarks = {}
     Invalidated = 0
 
     Profiler.Start("Things - Update")

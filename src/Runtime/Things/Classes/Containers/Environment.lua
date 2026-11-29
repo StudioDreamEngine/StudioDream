@@ -127,6 +127,7 @@ function Environment:Update(dt)
     Environment.super.Update(self, dt)
 
     local Descendants = self:ManageWorldHierachy()
+    local StepBench = love.timer.getTime()
 
     if self.StepPhysics then
         Profiler.Start("Step Physics")
@@ -135,6 +136,8 @@ function Environment:Update(dt)
             self:PhysicsPostStep(Descendants)
         Profiler.End()
     end
+
+    Runtime.Things.AddBenchmark("PhysicsTime", love.timer.getTime()-StepBench)
 
     if self.Camera then
         self.Camera.Viewport = self.Adornee

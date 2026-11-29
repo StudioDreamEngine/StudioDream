@@ -112,6 +112,7 @@ function Shared.RenderStats()
         { Name = "(Runtime) Scheduler Tasks",                                                                                                                       Value = Scheduler.GetTasks() },
         { Name = "(Runtime) Orphaned - Destroyed",      Help = "Objects that have been destroyed, but still have a reference and thus are still in memory.",        Value = ThingStats.Orphans },
         { Name = "(Runtime) Orphaned - Unparented",     Help = "Objects that have been created by scripts but are not parented that are still in memory.",          Value = ThingStats.ScriptOrphans },
+        { Name = "(Runtime) Physics - Time (MS)",       Help = "Time it takes for every enviornment object to step their physics",                                  Value = Runtime.Things.GetBenchmark("PhysicsTime") },
         { Name = "(Lua) Heap Size",                     Help = "Heap size of LuaJIT. In other words, how much RAM StudioDream itself takes up (excluding assets)",  Value = math.round(collectgarbage("count")).."kb" }
     }
 
@@ -123,7 +124,7 @@ function Shared.RenderStats()
         if Stat.Help and (not Tooltips[Index]) then
             Tooltips[Index] = {
                 Str = Stat.Help,
-                Rect = Rect.new(Vector2.new(0,(Index-1)*16), Vector2.new(400,20))
+                Rect = Rect.new(Vector2.new(0,(Index-1)*14), Vector2.new(400,14))
             }
         end
 

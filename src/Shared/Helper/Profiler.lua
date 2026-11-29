@@ -7,14 +7,14 @@ end
 function Profiler.Benchmark(Name, AlertStart)
     local Benchmark = {}
 
-    local Start = os.clock()
+    local Start = love.timer.getTime()
 
     if AlertStart then
         printVerbose("Starting Benchmark: "..Name)
     end
 
     function Benchmark.End()
-        local Diff = os.clock() - Start
+        local Diff = love.timer.getTime() - Start
 
         printVerbose("Completed Benchmark: "..Name.." in "..tostring(Diff*1000).."ms")
     end
