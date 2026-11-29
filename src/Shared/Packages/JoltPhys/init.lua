@@ -231,11 +231,20 @@ function jolt.ChangeBodyShape(Body, Shape)
 end
 
 -- Play it safe, destroy the body before adding it to a new physicssystem
-function jolt.RemoveBody(Body)
+function jolt.DestroyBody(Body)
     print("Remove body")
 
-    joltLib.JPH_BodyInterface_RemoveBody(Body.World.Interface, Body.BodyID)
+    joltLib.JPH_BodyInterface_RemoveAndDestroyBody(Body.World.Interface, Body.BodyID)
+    table.clear(Body)
     Body.Unrefed = true
+end
+
+function jolt.DestroyWorld(World)
+    joltLib.JPH_PhysicsSystem_Destroy(World.System)
+end
+
+function jolt.DestroyShape(Shape)
+    joltLib.JPH_Shape_Destroy(ffi.cast("struct JPH_Shape *", Shape))
 end
 
 function jolt.StepPhysicsWorld(DeltaTime, CollisionSteps, World)

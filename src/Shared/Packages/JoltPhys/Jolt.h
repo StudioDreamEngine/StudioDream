@@ -1,7 +1,7 @@
 /*
     Part of amerkoleci/joltc
 
-    Modified by bloctans to remove claude commits (its all stuff we werent gonna use anyways but yeah)
+    Library modified by bloctans to remove claude commits (its all stuff we werent gonna use anyways but yeah)
 */
 
 // Copyright (c) Amer Koleci and Contributors.

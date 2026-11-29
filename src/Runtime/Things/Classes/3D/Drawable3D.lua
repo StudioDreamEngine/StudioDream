@@ -58,12 +58,29 @@ function Drawable3D:SetCollidable(New)
     self.Collidable = New
 
     if (not self.Collidable) then -- We dont need to care about adding the body back, HandlePhysicsHierachy does that for us once Collidable is true
-        self:RemoveBody()
+        self:DestroyBody()
+    end
+end
+
+function Drawable3D:DestroyBody()
+    if self.Physics.Body then
+        Jolt.DestroyBody(self.Physics.Body)
+        self.Physics.Body = nil
+    end
+end
+
+function Drawable3D:DestroyShape()
+    if self.Physics.Shape then
+        Jolt.DestroyShape(self.Physics.Shape)
+        self.Physics.Shape = nil
     end
 end
 
 function Drawable3D:OnRemove()
-    self:RemoveBody() -- the fact we dont havent made this a thing until 0.9
+    self:DestroyBody() -- the fact we dont havent made this a thing until 0.9
+    self:DestroyShape()
+
+    self.Physics = {}
     table.clear(self.MaterialList) -- for some insane reason this keeps enviornment 
 
     Drawable3D.super.OnRemove(self)
@@ -108,8 +125,7 @@ end
 -- Called when removed from a PhysicsSystem
 function Drawable3D:WorldRemoved()
     self.WorldChanged:Invoke(Enum.Hierachy.Removed)
-
-    Jolt.RemoveBody()
+    self:DestroyBody()
 end
 
 function Drawable3D:GetPhysicsTransform()

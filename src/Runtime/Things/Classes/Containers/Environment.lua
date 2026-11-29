@@ -115,6 +115,9 @@ function Environment:OnRemove()
     Environment.super.OnRemove(self)
     self:Clear()
     self.Camera = nil -- why????? what makes this in specific unreference the camera
+
+    Jolt.DestroyWorld(self.PhysicsWorld)
+    self.PhysicsWorld = nil
 end
 
 function Environment:Present()

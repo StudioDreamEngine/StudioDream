@@ -98,22 +98,22 @@ function Shared.RenderStats()
     local MousePos = Runtime.Backend2D.GetMousePosition()
 
     local DebugStats = {
-        { Name = "(Love) FPS",                                                                                                                                      Value = love.timer.getFPS() },
-        { Name = "(Love) Loaded Textures",                                                                                                                          Value = Stats.textures },
-        { Name = "(Love) Loaded Fonts",                                                                                                                             Value = Stats.fonts },
-        { Name = "(Love) Texture Memory",                                                                                                                           Value = tostring(math.round(Stats.texturememory/1000000)).."mb" },
-        { Name = "(Love) Mouse position",                                                                                                                           Value = tostring(MousePos) },
-        { Name = "(GPU) Draw Calls",                    Help = "The amount of objects LOVE has sent to the gpu itself",                                             Value = Stats.drawcalls },
-        { Name = "(GPU) Draw Calls (Batched)",          Help = "Batching is a process where several simillar draw calls are sent to the gpu at once",               Value = Stats.drawcallsbatched },
-        { Name = "(Runtime) Object Count",              Help = "Total amount of objects in memory,",                                                                Value = ThingStats.Objects },
-        { Name = "(Runtime) Rendered",                  Help = "The amount of objects ViewportManager has counted as rendered since the start of the frame",        Value = Runtime.Renderer.ViewportManager.GetRendered() },
-        { Name = "(Runtime) Invalidations This Frame",  Help = "How many ui objects have had their positions and size on screen re-calculated this frame",          Value = ThingStats.Invalidated },
-        { Name = "(Runtime) Is Profiling",                                                                                                                          Value = FLAGS.ProfileCapture },
-        { Name = "(Runtime) Scheduler Tasks",                                                                                                                       Value = Scheduler.GetTasks() },
-        { Name = "(Runtime) Orphaned - Destroyed",      Help = "Objects that have been destroyed, but still have a reference and thus are still in memory.",        Value = ThingStats.Orphans },
-        { Name = "(Runtime) Orphaned - Unparented",     Help = "Objects that have been created by scripts but are not parented that are still in memory.",          Value = ThingStats.ScriptOrphans },
-        { Name = "(Runtime) Physics - Time (MS)",       Help = "Time it takes for every enviornment object to step their physics",                                  Value = Runtime.Things.GetBenchmark("PhysicsTime") },
-        { Name = "(Lua) Heap Size",                     Help = "Heap size of LuaJIT. In other words, how much RAM StudioDream itself takes up (excluding assets)",  Value = math.round(collectgarbage("count")).."kb" }
+        { Name = "(Love) FPS",                                                                                                                                          Value = love.timer.getFPS() },
+        { Name = "(Love) Loaded Textures",                                                                                                                              Value = Stats.textures },
+        { Name = "(Love) Loaded Fonts",                                                                                                                                 Value = Stats.fonts },
+        { Name = "(Love) Texture Memory",                                                                                                                               Value = tostring(math.round(Stats.texturememory/1000000)).."mb" },
+        { Name = "(Love) Mouse position",                                                                                                                               Value = tostring(MousePos) },
+        { Name = "(GPU) Draw Calls",                        Help = "The amount of objects LOVE has sent to the gpu itself",                                             Value = Stats.drawcalls },
+        { Name = "(GPU) Draw Calls (Batched)",              Help = "Batching is a process where several simillar draw calls are sent to the gpu at once",               Value = Stats.drawcallsbatched },
+        { Name = "(Runtime) Object Count",                  Help = "Total amount of objects in memory,",                                                                Value = ThingStats.Objects },
+        { Name = "(Runtime) Rendered",                      Help = "The amount of objects ViewportManager rendered since the start of the frame",                       Value = Runtime.Renderer.ViewportManager.GetRendered() },
+        { Name = "(Runtime) Invalidations This Frame",      Help = "How many ui objects have had their position and size on screen re-calculated this frame",           Value = ThingStats.Invalidated },
+        { Name = "(Runtime) Profiling?",                                                                                                                                Value = FLAGS.ProfileCapture },
+        { Name = "(Runtime) Scheduler Tasks",                                                                                                                           Value = Scheduler.GetTasks() },
+        { Name = "(Runtime) Orphaned - Destroyed",          Help = "Objects that have been destroyed, but still have a reference and thus are still in memory.",        Value = ThingStats.Orphans },
+        { Name = "(Runtime) Orphaned - Unparented",         Help = "Objects that have been created by scripts but are not parented that are still in memory.",          Value = ThingStats.ScriptOrphans },
+        { Name = "(Runtime) Benchmark - Physics Time (MS)", Help = "Time it takes for every enviornment object to step their physics",                                  Value = Runtime.Things.GetBenchmark("PhysicsTime") },
+        { Name = "(Lua) Heap Size",                         Help = "In other words, how much RAM StudioDream itself takes up (excluding assets)",                       Value = math.round(collectgarbage("count")).."kb" }
     }
 
     love.graphics.setFont(DebugFont)
@@ -141,11 +141,11 @@ function Shared.RenderStats()
             local Width, Wrapped = DebugFont:getWrap(Tooltip.Str, 200)
 
             love.graphics.push()
-            love.graphics.translate(MousePos.X+20, MousePos.Y)
+            love.graphics.translate(MousePos.X+25, MousePos.Y)
             love.graphics.setColor(0,0,0,1)
-            love.graphics.rectangle("fill", 0, 0, Width, (#Wrapped) * 16)
+            love.graphics.rectangle("fill", 0, 0, Width + 8, (#Wrapped) * 14 + 8)
             love.graphics.setColor(1,1,1,1)
-            love.graphics.printf(Tooltip.Str, 0,0, Width)
+            love.graphics.printf(Tooltip.Str, 4,4, Width)
             love.graphics.pop()
         end
     end
