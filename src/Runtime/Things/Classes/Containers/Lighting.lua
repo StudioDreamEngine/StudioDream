@@ -3,6 +3,8 @@ local Things = Runtime.Things
 ---@class Lighting: Thing
 local Lighting = Things.Extend("Thing")
 
+local SkyRenderer
+
 function Lighting:new()
     Lighting.super.new(self)
 
@@ -21,6 +23,10 @@ function Lighting:new()
     self.ShadowIntensity = 1
     self.Gamma = 1
     self.GodRaysQuality = 0
+
+    self.Sky = nil
+
+    SkyRenderer = Runtime.Backend3D.SkyRenderer
 end
 
 function Lighting:DefineAPI()
@@ -30,11 +36,12 @@ function Lighting:DefineAPI()
     self.Proxy.Property("number BloomQuality","number BloomResolution","number BloomSize","number BloomStrength")
     self.Proxy.Property("number ShadowIntensity")
     self.Proxy.Property("number Gamma","number GodRaysQuality")
+    self.Proxy.Property("Thing Sky")
     self.Proxy.Property("number AmbOccQuality","number AmbOccResolution","boolean AmbOccBlur")
     --self.Proxy.Group("Fog","FogScatter","FogDensity","FogHeightMin","FogHeightMax","FogColor")
     --self.Proxy.Group("Ambient Occlusion","AmbOccQuality","AmbOccResolution","AmbOccBlur")
     self.Proxy.Group("Bloom","BloomQuality","BloomResolution","BloomSize","BloomStrength")
-    self.Proxy.Group("Misc","ShadowIntensity","Gamma","GodRaysQuality")
+    self.Proxy.Group("Misc","ShadowIntensity","Gamma","GodRaysQuality","Sky")
     self.Proxy.Icon("Lighting")
     self.Proxy.MakeNonDuplicatable()
 end
@@ -50,6 +57,25 @@ end
 
 function Lighting:UpdateAbmOccDREAM()
     Dream:setAO(self.AmbOccQuality,self.AmbOccResolution,self.AmbOccBlur)
+end
+
+function Lighting:SetSky(Sky)
+    if Sky and not Sky:IsA("Sky") then return end
+
+    if Sky then
+        if self.Sky then
+            self.Sky.Linked = false
+        end
+        self.Sky = Sky
+        Sky.Linked = true
+        Sky:UpdateValues()
+    else
+        if self.Sky then
+            self.Sky.Linked = false
+        end
+        self.Sky = nil
+        SkyRenderer.Reset()
+    end
 end
 
 function Lighting:SetAmbOccQuality(Number)
