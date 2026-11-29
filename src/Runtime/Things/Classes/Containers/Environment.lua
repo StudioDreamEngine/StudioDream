@@ -3,11 +3,6 @@ local Backend3D = Runtime.Backend3D
 local SpatialService = Runtime.Services.Service("SpatialService") ---@class SpatialService
 local RuntimeService = Runtime.Services.Service("RuntimeService") ---@class RuntimeService
 
---local collisionConfiguration = Bullet.btDefaultCollisionConfiguration()
---local dispatcher = Bullet.btCollisionDispatcher(collisionConfiguration)
---local overlappingPairCache = Bullet.btDbvtBroadphase()
---local solver = Bullet.btSequentialImpulseConstraintSolver()
-
 ---@class Environment: ViewportContainer
 local Environment = Things.Extend("ViewportContainer")
 
@@ -22,6 +17,7 @@ function Environment:new()
     self.Camera = nil
 
     self.StepPhysics = false
+    self.CollisionSteps = 1
     self.Gravity = Vector3.new(0,-10,0)
 
     self.Objects = {}
@@ -29,9 +25,6 @@ function Environment:new()
 
     self.PhysicsWorld = Jolt.NewPhysicsWorld()
     self.PhysicsWorld.SetGravity(self.Gravity)
-
-    --self.PhysicsWorld = Bullet.btDiscreteDynamicsWorld(dispatcher, overlappingPairCache, solver, collisionConfiguration)
-    --self.PhysicsWorld:setGravity(self.Gravity:ToBullet())
 
     RuntimeService.OnRunning:ConnectOnce(function()
         self.StepPhysics = true
@@ -58,29 +51,24 @@ end]]
 
 function Environment:SetGravity(NewGravity)
     self.Gravity = NewGravity
-    self.PhysicsWorld:setGravity(NewGravity:ToBullet())
+    self.PhysicsWorld.SetGravity(NewGravity)
 end
 
 function Environment:Raycast(origin, direction, FilterInformation)
     return SpatialService:Raycast(origin, direction, self.Objects, FilterInformation)
 end
 
-function Environment:RemoveBody(Child)
-    if Child.PhysicsBody then
-        self.PhysicsBodies[Child] = nil
-        self.PhysicsWorld:removeRigidBody(Child.PhysicsBody)
-    end
-end
-
 function Environment:HandlePhysicsHierachy(Child)
-    if (not self.PhysicsBodies[Child]) and Child:CanAddBody() then
+    if (not self.PhysicsBodies[Child]) and Child:CanAddBody() then -- Add new body
         self.PhysicsBodies[Child] = true
-        self.PhysicsWorld:addRigidBody(Child.PhysicsBody)
+
+        Child.World = self
+        Child:WorldAdded()
     end
 end
 
 function Environment:Clear()
-    table.clear(self.Objects) -- This table is an optimization, as we need to be able to accerss
+    table.clear(self.Objects)
     table.clear(self.Lights)
 end
 
@@ -88,19 +76,25 @@ function Environment:ManageWorldChildren(Children)
     for _, Child in pairs(Children) do
         if Child:IsA("Drawable3D") then
             self.Objects[Child.UUID] = Child
-
-            if Child.PhysicsBody then
-                self:HandlePhysicsHierachy(Child)
-            end
+            self:HandlePhysicsHierachy(Child)
         elseif Child:IsA("Light") then
             table.insert(self.Lights, Child.Light)
+        end
+    end
+
+    for Child, _ in pairs(self.PhysicsBodies) do
+        if (not self.Objects[Child.UUID]) then -- Remove from physics world
+            self.PhysicsBodies[Child] = nil
+
+            Child.World = nil
+            Child:WorldRemoved()
         end
     end
 end
 
 -- Manages how the world is displayed to external packages such as 3DreamEngine and Bullet
 function Environment:ManageWorldHierachy()
-    table.clear(self.Objects) -- This table is an optimization, as we need to be able to accerss
+    table.clear(self.Objects)
     table.clear(self.Lights)
 
     self:ManageWorldChildren(self:GetDescendants(), Dream.mat4.getIdentity())
@@ -108,11 +102,11 @@ function Environment:ManageWorldHierachy()
     return self.Objects
 end
 
-function Environment:PostStep(Descendants)
+function Environment:PhysicsPostStep(Descendants)
     ---@param Child Drawable3D
     for _, Child in pairs(Descendants) do
-        Child.Transform = Runtime.Phys.FromBullet(Child:GetPhysicsTransform())
-        Child.Velocity = Vector3.FromBullet(Child.PhysicsBody:getLinearVelocity())
+        Child.Transform = Child:GetPhysicsTransform()
+        --Child.Velocity = Vector3.FromBullet(Child.PhysicsBody:getLinearVelocity())
         Child:UpdateMatrix()
     end
 end
@@ -135,13 +129,10 @@ function Environment:Update(dt)
     local Descendants = self:ManageWorldHierachy()
 
     if self.StepPhysics then
-        Profiler.Start("Step Simulation")
-
-        self.PhysicsWorld:stepSimulation(dt, 1)
-
-        Profiler.EndStart("Step Simulation - PostStep")
-        self:PostStep(Descendants)
-
+        Profiler.Start("Step Physics")
+            Jolt.StepPhysicsWorld(dt, self.CollisionSteps, self.PhysicsWorld)
+        Profiler.EndStart("Step Physics - PostStep")
+            self:PhysicsPostStep(Descendants)
         Profiler.End()
     end
 

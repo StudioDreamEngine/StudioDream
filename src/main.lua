@@ -24,7 +24,7 @@ local function SetupModifications()
         return raw_pairs(t)
     end
 
-    --popipopipop popipo
+    --apopopop
     --[[local oldpush, oldpop = love.graphics.push, love.graphics.pop
 
     stack = {}

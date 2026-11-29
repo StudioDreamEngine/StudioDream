@@ -288,7 +288,7 @@ end
 function Things.Update(dt)
     Invalidated = 0
 
-    Profiler.Start("Things - Update Passes")
+    Profiler.Start("Things - Update")
     Things.UpdatePass("Update", dt) -- LEAK: Check trello
     Things.UpdatePass("Invalidate", dt)
     Things.UpdatePass("PostUpdate", dt)

@@ -40,10 +40,6 @@ function Methods:ToDream()
     return Dream.vec3(self.X, self.Y, self.Z)
 end
 
-function Methods:ToBullet()
-    return Bullet.btVector3(self.X, self.Y, self.Z)
-end
-
 function Methods:Merge(OtherVector)
     local NewVector = Methods:Copy()
 

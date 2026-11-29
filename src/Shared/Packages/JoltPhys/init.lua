@@ -1,3 +1,43 @@
+--[[
+    Reference from Bullet
+
+    function PhysicsEngine.ShapeFromMesh(m, size)
+        local tm = Bullet.btTriangleMesh()
+
+        local vs = m.vertices:getSize()
+        local nvs = {}
+        for i=1,vs do
+            local v = m.vertices:get(i)
+            nvs[i] = {x = v.x * size.X, y = v.y  * size.Y, z = v.z  * size.Z}
+        end
+
+        local fs = m.faces:getSize()
+        local nfs = {}
+        for i=1,fs do
+            local v = m.faces:get(i)
+            table.insert(nfs, {x = v.x, y = v.y, z = v.z})
+        end
+
+        local v1 = Bullet.btVector3(0, 0, 0)
+        local v2 = Bullet.btVector3(0, 0, 0)
+        local v3 = Bullet.btVector3(0, 0, 0)
+        for _,v in pairs(nfs) do
+            local p1 = nvs[v.x]
+            local p2 = nvs[v.y]
+            local p3 = nvs[v.z]
+            v1:setValue(p1.x, p1.y, p1.z)
+            v2:setValue(p2.x, p2.y, p2.z)
+            v3:setValue(p3.x, p3.y, p3.z)
+            tm:addTriangle(v1, v2, v3, true)
+        end
+
+        local cvs = Bullet.btConvexTriangleMeshShape(tm, true)
+        cvs.meshDataReference = tm
+
+        return cvs
+    end
+]]
+
 local ffi = require("ffi")
 
 ---@diagnostic disable-next-line: param-type-mismatch
@@ -43,6 +83,9 @@ function jolt.Init()
 
     local objectVsBroadPhaseLayerFilter = joltLib.JPH_ObjectVsBroadPhaseLayerFilterTable_Create(bplInterface, 2, objectLayerPairFilter, 2)
 
+    local EmptySettings = joltLib.JPH_EmptyShapeSettings_Create(jolt.ConvertType(Vector3.zero));
+    jolt.EmptyShape = joltLib.JPH_EmptyShapeSettings_CreateShape(EmptySettings);
+
     jolt.DefaultSettings = ffi.new("JPH_PhysicsSystemSettings", {
         maxBodies = 1024,
         numBodyMutexes = 0,
@@ -54,13 +97,6 @@ function jolt.Init()
     })
 
     print("Jolt physics is Ready")
-
-    --[[local World = jolt.NewPhysicsWorld()
-    local Shape = jolt.CreateShape(Enum.PhysicsShape.Cube, {
-        Size = Vector3.one * 10
-    })
-
-    jolt.AddBody(World.Interface, Shape)]]
 end
 
 function jolt.NewPhysicsWorld()
@@ -93,46 +129,6 @@ function jolt.ConvertType(Object, UseReal)
     end
 end
 
---[[
-    Reference from Bullet
-
-    function PhysicsEngine.ShapeFromMesh(m, size)
-        local tm = Bullet.btTriangleMesh()
-
-        local vs = m.vertices:getSize()
-        local nvs = {}
-        for i=1,vs do
-            local v = m.vertices:get(i)
-            nvs[i] = {x = v.x * size.X, y = v.y  * size.Y, z = v.z  * size.Z}
-        end
-
-        local fs = m.faces:getSize()
-        local nfs = {}
-        for i=1,fs do
-            local v = m.faces:get(i)
-            table.insert(nfs, {x = v.x, y = v.y, z = v.z})
-        end
-
-        local v1 = Bullet.btVector3(0, 0, 0)
-        local v2 = Bullet.btVector3(0, 0, 0)
-        local v3 = Bullet.btVector3(0, 0, 0)
-        for _,v in pairs(nfs) do
-            local p1 = nvs[v.x]
-            local p2 = nvs[v.y]
-            local p3 = nvs[v.z]
-            v1:setValue(p1.x, p1.y, p1.z)
-            v2:setValue(p2.x, p2.y, p2.z)
-            v3:setValue(p3.x, p3.y, p3.z)
-            tm:addTriangle(v1, v2, v3, true)
-        end
-
-        local cvs = Bullet.btConvexTriangleMeshShape(tm, true)
-        cvs.meshDataReference = tm
-
-        return cvs
-    end
-]]
-
 function jolt.CreateShape(ShapeType, Data)
     local Shape
 
@@ -145,7 +141,7 @@ function jolt.CreateShape(ShapeType, Data)
         error("Unsupported Shape "..ShapeType)
     end
     
-    return Shape
+    return Shape and ffi.cast("const JPH_Shape*", Shape)
 end
 
 function jolt.MakeQuat()
@@ -157,10 +153,10 @@ function jolt.MakeQuat()
     })
 end
 
-function jolt.AddBody(World, Shape)
+function jolt.AddBody(World)
     local DefaultSettings = joltLib.JPH_BodyCreationSettings_Create3(
-        nil,--ffi.cast("const struct JPH_Shape *", Shape), -- Define body with no/empty shape so Drawable can handle changing of shape during runtime
-        jolt.ConvertType(Vector3.new(0,-1,0), true),
+        ffi.cast("const struct JPH_Shape *", jolt.EmptyShape), -- Define body with no/empty shape so Drawable can handle changing of shape during runtime
+        jolt.ConvertType(Vector3.new(0,0,0), true),
         nil,
         1,
         1
@@ -175,44 +171,57 @@ function jolt.AddBody(World, Shape)
         Unrefed = false
     }
 
-    jolt.ChangeBodyShape(BodyObject, Shape)
+    function BodyObject.SetTransform(Transform)
+        local Quaternion = ffi.new("JPH_Quat*")
+        local Position = ffi.new("JPH_Vec3*")
+
+        local DreamMatrix = Transform.Matrix
+        local JoltMatrix = ffi.new("JPH_RMat4*")
+
+        local Column1, Column2, Column3, Column4 = JoltMatrix.column[0], JoltMatrix.column[1], JoltMatrix.column[2], JoltMatrix.column3
+
+        Column1[0], Column1[1], Column1[2], Column1[3] = DreamMatrix[1], DreamMatrix[2], DreamMatrix[3], DreamMatrix[4]
+        Column2[0], Column2[1], Column2[2], Column2[3] = DreamMatrix[5], DreamMatrix[6], DreamMatrix[7], DreamMatrix[8]
+        Column3[0], Column3[1], Column3[2], Column3[3] = DreamMatrix[9], DreamMatrix[10], DreamMatrix[11], DreamMatrix[12]
+        Column4[0], Column4[1], Column4[2], Column4[3] = DreamMatrix[13], DreamMatrix[14], DreamMatrix[15], DreamMatrix[16]
+
+        joltLib.JPH_Mat4_GetTranslation(JoltMatrix, Position)
+        joltLib.JPH_Mat4_GetQuaternion(JoltMatrix, Quaternion)
+        joltLib.JPH_BodyInterface_SetPositionAndRotation(BodyObject.World, BodyObject.BodyID, Position, Quaternion, jolt.JPH_Activation_Activate)
+    end
+
+    function BodyObject.GetTransform()
+        local JoltMatrix = ffi.new("JPH_RMat4*")
+        joltLib.JPH_Body_GetWorldTransform(BodyObject.Body, JoltMatrix)
+
+        local Column1 = JoltMatrix.column[0]
+        local Column2 = JoltMatrix.column[1]
+        local Column3 = JoltMatrix.column[2]
+        local Column4 = JoltMatrix.column3
+
+        local Transform = Transform3D.FromMatrix(Dream.mat4(
+            Column1.X, Column1.Y, Column1.Z, Column1.W, 
+            Column2.X, Column2.Y, Column2.Z, Column2.W, 
+            Column3.X, Column3.Y, Column3.Z, Column3.W, 
+            Column4.X, Column4.Y, Column4.Z, Column4.W
+        ))
+
+        return Transform
+    end
 
     return BodyObject
 end
 
 function jolt.ChangeBodyShape(Body, Shape)
-    joltLib.JPH_BodyInterface_SetShape(Body.World, Body.Body, Shape, true, jolt.JPH_Activation_Activate)
+    joltLib.JPH_BodyInterface_SetShape(Body.World.Interface, Body.BodyID, Shape, true, jolt.JPH_Activation_Activate)
 end
 
--- Play it save, destroy the body before adding it to a new physicssystem
+-- Play it safe, destroy the body before adding it to a new physicssystem
 function jolt.DestroyBody(Body)
-    joltLib.JPH_BodyInterface_RemoveBody(Body.World, Body.Body)
-
-    Body.BodyPtr = nil
-    Body.BodyID = nil
-    Body.World = nil
+    joltLib.JPH_BodyInterface_RemoveBody(Body.World.Interface, Body.BodyID)
     Body.Unrefed = true
 end
 
-function jolt.GetBodyMatrix(World, Body)
-    local JoltMatrix = ffi.new("JPH_RMat4*")
-    joltLib.JPH_BodyInterface_GetWorldTransform(World.Interface, Body, JoltMatrix)
-
-    local Column1 = JoltMatrix.column[0]
-    local Column2 = JoltMatrix.column[1]
-    local Column3 = JoltMatrix.column[2]
-    local Column4 = JoltMatrix.column3
-
-    local Transform = Transform3D.FromMatrix(Dream.mat4(
-        Column1.X, Column1.Y, Column1.Z, Column1.W, 
-        Column2.X, Column2.Y, Column2.Z, Column2.W, 
-        Column3.X, Column3.Y, Column3.Z, Column3.W, 
-        Column4.X, Column4.Y, Column4.Z, Column4.W
-    ))
-
-    return Transform
-end
- 
 function jolt.StepPhysicsWorld(DeltaTime, CollisionSteps, World)
     joltLib.JPH_PhysicsSystem_Update(World.System, DeltaTime, CollisionSteps, jolt.Allocator, jolt.JobSystem);
 end

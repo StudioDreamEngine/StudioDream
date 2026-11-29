@@ -18,8 +18,6 @@ function Backend.Init()
 
     Runtime.BaseFS = require("Runtime.Backend.BaseFS")
     Runtime.ProjectFS = require("Runtime.Backend.ProjectFS")
-
-    Runtime.Phys = require("Runtime.Backend.PhysicsEngine")
 end
 
 function Backend.Update(dt)

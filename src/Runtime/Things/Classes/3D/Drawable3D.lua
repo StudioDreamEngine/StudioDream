@@ -13,11 +13,17 @@ function Drawable3D:new()
     self.Matrix = Dream.mat4.getIdentity()
     self.BoundingSphere = Dream:newBoundingSphere()
 
+    self.WorldChanged = Signal:New("PhysicsWorldChanged")
+
     self.Collidable = true
     self.Dynamic = false
 
-    self.PhysicsBody = nil
-    self.PhysicsShape = nil
+    self.PhysicalShape = Enum.PhysicsShape.Cube
+
+    self.Physics = {
+        Body = nil,
+        Shape = nil
+    }
 
     self.Mass = 1
     self.Velocity = Vector3.zero
@@ -37,9 +43,9 @@ function Drawable3D:DefineAPI()
     
     self.Proxy.Property("Vector3 Scale")--, "boolean Outline")
     self.Proxy.Property("Thing Material")
-    self.Proxy.Property("Vector3 Velocity", "Vector3 RotationalVelocity", "boolean Collidable", "boolean Dynamic")
+    self.Proxy.Property("Vector3 Velocity", "Vector3 RotationalVelocity", "boolean Collidable", "boolean Dynamic", "Enum.PhysicsShape PhysicalShape")
 
-    self.Proxy.Group("Physics", "Dynamic", "Velocity", "RotationalVelocity", "Collidable")
+    self.Proxy.Group("Physics", "Dynamic", "Velocity", "RotationalVelocity", "Collidable", "PhysicalShape")
     self.Proxy.Group("Transform", "Scale")
     self.Proxy.Group("Visuals", "Material")
 end
@@ -79,26 +85,73 @@ end
 
 ---@param NewVelocity Vector3
 function Drawable3D:SetVelocity(NewVelocity)
-    if (not self.PhysicsBody) then return end
-
-    self.PhysicsBody:setLinearVelocity(NewVelocity:ToBullet())
-    self.PhysicsBody:activate()
+    -- MIGRATE TO JOLT
 end
 
 function Drawable3D:SetRotationalVelocity(NewVelocity)
-    if (not self.PhysicsBody) then return end
+    -- MIGRATE TO JOLT
+end
 
-    self.PhysicsBody:setAngularVelocity(NewVelocity:ToBullet())
-    self.PhysicsBody:activate()
+-- Called when added to a new PhysicsSystem
+function Drawable3D:WorldAdded()
+    self.WorldChanged:Invoke(Enum.Hierachy.Added)
+
+    local PhysicsWorld = self.World.PhysicsWorld
+
+    self.Physics.Body = Jolt.AddBody(PhysicsWorld)
+    self:UpdateBodyShape()
+end
+
+
+-- Called when removed from a PhysicsSystem
+function Drawable3D:WorldRemoved()
+    self.WorldChanged:Invoke(Enum.Hierachy.Removed)
+
+    Jolt.RemoveBody()
 end
 
 function Drawable3D:GetPhysicsTransform()
-    return self.PhysicsBody:getWorldTransform()
+    return Jolt.GetBodyMatrix(self.Physics.Body)
 end
 
 function Drawable3D:UpdatePhysicsTransform()
-    self.PhysicsBody:setWorldTransform(Runtime.Phys:ToBullet(self.Transform))
-    self.PhysicsBody:activate()
+    -- MIGRATE TO JOLT
+    --self.PhysicsBody:setWorldTransform(Runtime.Phys:ToBullet(self.Transform))
+    --self.PhysicsBody:activate()
+end
+
+function Drawable3D:UpdatePhysicsShape()
+    local Data = {}
+
+    if self.PhysicalShape == Enum.PhysicsShape.Cube then
+        Data.Size = self.Size
+    end
+
+    self.Physics.Shape = Jolt.CreateShape(self.PhysicalShape, Data)
+    self:UpdateBodyShape()
+end
+
+function Drawable3D:UpdateBodyShape()
+    if (not self.Physics.Body) then return end
+    if (not self.Physics.Shape) then return end
+
+    Jolt.ChangeBodyShape(self.Physics.Body, self.Physics.Shape)
+end
+
+function Drawable3D:SetScale(NewScale)
+    Drawable3D.super.SetScale(self, NewScale)
+
+    self.Size = self.Scale * self.Drawable:getBoundingBox()
+
+    self:UpdatePhysicsShape()
+    self:UpdateBounds()
+end
+
+function Drawable3D:SetDynamic(NewDynamic)
+    self.Dynamic = NewDynamic
+
+    self:UpdatePhysicsShape()
+    self:UpdatePhysicsTransform()
 end
 
 function Drawable3D:SetTransform(NewTransform)
@@ -113,39 +166,8 @@ function Drawable3D:UpdateBounds()
     self.BoundingSphere = Dream:newBoundingSphere(self.Drawable:updateBoundingSphere(self.Scale:Magnitude()))
 end
 
-function Drawable3D:SetScale(NewScale)
-    Drawable3D.super.SetScale(self, NewScale)
-
-    self.Size = self.Scale * self.Drawable:getBoundingBox()
-    self.PhysicsShape = Runtime.Phys.ShapeFromMesh(self.Drawable, self.Scale)
-
-    self:UpdateBounds()
-    self:CreateBody()
-end
-
-function Drawable3D:SetDynamic(NewDynamic)
-    self.Dynamic = NewDynamic
-
-    self:CreateBody()
-    self:UpdatePhysicsTransform()
-end
-
-function Drawable3D:RemoveBody()
-    local World = self:GetWorld()
-
-    if World then
-        World:RemoveBody(self)
-    end
-end
-
 function Drawable3D:CanAddBody()
     return self.Collidable
-end
-
-function Drawable3D:CreateBody()
-    self:RemoveBody()
-
-    self.PhysicsBody = Runtime.Phys.CreateBody(self.PhysicsShape, Runtime.Phys:ToBullet(self.Transform), self.Dynamic)
 end
 
 function Drawable3D:AddTask()
@@ -175,10 +197,9 @@ function Drawable3D:SetResource(NewResource)
     if (not self.Drawable) then return end
     
     self.Size = self.Scale * self.Drawable:getBoundingBox()
-    self.PhysicsShape = Runtime.Phys.ShapeFromMesh(self.Drawable, self.Scale)
 
     self:UpdateBounds()
-    self:CreateBody()
+    self:UpdatePhysicsShape()
 end
 
 function Drawable3D:Update(dt)
