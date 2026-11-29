@@ -442,7 +442,7 @@ typedef struct JPH_Point {
 } JPH_Point;
 
 //#if defined(JPH_DOUBLE_PRECISION)
-typedef struct JPH_RVec3 {
+/*typedef struct JPH_RVec3 {
 	double x;
 	double y;
 	double z;
@@ -451,10 +451,10 @@ typedef struct JPH_RVec3 {
 typedef struct JPH_RMat4 {
 	JPH_Vec4 column[3];
 	JPH_RVec3 column3;
-} JPH_RMat4;
+} JPH_RMat4;*/
 //#else
-//typedef JPH_Vec3 JPH_RVec3;
-//typedef JPH_Mat4 JPH_RMat4;
+typedef JPH_Vec3 JPH_RVec3;
+typedef JPH_Mat4 JPH_RMat4;
 //#endif
 
 typedef uint32_t JPH_Color;

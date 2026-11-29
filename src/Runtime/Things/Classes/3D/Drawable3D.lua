@@ -99,7 +99,9 @@ function Drawable3D:WorldAdded()
     local PhysicsWorld = self.World.PhysicsWorld
 
     self.Physics.Body = Jolt.AddBody(PhysicsWorld)
+
     self:UpdateBodyShape()
+    self:UpdatePhysicsTransform()
 end
 
 
@@ -111,11 +113,14 @@ function Drawable3D:WorldRemoved()
 end
 
 function Drawable3D:GetPhysicsTransform()
-    return Jolt.GetBodyMatrix(self.Physics.Body)
+    return self.Physics.Body.GetTransform()
 end
 
 function Drawable3D:UpdatePhysicsTransform()
     -- MIGRATE TO JOLT
+    self.Physics.Body.SetTransform(self.Transform)
+    self.Physics.Body.SetDynamic(self.Dynamic, self)
+
     --self.PhysicsBody:setWorldTransform(Runtime.Phys:ToBullet(self.Transform))
     --self.PhysicsBody:activate()
 end
@@ -131,6 +136,7 @@ function Drawable3D:UpdatePhysicsShape()
     self:UpdateBodyShape()
 end
 
+-- Change the actual body shape of the jolt body if needed
 function Drawable3D:UpdateBodyShape()
     if (not self.Physics.Body) then return end
     if (not self.Physics.Shape) then return end
@@ -150,18 +156,20 @@ end
 function Drawable3D:SetDynamic(NewDynamic)
     self.Dynamic = NewDynamic
 
-    self:UpdatePhysicsShape()
     self:UpdatePhysicsTransform()
 end
 
-function Drawable3D:SetTransform(NewTransform)
-    Drawable3D.super.SetTransform(self, NewTransform)
-    
-    if self.PhysicsBody then
+function Drawable3D:UpdateMatrix()
+    Drawable3D.super.UpdateMatrix(self)
+
+    if self.Physics.Body then
         self:UpdatePhysicsTransform()
+    else
+        print("Did not update physics body")
     end
 end
 
+-- Update bounding sphere of object
 function Drawable3D:UpdateBounds()
     self.BoundingSphere = Dream:newBoundingSphere(self.Drawable:updateBoundingSphere(self.Scale:Magnitude()))
 end

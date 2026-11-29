@@ -13,6 +13,11 @@ return function(Macros)
         ["Export Project"] = function()
             Studio.Build.BuildProject()
         end,
+        ["Move up"] = function()
+            local Selected = Studio.Editor3D.Selecting[1]
+
+            Selected:SetPosition(Selected.Position + (Vector3.yAxis * 5))
+        end,
         ["STRESS TEST - ui objects"] = function()
             local Objects = {}
             local Bench = Profiler.Benchmark("Create 500 text objects")

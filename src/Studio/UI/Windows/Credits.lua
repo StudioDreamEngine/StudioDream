@@ -24,7 +24,8 @@ return function(Credits)
             Content = {
                 "Luawiz, Emk530 - Reused code (Improved object creation, utf8sub)",
                 "Sasha + LOVE server members - Misc. Support",
-                "trusti - Physics engine support (bullet3)",
+                "trusti - Old physics engine support (bullet3)",
+                "JasperKr - Physics engine support (jolt)",
                 "Daisean - Start Jingle, SFX",
                 "Freesound - SFX"
             }

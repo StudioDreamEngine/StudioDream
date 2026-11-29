@@ -44,6 +44,8 @@ local ffi = require("ffi")
 local joltLib
 local jolt = {}
 
+ffi.cdef("void free(void *ptr)")
+
 jolt.JPH_Activation_Activate = 0
 jolt.JPH_Activation_DontActivate = 1
 
@@ -73,13 +75,11 @@ function jolt.Init()
     jolt.Allocator = joltLib.JPH_TempAllocatorImpl_Create(1 * 1024 * 1024)
     jolt.JobSystem = joltLib.JPH_JobSystemThreadPool_Create(nil)
 
-    local bplInterface = joltLib.JPH_BroadPhaseLayerInterfaceTable_Create(2,2)
+    local bplInterface = joltLib.JPH_BroadPhaseLayerInterfaceTable_Create(1,1)
     joltLib.JPH_BroadPhaseLayerInterfaceTable_MapObjectToBroadPhaseLayer(bplInterface, 0,0);
-    joltLib.JPH_BroadPhaseLayerInterfaceTable_MapObjectToBroadPhaseLayer(bplInterface, 1,1);
 
-    local objectLayerPairFilter = joltLib.JPH_ObjectLayerPairFilterTable_Create(2);
-    joltLib.JPH_ObjectLayerPairFilterTable_EnableCollision(objectLayerPairFilter, 0, 1);
-    joltLib.JPH_ObjectLayerPairFilterTable_EnableCollision(objectLayerPairFilter, 1, 0);
+    local objectLayerPairFilter = joltLib.JPH_ObjectLayerPairFilterTable_Create(1);
+    joltLib.JPH_ObjectLayerPairFilterTable_EnableCollision(objectLayerPairFilter, 0, 0);
 
     local objectVsBroadPhaseLayerFilter = joltLib.JPH_ObjectVsBroadPhaseLayerFilterTable_Create(bplInterface, 2, objectLayerPairFilter, 2)
 
@@ -153,13 +153,13 @@ function jolt.MakeQuat()
     })
 end
 
-function jolt.AddBody(World)
+function jolt.AddBody(World, Dynamic)
     local DefaultSettings = joltLib.JPH_BodyCreationSettings_Create3(
         ffi.cast("const struct JPH_Shape *", jolt.EmptyShape), -- Define body with no/empty shape so Drawable can handle changing of shape during runtime
         jolt.ConvertType(Vector3.new(0,0,0), true),
         nil,
-        1,
-        1
+        2,
+        0
     )
 
     local Body = joltLib.JPH_BodyInterface_CreateAndAddBody(World.Interface, DefaultSettings, jolt.JPH_Activation_Activate)
@@ -172,38 +172,52 @@ function jolt.AddBody(World)
     }
 
     function BodyObject.SetTransform(Transform)
-        local Quaternion = ffi.new("JPH_Quat*")
-        local Position = ffi.new("JPH_Vec3*")
+        --local Quaternion = ffi.new("JPH_Quat")
+        local Position = ffi.new("JPH_Vec3")
 
         local DreamMatrix = Transform.Matrix
-        local JoltMatrix = ffi.new("JPH_RMat4*")
+        local JoltMatrix = ffi.new("JPH_Mat4")
 
-        local Column1, Column2, Column3, Column4 = JoltMatrix.column[0], JoltMatrix.column[1], JoltMatrix.column[2], JoltMatrix.column3
+        local Column1, Column2, Column3, Column4 = JoltMatrix.column[0], JoltMatrix.column[1], JoltMatrix.column[2], JoltMatrix.column[3]
 
-        Column1[0], Column1[1], Column1[2], Column1[3] = DreamMatrix[1], DreamMatrix[2], DreamMatrix[3], DreamMatrix[4]
-        Column2[0], Column2[1], Column2[2], Column2[3] = DreamMatrix[5], DreamMatrix[6], DreamMatrix[7], DreamMatrix[8]
-        Column3[0], Column3[1], Column3[2], Column3[3] = DreamMatrix[9], DreamMatrix[10], DreamMatrix[11], DreamMatrix[12]
-        Column4[0], Column4[1], Column4[2], Column4[3] = DreamMatrix[13], DreamMatrix[14], DreamMatrix[15], DreamMatrix[16]
+        Column1.x, Column2.x, Column3.x, Column4.x = DreamMatrix[1], DreamMatrix[2], DreamMatrix[3], DreamMatrix[4]
+        Column1.y, Column2.y, Column3.y, Column4.y = DreamMatrix[5], DreamMatrix[6], DreamMatrix[7], DreamMatrix[8]
+        Column1.z, Column2.z, Column3.z, Column4.z = DreamMatrix[9], DreamMatrix[10], DreamMatrix[11], DreamMatrix[12]
+        Column1.w, Column2.w, Column3.w, Column4.w = DreamMatrix[13], DreamMatrix[14], DreamMatrix[15], 1.0
 
-        joltLib.JPH_Mat4_GetTranslation(JoltMatrix, Position)
-        joltLib.JPH_Mat4_GetQuaternion(JoltMatrix, Quaternion)
-        joltLib.JPH_BodyInterface_SetPositionAndRotation(BodyObject.World, BodyObject.BodyID, Position, Quaternion, jolt.JPH_Activation_Activate)
+        local AsPointer = ffi.cast("JPH_Mat4*", JoltMatrix)
+
+        joltLib.JPH_Mat4_GetTranslation(AsPointer, Position)
+        --joltLib.JPH_Mat4_GetQuaternion(AsPointer, Quaternion)
+
+        local RealPosition = ffi.new("JPH_RVec3")
+        RealPosition.x = Position.x
+        RealPosition.y = Position.y
+        RealPosition.z = Position.z
+
+        joltLib.JPH_BodyInterface_SetPosition(BodyObject.World.Interface, BodyObject.BodyID, RealPosition, jolt.JPH_Activation_Activate)
+        --joltLib.JPH_BodyInterface_SetPositionAndRotation(BodyObject.World.Interface, BodyObject.BodyID, RealPosition, ffi.cast("const struct JPH_Quat*", Quaternion), jolt.JPH_Activation_Activate)
+    end
+
+    function BodyObject.SetDynamic(Dynamic, Object)
+        joltLib.JPH_Body_SetMotionType(ffi.cast("struct JPH_Body *", BodyObject.BodyPtr), Dynamic and 2 or 0)
+        joltLib.JPH_BodyInterface_ActivateBody(BodyObject.World.Interface, BodyObject.BodyID)
     end
 
     function BodyObject.GetTransform()
-        local JoltMatrix = ffi.new("JPH_RMat4*")
-        joltLib.JPH_Body_GetWorldTransform(BodyObject.Body, JoltMatrix)
+        local JoltMatrix = ffi.new("JPH_RMat4")
+        joltLib.JPH_Body_GetCenterOfMassTransform(BodyObject.BodyPtr, JoltMatrix)
 
         local Column1 = JoltMatrix.column[0]
         local Column2 = JoltMatrix.column[1]
         local Column3 = JoltMatrix.column[2]
-        local Column4 = JoltMatrix.column3
+        local Column4 = JoltMatrix.column[3]
 
         local Transform = Transform3D.FromMatrix(Dream.mat4(
-            Column1.X, Column1.Y, Column1.Z, Column1.W, 
-            Column2.X, Column2.Y, Column2.Z, Column2.W, 
-            Column3.X, Column3.Y, Column3.Z, Column3.W, 
-            Column4.X, Column4.Y, Column4.Z, Column4.W
+            Column1.x, Column2.x, Column3.x, Column4.x,
+            Column1.y, Column2.y, Column3.y, Column4.y,
+            Column1.z, Column2.z, Column3.z, Column4.z,
+            Column1.w, Column2.w, Column3.w, 1.0
         ))
 
         return Transform
@@ -213,11 +227,13 @@ function jolt.AddBody(World)
 end
 
 function jolt.ChangeBodyShape(Body, Shape)
-    joltLib.JPH_BodyInterface_SetShape(Body.World.Interface, Body.BodyID, Shape, true, jolt.JPH_Activation_Activate)
+    joltLib.JPH_BodyInterface_SetShape(Body.World.Interface, Body.BodyID, Shape, true, jolt.JPH_Activation_DontActivate)
 end
 
 -- Play it safe, destroy the body before adding it to a new physicssystem
-function jolt.DestroyBody(Body)
+function jolt.RemoveBody(Body)
+    print("Remove body")
+
     joltLib.JPH_BodyInterface_RemoveBody(Body.World.Interface, Body.BodyID)
     Body.Unrefed = true
 end
