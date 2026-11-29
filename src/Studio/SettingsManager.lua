@@ -7,7 +7,7 @@ local DefaultSettings = {
     Version = 2,
     SFXEnabled = true,
     RecoveryDontAsk = false,
-    UsingTheme = "Blue Night",
+    UsingTheme = "Concept",
     AutomaticCreation = true,
     FlagCreation = false -- If or if not we've shown the automatic creation dialog
 }

@@ -109,7 +109,7 @@ function jolt.NewPhysicsWorld()
     }
 
     function World.SetGravity(Gravity)
-        joltLib.JPH_PhysicsSystem_SetGravity(World.System, jolt.ConvertType(Gravity))
+        joltLib.JPH_PhysicsSystem_SetGravity(World.System, jolt.ConvertTo(Gravity))
     end
 
     return World
