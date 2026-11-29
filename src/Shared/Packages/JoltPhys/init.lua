@@ -83,7 +83,7 @@ function jolt.Init()
 
     local objectVsBroadPhaseLayerFilter = joltLib.JPH_ObjectVsBroadPhaseLayerFilterTable_Create(bplInterface, 2, objectLayerPairFilter, 2)
 
-    local EmptySettings = joltLib.JPH_EmptyShapeSettings_Create(jolt.ConvertType(Vector3.zero));
+    local EmptySettings = joltLib.JPH_EmptyShapeSettings_Create(jolt.ConvertTo(Vector3.zero));
     jolt.EmptyShape = joltLib.JPH_EmptyShapeSettings_CreateShape(EmptySettings);
 
     jolt.DefaultSettings = ffi.new("JPH_PhysicsSystemSettings", {
@@ -116,7 +116,7 @@ function jolt.NewPhysicsWorld()
 end
 
 -- Convert StudioDream-format types
-function jolt.ConvertType(Object, UseReal)
+function jolt.ConvertTo(Object, UseReal)
     if Object.Type == "Vector3" then -- Convert a list-based Vector3 to a jolt vector3
         local VectorType = UseReal and "JPH_RVec3" or "JPH_Vec3"
         local Vector = ffi.new(VectorType, {
@@ -129,12 +129,23 @@ function jolt.ConvertType(Object, UseReal)
     end
 end
 
+function jolt.ConvertFrom(Object, Type)
+    if Type == "Vec3" then
+        return Vector3.new(
+            Object.x,
+            Object.y,
+            Object.z
+        )
+    end
+end
+
 function jolt.CreateShape(ShapeType, Data)
     local Shape
 
     if ShapeType == "Box" then
-        Shape = joltLib.JPH_BoxShape_Create(jolt.ConvertType(Data.Size), 0.05)
-    --elseif ShapeType == "Sphere" then
+        Shape = joltLib.JPH_BoxShape_Create(jolt.ConvertTo(Data.Size), 0.05)
+    elseif ShapeType == "Sphere" then
+        Shape = joltLib.JPH_SphereShape_Create(Data.Size:Magnitude())
     --elseif ShapeType == "Capsule" then
     --elseif ShapeType == "Mesh" then -- This type should only be used WHEN NEEDED. its probably not very performance friendly!
     else
@@ -156,7 +167,7 @@ end
 function jolt.AddBody(World, Dynamic)
     local DefaultSettings = joltLib.JPH_BodyCreationSettings_Create3(
         ffi.cast("const struct JPH_Shape *", jolt.EmptyShape), -- Define body with no/empty shape so Drawable can handle changing of shape during runtime
-        jolt.ConvertType(Vector3.new(0,0,0), true),
+        jolt.ConvertTo(Vector3.new(0,0,0), true),
         nil,
         2,
         0
@@ -170,6 +181,19 @@ function jolt.AddBody(World, Dynamic)
         World = World,
         Unrefed = false
     }
+
+    function BodyObject.GetVelocity()
+        local Velocity = ffi.new("JPH_Vec3")
+        joltLib.JPH_Body_GetLinearVelocity(BodyObject.BodyPtr, Velocity)
+
+        return jolt.ConvertFrom(Velocity, "Vec3")
+    end
+
+    function BodyObject.SetVelocity(Velocity)
+        local JoltV = jolt.ConvertTo(Velocity)
+
+        joltLib.JPH_Body_SetLinearVelocity(BodyObject.BodyPtr, ffi.cast("const JPH_Vec3*", JoltV))
+    end
 
     function BodyObject.SetTransform(Transform)
         --local Quaternion = ffi.new("JPH_Quat")

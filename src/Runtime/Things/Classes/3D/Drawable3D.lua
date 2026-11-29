@@ -143,10 +143,7 @@ end
 
 function Drawable3D:UpdatePhysicsShape()
     local Data = {}
-
-    if self.PhysicalShape == Enum.PhysicsShape.Cube then
-        Data.Size = self.Size
-    end
+    Data.Size = self.Size
 
     self.Physics.Shape = Jolt.CreateShape(self.PhysicalShape, Data)
     self:UpdateBodyShape()
