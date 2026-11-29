@@ -32,6 +32,8 @@ function Sky:new()
 
     SkyRenderer = Runtime.Backend3D.SkyRenderer
 
+    self.Linked = false
+
     self:SetMoon(self.DefaultMoon)
     self:SetSun(self.DefaultSun)
     self:SetSky(self.DefaultSky)
@@ -73,7 +75,7 @@ function Sky:SetSunBrightness(Number)
 end
 
 function Sky:UpdateValues()
-    if self.Parent and self.Parent:IsA("Lighting") then
+    if self.Linked then
         SkyRenderer.Time = self.Time
         SkyRenderer.Latitude = self.Latitude
         SkyRenderer.MoonBrightness = self.MoonBrightness
@@ -98,7 +100,7 @@ end
 
 function Sky:OnRemove()
     --print("Cannot remove skybox (for now)")
-    SkyRenderer.Reset()
+    --SkyRenderer.Reset()
 end
 
 function Sky:SetCelestial(Celestial,Identifier)

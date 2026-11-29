@@ -21,9 +21,11 @@ function Templates.RootTemplate(Root)
         Parent = Root
     }
 
-    Runtime.Things.Create("Sky") {
+    local DefaultSky = Runtime.Things.Create("Sky") {
         Parent = Runtime.Things.Root:FindFirstChild("Lighting")
     }
+
+    Lighting:SetSky(DefaultSky)
 end
 
 function Templates.EnvTemplate()

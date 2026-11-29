@@ -79,28 +79,14 @@ return function(Explorer)
         function NodeObj.CreateParentLine(LineDepth)
             LineDepth = LineDepth or Depth
 
-            local ParentLine = Studio.Components.CreateStyle("Square", {
-                Size = Pivot2D.FromScale(0.01, 1),
-                Position = Pivot2D.FromScale(-0.025 * LineDepth, 0.5),
-                Pivot = Vector2.new(0.5, 0.5),
-                BackgroundColor = "Outline",
-                BackgroundTransparency = 0,
-                Layer = 1,
-                Parent = NodeObj.NodeInner.Button,
-                Name = "ParentLine",
-                CornerRadius = 0,
-                LimitCornerRadius = true,
-            })
-
-            Studio.Components.CreateStyle("Square", {
-                Size = Pivot2D.FromScale(2.5, 0.25),
-                Position = Pivot2D.FromScale(0,0.5),
-                Pivot = Vector2.new(0, 0.5),
-                BackgroundColor = "Outline",
-                --Name = "ParentLineExtend",
-                BackgroundTransparency = 0,
-                Layer = 1,
-                Parent = ParentLine,
+            local ParentLine = Studio.Components.CreateStyle("Image2D", {
+                Size = Pivot2D.FromScale(1,1),
+                Pivot = Vector2.new(1,0),
+                Position = Pivot2D.FromScale(0,0),
+                SquareAxis = Enum.SquareAxis.Y,
+                ForegroundColor = "Outline",
+                Resource = "Internal/Studio/Explorer/Continue.png",
+                Parent = NodeObj.NodeInner.Button
             })
 
             table.insert(NodeObj.ParentLines, ParentLine)
@@ -109,28 +95,16 @@ return function(Explorer)
         function NodeObj.CreateLastParentLine(LineDepth)
             LineDepth = LineDepth or Depth
 
-            local ParentLine = Studio.Components.CreateStyle("Square", {
-                Size = Pivot2D.FromScale(0.01, 0.5),
-                Position = Pivot2D.FromScale(-0.025 * LineDepth, 0),
-                Pivot = Vector2.new(0.5, 0),
-                BackgroundColor = "Outline",
-                BackgroundTransparency = 0,
-                Name = "ParentLineLast",
-                Layer = 1,
-                Parent = NodeObj.NodeInner.Button,
-                CornerRadius = 0,
-                LimitCornerRadius = true,
+            local ParentLine = Studio.Components.CreateStyle("Image2D", {
+                Size = Pivot2D.FromScale(1,1),
+                Pivot = Vector2.new(1,0),
+                Position = Pivot2D.FromScale(0,0),
+                SquareAxis = Enum.SquareAxis.Y,
+                Resource = "Internal/Studio/Explorer/EndRoad.png",
+                ForegroundColor = "Outline",
+                Parent = NodeObj.NodeInner.Button
             })
 
-            Studio.Components.CreateStyle("Square", {
-                Size = Pivot2D.FromScale(2.5, 0.5),
-                Position = Pivot2D.FromScale(0,1),
-                Pivot = Vector2.new(0, 1),
-                BackgroundColor = "Outline",
-                BackgroundTransparency = 0,
-                Layer = 1,
-                Parent = ParentLine,
-            })
 
             table.insert(NodeObj.ParentLines, ParentLine)
         end
