@@ -10,29 +10,13 @@ function ResourceService:UnloadIdentifier(Identifier)
     return Runtime.Resources.UnregisterIdentifier(Identifier)
 end
 
-function ResourceService:GetResourceByPath(Path)
-    Utils.AssertType(Path,"string")
-    local Identifier = self:GetIdentifierFromID(Path)
-    assert(Identifier,"Idenfier coulnt be loaded! Check if the path is correct!")
-    return self:LoadResourceFromIdentifier(Identifer)
-end
-
-function ResourceService:GetIdentifierFromID(ID)
-    Utils.AssertType(ID,"string")
-
-    return Runtime.Resources.GetIdentifierFromID(ID)
-end
-
-function ResourceService:LoadResourceFromIdentifier(Identifer)
-    Utils.AssertType(Identifer,"Identifer")
-
-    return Runtime.Resources.LoadResourceFromIdentifier(Identifer)
+function ResourceService:GetIdentifierFromPath(Path)
+    return Runtime.Resources.GetIdentifierIDFromPath(Path)
 end
 
 -- Loads a new scene as the current loaded enviornment, SceneID is an Identifier ID.
 function ResourceService:ChangeScene(SceneID)
-    Utils.AssertType(ID,"string")
-
+    Utils.AssertType(SceneID,"string")
     Runtime.Project.LoadEnviornment(SceneID)
 end
 

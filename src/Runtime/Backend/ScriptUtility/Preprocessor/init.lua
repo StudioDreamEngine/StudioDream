@@ -20,7 +20,7 @@ function Preprocessor.ProcessScript(ScriptContents)
         ]]
         local ToSearch = string.reverse(string.sub(ScriptContents, 0,i-1))
 
-        local Start, End = string.find(ToSearch, "[%w]+")
+        local Start, End = string.find(ToSearch, "[%w.]+")
         local VarStart, VarEnd = #ToSearch - End, #ToSearch - Start
         local Var = string.sub(ScriptContents, VarStart+1, VarEnd+1)
 
@@ -52,7 +52,6 @@ function Preprocessor.ProcessScript(ScriptContents)
     end
 
     GeneratedScript = GeneratedScript..string.sub(ScriptContents, OldEnd, -1)
-
     return GeneratedScript
 end
 

@@ -27,12 +27,11 @@ function Resources.Init()
 	Resources.RegisterAsMissing = Identifiers.RegisterAsMissing
 	Resources.RegisterPromised = Identifiers.RegisterPromised
 	Resources.LoadIdentifierIDFromPath = Identifiers.LoadIdentifierIDFromPath
-	Resources.GetIdentifierIDFromPath = Identifiers.GetIdentifierIDFromPath
-	Resources.CreateIdentifier = Identifiers.CreateIdentifier
 	Resources.IdentifierExists = Identifiers.IdentifierExists
 	Resources.CreateBuffer = Identifiers.CreateBuffer
 	Resources.ChangeBuffer = Identifiers.ChangeBuffer
 	Resources.UnregisterIdentifier = Identifiers.UnregisterIdentifier
+	Resources.GetIdentifierIDFromPath = Identifiers.GetIdentifierIDFromPath
 end
 
 function Resources.Clear()
@@ -175,6 +174,8 @@ function Resources.WriteResource(IdentifierID, Data)
 		local IdentifierData = Identifier.Data ---@class Path
 
 		Runtime.ProjectFS.QueueWrite(IdentifierData.FilePath..".uid", Identifier.ID)
+
+		-- Either use the data provided or read from the identifier data saved
 		Runtime.ProjectFS.QueueWrite(IdentifierData.FilePath, Data or Runtime.ProjectFS.ReadFile(IdentifierData.FilePath)) -- Code reuse... too bad!
 	end
 end

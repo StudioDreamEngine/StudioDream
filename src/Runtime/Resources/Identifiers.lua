@@ -101,6 +101,7 @@ function Identifiers.GetOrCreateIdentifierID(FilePath, CheckDuplicates)
 	else
 		FinalPath = FilePath
 	end
+	
 	-- use the old identifier if it exists
 	local HasIdentifier = ProjectFS.FileExists(FinalPath .. ".uid")
 	local IdentifierID
@@ -215,8 +216,12 @@ function Identifiers.GetStudioPath(IdentifierID)
 		local PathString = table.concat(PathSplit, "/", 2)
 
 		-- Hopefully this merge of the function works!!
-		return RegisteredIdentifiers[Runtime.ProjectFS.ReadFile(PathString .. ".uid")]
+		return Identifiers.GetIdentifierIDFromPath(PathString)
 	end
+end
+
+function Identifiers.GetIdentifierIDFromPath(Path)
+	return RegisteredIdentifiers[Runtime.ProjectFS.ReadFile(Path .. ".uid")]
 end
 
 -- Get an identifier from an IdentifierID

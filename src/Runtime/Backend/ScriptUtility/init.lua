@@ -106,7 +106,8 @@ function ScriptUtil.CreateGlobals(Script)
             end
 
             local text = tostring(table.concat(Rebuilt,", "))
-            PrintOG("["..tostring(os.clock()).."] ["..Script:GetPath().."]: "..text.." ("..tostring(debug.getinfo(2).currentline-1)..")")
+            -- mikl why the fuck did you do it that way :sob:
+            PrintOG("["..tostring(os.clock()).."] Root."..Script:GetPath()..":"..(debug.getinfo(2).currentline-1)..": "..text)
         end,
         math = math,
         pairs = pairs,
