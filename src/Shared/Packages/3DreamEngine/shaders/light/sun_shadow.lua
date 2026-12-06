@@ -12,15 +12,12 @@ end
 function sh:constructDefinesGlobalCommon(dream)
 	return [[
 	float ]] .. self.func .. [[(vec3 vertexPos, vec3 pos, mat4 proj, Image tex, vec3 normal, vec3 vertexNormal) {
-		//float bias = mix(1.0, 0.01, dot(vertexNormal, normal)) / 512.0;
-		float v = 0.0;
+		vec4 vertexShadowDepth = (proj * vec4(vertexPos, 1.0));
 
-		vec3 uvs = (proj * vec4(vertexPos, 1.0)).xyz;
+		vec2 shadowUV = vertexShadowDepth.xy * 0.5 + 0.5;
+		shadowUV = vec2(shadowUV.x, 1.0-shadowUV.y);
 
-		//float dist = distance(uvs, pos);
-		//float fade = clamp(-8.0f + (dist * 16f),0.0,1.0);
-
-		return 0.0;
+		return 1.0;
 	}
 	]]
 end
@@ -46,16 +43,11 @@ function sh:constructPixel(ID)
 	return ([[
 	float shadow = ]] .. self.func .. [[(vertexPos, ss_pos_#ID#, ss_proj_#ID#, ss_tex_#ID#, normal, ss_vec_#ID#);
 
-	//if (shadow > 0.0) {
-		vec3 lightColor = ss_color_#ID#;
+	if (shadow > 0.0) {
+		vec3 lightColor = ss_color_#ID# * shadow;
 		
 		light += getLight(lightColor, viewVec, ss_vec_#ID#, normal, albedo, roughness, metallic);
-	//}
-
-	//vec2 uv = (ss_proj_#ID# * vec4(vertexPos, 1.0)).xy;
-	//vec2 NewUV = vec2(uv.x, 1.0-uv.y);
-
-	//light = Texel(ss_tex_#ID#, NewUV).xyz;
+	}
 	]]):gsub("#ID#", ID)
 end
 

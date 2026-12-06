@@ -1,5 +1,6 @@
 print("Please Wait (Started love project @ "..os.clock().."s)")
 require("Shared")
+require("ReportLog")
 
 DebugFont = love.graphics.newFont(10)
 
@@ -82,6 +83,7 @@ function love.errorhandler(msg)
         local traceback = debug.traceback(msg)
 
         InternalPrint(false, false, "31", traceback)
+        ReportLog.ReportError()
 
         local crash_extra = "Operating System: "..love.system.getOS()
 
@@ -112,6 +114,7 @@ function love.errorhandler(msg)
         DebugLog("")
         DebugLog("Something happened! (Non-Recoverable Error)")
         DebugLog("The error has been copied to your clipboard, Press ESC to exit.")
+        DebugLog("You can find any extra information needed at "..ReportLog.GetDir())
         DebugLog("")
         for i,v in pairs(string.split(full_trace, "\n")) do
             DebugLog(v)
@@ -119,6 +122,8 @@ function love.errorhandler(msg)
     end)
 
     if (not success) then
+        love.graphics.setCanvas()
+        love.graphics.reset()
         DebugLog("Error in error handling: "..errormsg.."\nOriginal error: "..msg)
     end
 
@@ -177,8 +182,7 @@ function love.quit()
     Profiler.Start("frame")
 
     Shared.OnQuit:Invoke()
-    love.filesystem.write("Latest.log", table.concat(PrintLogs, "\n"))
-    print("Saved log, You can find the Latest.log at "..love.filesystem.getSaveDirectory())
+    ReportLog.ReportLatest()
 
     Profiler.End("frame")
     Profiler.Quit()

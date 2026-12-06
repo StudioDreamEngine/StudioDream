@@ -22,11 +22,10 @@ if _DEBUGMODE and love.graphics then
 				print(pixel)
 			end
 			print(err)
-			print(debug.traceback())
 			print("-----------------")
 			
 			--dump shader in case of error
-			love.filesystem.write("shaderErrored.glsl", pixel)
+			ReportLog.Write("shaderErrored.glsl", pixel)
 			error("shader compile failed")
 		end
 		local sh = love.graphics.newShader_old(pixel, vertex)
