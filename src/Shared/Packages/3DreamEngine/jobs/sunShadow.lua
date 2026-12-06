@@ -20,24 +20,21 @@ function job:execute(light)
 	--create new canvases if necessary
 	if not light.shadow.canvas then
 		light.shadow.canvas = love.graphics.newCanvas(light.shadow.resolution, light.shadow.resolution,
-			{ format = "r16f",
+			{ format = "r32f",
 				readable = true,
 				msaa = 0,
 				type = "2d" })
 		light.shadow.camera = lib:newCamera()
+		light.shadow.canvas:setWrap("clampone", "clampone")
 
 		local shadowCam = light.shadow.camera
 		shadowCam.noFrustumCheck = true
 		shadowCam.sun = true
-
-		light.lastCascade = 0
 	end
 	
 	local normal = light.direction
 	local position = lib.camera.position
 	
-	light.lastCascade = light.lastCascade % 5
-
 	local stepSize = light.shadow.refreshStepSize * 2.3
 	
 	local shadowCam = light.shadow.camera

@@ -11,13 +11,27 @@ end
 
 function sh:constructDefinesGlobalCommon(dream)
 	return [[
-	float ]] .. self.func .. [[(vec3 vertexPos, vec3 pos, mat4 proj, Image tex, vec3 normal, vec3 vertexNormal) {
-		vec4 vertexShadowDepth = (proj * vec4(vertexPos, 1.0));
+	float ]] .. self.func .. [[(vec3 vertexPos, vec3 pos, mat4 proj, Image tex, vec3 normal, vec3 lightDir) {
+		vec4 vertexShadowClipSpace = (proj * vec4(vertexPos, 1.0));
+		vec3 vertexShadowSpace = vertexShadowClipSpace.xyz / vertexShadowClipSpace.w;
 
-		vec2 shadowUV = vertexShadowDepth.xy * 0.5 + 0.5;
+		vec2 shadowUV = vertexShadowSpace.xy * 0.5 + 0.5;
 		shadowUV = vec2(shadowUV.x, 1.0-shadowUV.y);
 
-		return 1.0;
+		float textureShadowDepth = Texel(tex, shadowUV).r;
+		float vertexShadowDepth = vertexShadowSpace.z;
+
+		if (vertexShadowSpace.x > 1.0 || vertexShadowSpace.x < -1.0) {
+			return 1.0;
+		}
+		
+		if (vertexShadowSpace.y > 1.0 || vertexShadowSpace.y < -1.0) {
+			return 1.0;
+		}
+
+		float bias = 0.0002;  
+
+		return step(vertexShadowDepth - bias, textureShadowDepth);
 	}
 	]]
 end
@@ -36,7 +50,6 @@ function sh:constructDefines(ID)
 end
 
 function sh:constructPixelGlobal(dream)
-
 end
 
 function sh:constructPixel(ID)

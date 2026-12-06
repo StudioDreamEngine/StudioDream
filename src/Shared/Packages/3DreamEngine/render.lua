@@ -105,7 +105,7 @@ function lib:render(cam, canvases, dynamic, isShadow, blacklist)
 	if isShadow then
 		love.graphics.pushAll()
 		love.graphics.reset()
-		love.graphics.setMeshCullMode("none")
+		love.graphics.setMeshCullMode("front")
 		love.graphics.setDepthMode("less", true)
 		love.graphics.setBlendMode("darken", "premultiplied")
 		love.graphics.setCanvas(canvases)
