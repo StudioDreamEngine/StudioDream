@@ -85,6 +85,7 @@ function sh:buildDefines(mat, shadow)
 					float cosTheta = clamp(dot(halfVec, vec), 0.0, 1.0);
 					fresnel = F0 + (1.0 - F0) * pow(1.0 - cosTheta, 5.0);
 				#endif
+				//fresnel = vec3(0.0);
 				
 				//specular
 				vec3 nominator = NDF * G * fresnel;
@@ -102,7 +103,7 @@ function sh:buildDefines(mat, shadow)
 				#ifdef IS_PARTICLE
 					float lightAngle = 1.0;
 				#else
-					float lightAngle = max(dot(lightVec, normal), 0.0);
+					float lightAngle = max(dot(lightVec, normal), 0.5); // temp fix for weird edge
 				#endif
 				
 				return (kD * albedo * ipi + specular) * lightColor * lightAngle;

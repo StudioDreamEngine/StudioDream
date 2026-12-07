@@ -47,9 +47,9 @@ end
 
 function sh:constructPixel(ID)
 	return ([[
-	float shadow = 0.0f;
+	float shadow = 0.5f;
 	float normalBias = dot(normal, ss_vec_#ID#);
-
+	
 	if (normalBias < 0.0) {
 		shadow = 1.0;
 	} else {
