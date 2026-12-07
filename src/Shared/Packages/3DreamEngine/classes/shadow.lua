@@ -9,12 +9,12 @@ function lib:newShadow(typ, resolution)
 	return setmetatable({
 		typ = typ,
 		
-		resolution = resolution or (typ == "sun" and 2048 or 512),
+		resolution = resolution or (typ == "sun" and 4096 or 512),
 		done = false,
 		target = false,
 		refreshStepSize = typ == "sun" and 0.5 or 0.0001,
 		
-		cascadeDistance = 10,
+		cascadeDistance = 30,
 		
 		static = false,
 		smooth = true,
