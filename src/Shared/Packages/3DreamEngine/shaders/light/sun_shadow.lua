@@ -53,7 +53,7 @@ function sh:constructPixel(ID)
 	if (normalBias < 0.0) {
 		shadow = 1.0;
 	} else {
-		float blur_size = 2.0f;
+		float blur_size = 1.0f;
 		float resolution = 1024.0f;
 		float samples = 0.0f;
 		vec4 blur_result = vec4(0.0);
