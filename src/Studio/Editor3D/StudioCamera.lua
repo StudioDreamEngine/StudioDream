@@ -12,6 +12,8 @@ local MouseService = Runtime.Services.Service("MouseService") ---@class MouseSer
 local InputService = Runtime.Services.Service("InputService") ---@class InputService
 local RuntimeService = Runtime.Services.Service("RuntimeService") ---@class RuntimeService
 
+local SetPosYet = false
+
 function StudioCamera.GetTransform()
     return CameraTransform
 end
@@ -56,6 +58,12 @@ function StudioCamera.Update(dt)
         if (not Camera) then return end
         if (not Camera.Transform) then printVerbose("Camera Transform was nil, this SHOULD NOT happen") return end
         if KeyDownNum(Enum.InputCode.LeftCtrl) == 1 or KeyDownNum(Enum.InputCode.LeftShift) == 1 then return end
+
+        if not SetPosYet then -- TODO: find better method to do this
+            SetPosYet = true
+            CameraPosition = Camera.Transform.Position
+            CameraFocus = Camera.Transform.Position - Camera.Transform.Forward
+        end
 
         CameraTransform = Camera.Transform
 
