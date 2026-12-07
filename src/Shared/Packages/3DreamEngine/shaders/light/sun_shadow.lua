@@ -3,17 +3,20 @@ local lib = _3DreamEngine
 
 sh.type = "light"
 
-sh.func = "sampleShadowSun"
-
 function sh:constructDefinesGlobal(dream)
 	return self:constructDefinesGlobalCommon(dream)
 end
 
 function sh:constructDefinesGlobalCommon(dream)
 	return [[
-	float ]] .. self.func .. [[(vec3 vertexPos, vec3 pos, mat4 proj, Image tex, vec3 normal, vec3 lightDir) {
-		vec4 vertexShadowClipSpace = (proj * vec4(vertexPos, 1.0));
+	float sampleShadowSun(vec3 vertexPos, mat4 proj, Image tex, vec3 normal, vec3 lightDir, vec2 offset) {
+		vec4 vertexShadowClipSpace = (proj * vec4(vertexPos, 1.0)) + vec4(offset, 0, 0);
 		vec3 vertexShadowSpace = vertexShadowClipSpace.xyz / vertexShadowClipSpace.w;
+
+		// for now, anything outside of the shadow space is ignored
+		if (vertexShadowSpace.x > 1.0 || vertexShadowSpace.x < -1.0 || vertexShadowSpace.y > 1.0 || vertexShadowSpace.y < -1.0) {
+			return 1.0;
+		}
 
 		vec2 shadowUV = vertexShadowSpace.xy * 0.5 + 0.5;
 		shadowUV = vec2(shadowUV.x, 1.0-shadowUV.y);
@@ -21,24 +24,14 @@ function sh:constructDefinesGlobalCommon(dream)
 		float textureShadowDepth = Texel(tex, shadowUV).r;
 		float vertexShadowDepth = vertexShadowSpace.z;
 
-		if (vertexShadowSpace.x > 1.0 || vertexShadowSpace.x < -1.0) {
-			return 1.0;
-		}
-		
-		if (vertexShadowSpace.y > 1.0 || vertexShadowSpace.y < -1.0) {
-			return 1.0;
-		}
-
-		float bias = 0.0002;  
-
-		return step(vertexShadowDepth - bias, textureShadowDepth);
+		return step(vertexShadowDepth - 0.0005, textureShadowDepth);
 	}
 	]]
 end
 
 function sh:constructDefines(ID)
 	return ([[
-	uniform vec3 ss_pos_#ID#;
+	//uniform vec3 ss_pos_#ID#;
 	
 	uniform mat4 ss_proj_#ID#;
 	
@@ -54,7 +47,26 @@ end
 
 function sh:constructPixel(ID)
 	return ([[
-	float shadow = ]] .. self.func .. [[(vertexPos, ss_pos_#ID#, ss_proj_#ID#, ss_tex_#ID#, normal, ss_vec_#ID#);
+	float shadow = 0.0f;
+	float normalBias = dot(normal, ss_vec_#ID#);
+
+	if (normalBias < 0.0) {
+		shadow = 1.0;
+	} else {
+		float blur_size = 2.0f;
+		float resolution = 1024.0f;
+		float samples = 0.0f;
+		vec4 blur_result = vec4(0.0);
+
+		for (float x = -blur_size; x <= blur_size; x++) {
+			for (float y = -blur_size; y <= blur_size; y++) {
+				samples++;
+				shadow += sampleShadowSun(vertexPos, ss_proj_#ID#, ss_tex_#ID#, normal, ss_vec_#ID#, vec2(x,y)/resolution);
+			}
+		}
+
+		shadow /= samples;
+	}
 
 	if (shadow > 0.0) {
 		vec3 lightColor = ss_color_#ID# * shadow;
@@ -72,7 +84,7 @@ function sh:sendUniforms(shaderObject, light, ID)
 	local shader = shaderObject.shader
 	
 	if light.shadow.canvas then
-		shader:send("ss_pos_" .. ID, light.shadow.camera.position)
+		--shader:send("ss_pos_" .. ID, light.shadow.camera.position)
 		shader:send("ss_proj_" .. ID, light.shadow.camera.transformProj)
 		shader:send("ss_tex_" .. ID, light.shadow.canvas)
 	end
