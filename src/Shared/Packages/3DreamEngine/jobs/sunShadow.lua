@@ -26,6 +26,7 @@ function job:execute(light)
 				type = "2d" })
 		light.shadow.camera = lib:newCamera()
 		light.shadow.canvas:setWrap("clampone", "clampone")
+		light.shadow.canvas:setFilter("nearest", "nearest")
 
 		local shadowCam = light.shadow.camera
 		shadowCam.noFrustumCheck = true
