@@ -33,6 +33,12 @@ function Root:Collect()
 end
 
 -- Clear and cleanup all objects
+function Root:WarnResourceRemoval()
+    for i,v in pairs(self:GetDescendants()) do
+        v:ResourceRemoval()
+    end
+end
+
 function Root:Clear()
     printVerbose("Clearing root")
     self:ClearAllChildren()
