@@ -106,8 +106,11 @@ end
 
 function Audio:RefreshSource()
     if self.SoundObject then
+        print(debug.traceback())
+        print(self.DoesLoop,self.Volume/100,self.IsSpaceRelative,self.FilterPass)
+
         self.SoundObject:setVolume(self.Volume/100)
-        self.SoundObject:setLooping(self.DoesLoop)
+        self.SoundObject:setLooping(false)
         self:SetTimePosition(0)
         self:UpdateChannelCount()
         self:SetIsSpaceRelative(self.IsSpaceRelative)
@@ -216,8 +219,6 @@ function Audio:Update(dt)
     Audio.super.Update(dt)
 
     if self.SoundObject then
-        self:SetLoop()
-
         local Playing = self.SoundObject:isPlaying()
         self.KeepReference = Playing
 
@@ -238,13 +239,18 @@ function Audio:Update(dt)
     end
 end
 
-function Audio:OnRemove()
-    Audio.super.OnRemove(self)
-
+function Audio:ResourceRemoval()
+    Audio.super.ResourceRemoval(self)
     if self.SoundObject then
         self:Stop()
-        self.SoundObject = nil
+        self.SoundObject:release()
     end
+end
+
+function Audio:OnRemove()
+    Audio.super.OnRemove(self)
+    
+    self.SoundObject = nil
 end
 
 return Audio

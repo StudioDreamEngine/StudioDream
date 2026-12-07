@@ -136,6 +136,10 @@ function Thing:UnBindOverrides(Object)
     end
 end
 
+function Thing:ResourceRemoval()
+    -- nothin here
+end
+
 function Thing:GetPath()
     local String = self.Name
 

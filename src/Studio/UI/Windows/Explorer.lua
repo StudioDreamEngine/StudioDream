@@ -105,7 +105,6 @@ return function(Explorer)
                 Parent = NodeObj.NodeInner.Button
             })
 
-
             table.insert(NodeObj.ParentLines, ParentLine)
         end
 

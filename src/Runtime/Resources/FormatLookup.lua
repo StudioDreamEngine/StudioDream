@@ -2,10 +2,14 @@
 return {
     png = "Image",
     jpg = "Image",
+    jpeg = "Image",
     
     mp3 = "Sound",
     wav = "Sound",
     ogg = "Sound",
+    midi = "Sound",
+    mid = "Sound",
+
     sds = "Scene",
     obj = "Mesh",
     
@@ -18,6 +22,5 @@ return {
     glsl = "Shader",
     mp4 = "Video",
 
-    --jpg = "Image",
-    --jpeg = "Image",
+   
 }

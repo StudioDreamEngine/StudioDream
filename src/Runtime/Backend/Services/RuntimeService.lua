@@ -24,6 +24,8 @@ function RuntimeService:Stop()
     Running = false
     RuntimeService.Quitting:Invoke()
 
+    Runtime.Things.Root:WarnResourceRemoval()
+
     Runtime.Project.Unload()
     local Orphans = Runtime.Things.Root:Clear()
 
