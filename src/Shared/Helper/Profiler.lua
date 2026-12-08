@@ -7,14 +7,14 @@ end
 function Profiler.Benchmark(Name, AlertStart)
     local Benchmark = {}
 
-    local Start = love.timer.getTime()
+    local Start = Utils.GetTime()
 
     if AlertStart then
         printVerbose("Starting Benchmark: "..Name)
     end
 
     function Benchmark.End()
-        local Diff = love.timer.getTime() - Start
+        local Diff = Utils.GetTime() - Start
 
         printVerbose("Completed Benchmark: "..Name.." in "..tostring(Diff*1000).."ms")
     end

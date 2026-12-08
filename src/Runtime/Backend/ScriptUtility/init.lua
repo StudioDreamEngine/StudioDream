@@ -130,7 +130,6 @@ function ScriptUtil.CreateGlobals(Script)
         xpcall = xpcall,
 
         Transform3D = Transform3D,
-        Transform2D = Transform2D,
         Vector2 = Vector2,
         Vector3 = Vector3,
         Pivot2D = Pivot2D,

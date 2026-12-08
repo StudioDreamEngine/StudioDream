@@ -54,24 +54,29 @@ function Templates.CreateRoot()
         Name = "Root"
     }
 
-    -- This is the internal tree used for the studio and client, blocked off from user scripts
-    local RenderRoot = Things.Create("Root", "RenderRoot") { -- dumbass hack
-        Name = "RenderRoot"
-    }
+    local Viewport, WindowViewport
 
-    ---@module 'ViewportLite'
-    local Viewport = Things.Create("ViewportLite") {
-        Name = "ViewportInternal",
-        Parent = RenderRoot
-    }
+    if Runtime.Client then
+        -- This is the internal tree used for the studio and client, blocked off from user scripts
+        local RenderRoot = Things.Create("Root", "RenderRoot") { -- dumbass hack
+            Name = "RenderRoot"
+        }
 
-    local WindowViewport = Things.Create("ViewportLite") {
-        Name = "ViewportWindow",
-        IsWindow = true,
-        Parent = RenderRoot
-    }
+        ---@module 'ViewportLite'
+        Viewport = Things.Create("ViewportLite") {
+            Name = "ViewportInternal",
+            Parent = RenderRoot
+        }
 
-    Runtime.Renderer.ViewportManager.SetViewports(Viewport, WindowViewport)
+        WindowViewport = Things.Create("ViewportLite") {
+            Name = "ViewportWindow",
+            IsWindow = true,
+            Parent = RenderRoot
+        }
+
+        Runtime.Renderer.ViewportManager.SetViewports(Viewport, WindowViewport)
+    end
+
     return Root, Viewport, WindowViewport
 end
 

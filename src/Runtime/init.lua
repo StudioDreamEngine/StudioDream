@@ -8,15 +8,25 @@ function Runtime.Init()
     Profiler.Init()
     Platform.Init("StudioDream")
 
-    Runtime.Backend2D = Runtime.Renderer.Get2DBackend()
-    Runtime.Backend3D = Runtime.Renderer.Get3DBackend()
+    Runtime.Client = (love and true or false)
+    Runtime.Server = not Runtime.Client
 
-    Runtime.Backend2D.ManageCompat()
+    print("Client Mode:",Runtime.Client)
+    print("Server Mode:",Runtime.Server)
+
+    if Runtime.Client then
+        Runtime.Backend3D = Runtime.Renderer.Get3DBackend()
+
+        Runtime.Backend2D = Runtime.Renderer.Get2DBackend()
+        Runtime.Backend2D.ManageCompat()
+
+        Runtime.Renderer.Init()
+    else
+        Runtime.Backend2D = {}
+        Runtime.Renderer = {}
+    end
 
     Runtime.Resources.Init()
-
-    Runtime.Renderer.Init()
-
     Runtime.Things.Init()
 
     -- init WindowManager here, as doing it in PostInit can fuck up the splash screen and resizing routines (for some reason)
@@ -39,7 +49,9 @@ function Runtime.PostInit()
 
     Runtime.Things.CreateApiDump()
 
-    Runtime.Backend3D.Init()
+    if Runtime.Client then
+        Runtime.Backend3D.Init()
+    end
 
     Runtime.Project = require("Runtime.Project")
     Runtime.Project.Init()

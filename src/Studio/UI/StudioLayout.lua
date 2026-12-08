@@ -318,14 +318,12 @@ function StudioLayout.CreateLayout()
         CornerRadius = 0,
     })
 
-    StudioLayout.CreateWindow("InsertObject", {
-        Size = Pivot2D.FromScale(0.25,.25),
-        Position = Pivot2D.FromScale(.5,1),
-        Pivot = Vector2.new(0,0),
-        Layer = 101,
-        Modal = true,
-        Closable = true,
-        Name = "Insert Object"
+    StudioLayout.CreateWindow("Notification", {
+        Size = Pivot2D.FromScale(0.1,1),
+        Pivot = Vector2.new(0,0.5),
+        Position = Pivot2D.FromScale(0,0.5),
+        Layer = 999,
+        TopLevel = true
     })
 
     StudioLayout.CreateWindow("Inspector", {
@@ -344,15 +342,17 @@ function StudioLayout.CreateLayout()
         Pivot = Vector2.new(1,0),
         CornerRadius = 0,
     })
-
-    StudioLayout.CreateWindow("Notification", {
-        Size = Pivot2D.FromScale(0.1,1),
-        Pivot = Vector2.new(0,0.5),
-        Position = Pivot2D.FromScale(0,0.5),
-        Layer = 999,
-        TopLevel = true
+    
+    StudioLayout.CreateWindow("InsertObject", {
+        Size = Pivot2D.FromScale(0.25,.25),
+        Position = Pivot2D.FromScale(.5,1),
+        Pivot = Vector2.new(0,0),
+        Layer = 101,
+        Modal = true,
+        Closable = true,
+        Name = "Insert Object"
     })
-
+    
     StudioLayout.CreateWindow("Output", {
         Position = Pivot2D.FromScale(0.15,1),
         Size = Pivot2D.FromScale(0.65,.2),
@@ -433,6 +433,13 @@ function StudioLayout.CreateLayout()
         Layer = 50,
         CornerRadius = 100,
     })
+    
+    StudioLayout.CreateWindow("Macros", {
+        Position = Pivot2D.FromScale(0,1),
+        Size = Pivot2D.FromScale(0.15,0.2),
+        Pivot = Vector2.new(0,1),
+        Name = "Macros"
+    })
 
     -- TODO: Default visibility property
     StudioLayout.ToggleWindow(StudioLayout.GetHandle("Windows.InsertObject"), false)
@@ -453,13 +460,6 @@ function StudioLayout.CreateLayout()
             Shadows = true,
         })
     end
-
-    StudioLayout.CreateWindow("Macros", {
-        Position = Pivot2D.FromScale(0,1),
-        Size = Pivot2D.FromScale(0.15,0.2),
-        Pivot = Vector2.new(0,1),
-        Name = "Macros"
-    })
 
     --print(Runtime.Things.RenderRoot:GetDescendantTree())
     

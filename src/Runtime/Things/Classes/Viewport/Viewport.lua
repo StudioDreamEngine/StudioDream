@@ -107,6 +107,8 @@ function Viewport:SetBacking(BackingViewport)
 end
 
 function Viewport:CreateNew()
+    if Runtime.Server then return end
+
     if self.ViewportCanvas then
         self.ViewportCanvas:release()
         self.StencilCanvas:release()

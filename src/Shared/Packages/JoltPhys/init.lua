@@ -52,7 +52,7 @@ jolt.JPH_Activation_DontActivate = 1
 function jolt.Load()
     joltLib = ffi.load(package.searchpath("libjoltc", package.cpath))
 
-    local Header = love.filesystem.read("Shared/Packages/JoltPhys/Jolt.h")
+    local Header = Filesystem.read("Shared/Packages/JoltPhys/Jolt.h")
     assert(Header, "Couldnt find joltC header")
 
     ffi.cdef(Header)
@@ -145,11 +145,12 @@ function jolt.CreateShape(ShapeType, Data)
     if ShapeType == "Box" then
         Shape = joltLib.JPH_BoxShape_Create(jolt.ConvertTo(Data.Size), 0.05)
     elseif ShapeType == "Sphere" then
-        Shape = joltLib.JPH_SphereShape_Create(Data.Size:Magnitude()/2)
+        Shape = joltLib.JPH_SphereShape_Create((Data.Size:Magnitude()/2) * 1.2)
     --elseif ShapeType == "Capsule" then -- should i even care
     --elseif ShapeType == "Mesh" then -- This type should only be used WHEN NEEDED. its probably not very performance friendly!
     else
-        error("Unsupported Shape "..ShapeType)
+        warn("Unsupported Shape "..ShapeType..", defaulting to sphere.")
+        Shape = joltLib.JPH_SphereShape_Create(Data.Size:Magnitude()/2)
     end
     
     return Shape and ffi.cast("const JPH_Shape*", Shape)

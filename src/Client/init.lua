@@ -51,6 +51,17 @@ function Client.Init()
         }
     end
 
+    Runtime.Things.Create("TextButton") {
+        Parent = Runtime.Things.RenderRoot,
+        Size = Pivot2D.FromScale(0.1,0.1),
+        Position = Pivot2D.FromScale(0,0.1),
+        Layer = 999,
+        Text = "Test reload",
+        Clicked = function()
+            RuntimeService:Stop()
+        end
+    }
+
     -- 
     Runtime.Project.LoadedProject:Connect(function()
         local MainScene = Runtime.Project.Config.Get("MainScene")

@@ -20,7 +20,10 @@ Runtime.Resources.UnloadedIdentifier:Connect(function(IdentifierID)
 end)
 
 function RootScene.UnloadEnviornment()
-    CurrentEnv:RemoveParent(Root)
+    if CurrentEnv.Parent then
+        CurrentEnv:RemoveParent(Root)
+    end
+    
     CurrentEnv = nil
 
     RootScene.ConfigureTargets()

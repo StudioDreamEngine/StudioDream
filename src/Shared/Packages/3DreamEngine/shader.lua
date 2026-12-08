@@ -25,7 +25,7 @@ if _DEBUGMODE and love.graphics then
 			print("-----------------")
 			
 			--dump shader in case of error
-			ReportLog.Write("shaderErrored.glsl", pixel)
+			if ReportLog then ReportLog.Write("shaderErrored.glsl", pixel) end -- Only love has ReportLog
 			error("shader compile failed")
 		end
 		local sh = love.graphics.newShader_old(pixel, vertex)

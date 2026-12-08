@@ -21,6 +21,8 @@ LoveEvents.JoystickAdded = Signal:New("JoystickDisconnected")
 LoveEvents.JoystickReleased = Signal:New("JoystickReleased")
 LoveEvents.JoystickPressed = Signal:New("JoystickPressed")
 
+if (not love) then return LoveEvents end
+
 ---@param Event Signal
 for EventName, Event in pairs(LoveEvents) do
     love[string.lower(EventName)] = function(...) 

@@ -7,7 +7,7 @@ local Switches = {
     Target = {
         Type = "String",
         Flag = "Target",
-        Valid = {"Client", "Studio"}
+        Valid = {"Client", "Studio", "Empty"}
     },
     DebugDraw = {
         Type = "Switch",

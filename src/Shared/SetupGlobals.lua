@@ -15,12 +15,15 @@ return function ()
 
     -- Packages
     printVerbose("Setting up LUA packages")
-    Dream = require("Shared.Packages.3DreamEngine")
     JSON = require("Shared.Packages.json")
     TweenFunctions = require("Shared.Packages.Tweener")
-    require("Shared.Packages.lovezip")
     DiscordRPC = require("Shared.Packages.discordRPC")
     NAML = require("Shared.Packages.NAML")
+
+    if love then
+        Dream = require("Shared.Packages.3DreamEngine")
+        require("Shared.Packages.lovezip")
+    end
 
     require("table.clear")
 
@@ -30,6 +33,7 @@ return function ()
 
     -- Helpers
     printVerbose("Setting up helpers & types")
+    Filesystem = require("Shared.Helper.Filesystem")
     Signal = require("Shared.Helper.Signal")
     Scheduler = require("Shared.Helper.Scheduler")
     Utils = require("Shared.Helper.Utils")

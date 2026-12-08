@@ -48,10 +48,11 @@ end
 
 local DefaultFilter = SpatialService:FilterInformation({}, Enum.SpatialFilterType.Blacklist)
 
-local Raycast = Dream:getExtension("raytrace")
+local Raycast = Dream and Dream:getExtension("raytrace")
 
 -- Internal function to clear variables that may be leftover
 function SpatialService:ClearCasts()
+	if Runtime.Server then return end
 	Raycast:clear()
 end
 
@@ -62,6 +63,8 @@ end
 	FilterInformation: what objects the ray ignores or does not ignore, created with SpatialService.FilterInformation
 ]]
 function SpatialService:Raycast(Origin, Direction, WorldObject, FilterInformation)
+	if Runtime.Server then return end
+
 	assert(WorldObject, "Internal raycast function requires a WorldObject!")
 
 	local CastResult = Raycast:cast(WorldObject, Origin:ToDream(), Direction:ToDream(), FilterInformation or DefaultFilter)

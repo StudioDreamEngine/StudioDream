@@ -71,8 +71,6 @@ end
 function Root:SetEnvironmentViewport(New)
     self.EnvironmentViewport = New
     self.ViewportChanged:Invoke()
-
-    --Runtime.SelectionPriority.BindEnviornment(New)
 end
 
 function Root:SetLODDistance(Number)

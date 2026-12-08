@@ -14,6 +14,7 @@ function Drawable3D:new()
     self.BoundingSphere = Dream:newBoundingSphere()
 
     self.WorldChanged = Signal:New("PhysicsWorldChanged")
+    self.World = nil
 
     self.Collidable = true
     self.Dynamic = false
@@ -81,6 +82,9 @@ function Drawable3D:OnRemove()
     self:DestroyShape()
 
     self.Physics = {}
+    self.World = nil
+
+    self.Material = nil
     table.clear(self.MaterialList) -- for some insane reason this keeps enviornment 
 
     Drawable3D.super.OnRemove(self)

@@ -552,7 +552,7 @@ function lib:present(camera, canvases, lite)
 		if (not currentCanvas) then return end
 
 		for d, s in pairs(canvasesDebug) do
-			if type(s) == "userdata" and s:isReadable() then
+			if type(s) == "userdata" and s:isReadable() and s:getTextureType() == "2d" then
 				local b = brightness[d] or 1
 				local h = w / s:getWidth() * s:getHeight()
 				maxHeight = math.max(maxHeight, h)

@@ -8,6 +8,7 @@ MouseService.CurrentCursor = '' -- gotta make sure this is read-only for Scripts
 -- honestly, we really need to add ScriptCapability shit anyway; but that'll be really annoyingggg :3
 
 function MouseService.Init()
+    if Runtime.Server then return end
     MouseService:LoadCursorPack("Assets/Cursors/")
 end
 

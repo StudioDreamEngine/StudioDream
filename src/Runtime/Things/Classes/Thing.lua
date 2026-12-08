@@ -328,7 +328,7 @@ function Thing:RemoveChild(Object)
         self.ChildrenChanged:Invoke(Enum.Hierachy.Removed, Object)
         self.Children[Object.UUID] = nil
     else
-        print("Attempted to remove child from parent that was not in parent, "..tostring(Object))
+        print("Attempted to remove child "..tostring(Object).." from parent "..tostring(self)..", no child found.")
         print(debug.traceback())
     end
 
@@ -373,6 +373,10 @@ function Thing:SetParent(NewParent)
         printVerbose(debug.traceback())
 
         return false, CouldRecurse
+    end
+
+    if type(NewParent) ~= "nil" and self.Unreferenced then
+        warn("Re-parenting destroyed object, this could result in un-intended behavior")
     end
 
     self.OrphanedPath = self:GetPath()
@@ -461,7 +465,6 @@ end
 
 function Thing:OnRemove()
     self.Unreferenced = true
-
     self.OnDestroy:Invoke(self)
     
     for _,Signal in pairs(self.PlaceholderSignals) do
@@ -473,6 +476,7 @@ function Thing:OnRemove()
     table.clear(self.PlaceholderSignals)
 
     self:SetParent()
+    self.ShouldProcess = false -- Once we finally make it unreferenced, and set its parent, we can then safely disable it from being processed
 
     for _, Parent in pairs(self.Parents) do
         Parent:RemoveChild(self)

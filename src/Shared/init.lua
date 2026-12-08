@@ -1,7 +1,8 @@
 Shared = {}
+local ffi = require("ffi")
 
 -- Configure CPath
-local CurrentOS = love.system.getOS()
+local CurrentOS = ffi.os
 
 local Extensions = {
     Linux = "so",
@@ -69,15 +70,20 @@ function Shared.Init(Args)
     Runtime.Init()
 
     -- TODO: Move to runtime
-    local Thing = love.image.newImageData("/Assets/Icons/"..FLAGS.Target..".png")
-    love.window.setIcon(Thing)
+    if love then
+        local Thing = love.image.newImageData("/Assets/Icons/"..FLAGS.Target..".png")
+        love.window.setIcon(Thing)
+    end
 
-    Shared.OnQuit = Signal:New("IQUITIT!")
+    Shared.OnQuit = Signal:New("IQUIT!")
 
     printVerbose("Runtime ready, Starting Splash")
 
     Shared.Splash = require("Shared.Splash")
-    Shared.Splash.Create()
+    
+    if love then
+        Shared.Splash.Create()
+    end
 
     Scheduler.NewTask(Shared.Splash.Load)
 

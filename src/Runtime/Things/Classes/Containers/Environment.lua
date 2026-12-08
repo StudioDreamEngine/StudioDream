@@ -68,6 +68,7 @@ function Environment:HandlePhysicsHierachy(Child)
 end
 
 function Environment:Clear()
+    self.PhysicsBodies = {}
     table.clear(self.Objects)
     table.clear(self.Lights)
 end
@@ -118,6 +119,8 @@ function Environment:OnRemove()
 
     Jolt.DestroyWorld(self.PhysicsWorld)
     self.PhysicsWorld = nil
+
+    print("Disposing of Environment object..")
 end
 
 function Environment:Present()

@@ -30,11 +30,11 @@ function RuntimeService:Stop()
     local Orphans = Runtime.Things.Root:Clear()
 
     if #Orphans > 0 then
-        warn("There are still orphaned objects, project reload may be unsuccessful.")
+        warn("There are still orphaned objects, Project reload may be unsuccessful!")
     end
 
-    Runtime.Project.Reload()
-    Runtime.Project.LoadedProject:Invoke()
+    --Runtime.Project.Reload()
+    --Runtime.Project.LoadedProject:Invoke()
 end
 
 -- Returns the current time since the game has started, calculated based of DeltaTime
