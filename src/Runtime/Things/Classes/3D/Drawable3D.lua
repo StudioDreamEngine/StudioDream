@@ -58,9 +58,7 @@ end
 function Drawable3D:SetCollidable(New)
     self.Collidable = New
 
-    if (not self.Collidable) then -- We dont need to care about adding the body back, HandlePhysicsHierachy does that for us once Collidable is true
-        self:DestroyBody()
-    end
+    self:UpdateBodyShape()
 end
 
 function Drawable3D:DestroyBody()
@@ -156,9 +154,14 @@ end
 -- Change the actual body shape of the jolt body if needed
 function Drawable3D:UpdateBodyShape()
     if (not self.Physics.Body) then return end
-    if (not self.Physics.Shape) then return end
 
-    Jolt.ChangeBodyShape(self.Physics.Body, self.Physics.Shape)
+    local TargetShape = Jolt.GetEmptyShape()
+
+    if self.Collidable then
+        TargetShape = self.Physics.Shape or TargetShape
+    end
+
+    Jolt.ChangeBodyShape(self.Physics.Body, TargetShape)
 end
 
 function Drawable3D:SetScale(NewScale)
@@ -191,8 +194,13 @@ function Drawable3D:UpdateBounds()
     self.BoundingSphere = Dream:newBoundingSphere(self.Drawable:updateBoundingSphere(self.Scale:Magnitude()))
 end
 
-function Drawable3D:CanAddBody()
-    return self.Collidable
+function Drawable3D:GetVelocity()
+    return self.Physics.Body.GetVelocity()
+end
+
+function Drawable3D:SetVelocity(NewVelocity)
+    self.Velocity = NewVelocity
+    self.Physics.Body.SetVelocity(NewVelocity)
 end
 
 function Drawable3D:AddTask()

@@ -21,7 +21,10 @@ function Backend.Init()
 end
 
 function Backend.Update(dt)
-    Runtime.InterfaceManager.Update(dt)
+    if Runtime.Client then
+        Runtime.InterfaceManager.Update(dt)
+    end
+    
     Runtime.Services.Update(dt)
     Runtime.SelectionPriority.Update()
 end

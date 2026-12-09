@@ -58,6 +58,10 @@ function jolt.Load()
     ffi.cdef(Header)
 end
 
+function jolt.GetEmptyShape()
+    return ffi.cast("struct JPH_Shape *", Jolt.EmptyShape)
+end
+
 -- Create basic systems needed for jolt, as per the joltc hello world
 function jolt.Init()   
     printVerbose("Initalizing jolt")

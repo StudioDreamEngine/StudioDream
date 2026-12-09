@@ -62,6 +62,8 @@ function MouseService:SetMouseMode(MouseMode)
 end
 
 function MouseService.Update(dt)
+    if Runtime.Server then return end
+
     if MouseService.MouseMode == Enum.MouseMode.Locked then
         Backend2D.SetMousePosition(MouseService.LockPosition)
     end

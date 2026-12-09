@@ -65,7 +65,9 @@ function Templates.CreateRoot()
         ---@module 'ViewportLite'
         Viewport = Things.Create("ViewportLite") {
             Name = "ViewportInternal",
-            Parent = RenderRoot
+            Parent = RenderRoot,
+            BackgroundTransparency = 0,
+            BackgroundColor = Color.new(0.2)
         }
 
         WindowViewport = Things.Create("ViewportLite") {

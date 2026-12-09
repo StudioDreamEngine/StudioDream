@@ -26,7 +26,9 @@ function Lighting:new()
 
     self.Sky = nil
 
-    SkyRenderer = Runtime.Backend3D.SkyRenderer
+    if Runtime.Client then
+        SkyRenderer = Runtime.Backend3D.SkyRenderer
+    end
 end
 
 function Lighting:DefineAPI()

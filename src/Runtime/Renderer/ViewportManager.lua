@@ -141,6 +141,8 @@ function ViewportManager.GetMouseOffset()
     return -WindowViewport.Position.Offset
 end
 
+local ImageEyes = love.graphics.newImage("Assets/Templates/ImageEyes.png")
+
 function ViewportManager.Render()
     Rendered = 0
     
@@ -154,7 +156,8 @@ function ViewportManager.Render()
     local ViewportOffset = -WindowViewport.Position.Offset
 
     love.graphics.translate(ViewportOffset.X, ViewportOffset.Y)
-    RootViewport:Draw()
+    love.graphics.draw(ImageEyes,0,0)
+    RootViewport:DrawStyle()
 end
 
 return ViewportManager

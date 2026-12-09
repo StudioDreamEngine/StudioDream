@@ -20,3 +20,27 @@ Shared.Init({
     "Empty",
     "--Verbose"
 })
+
+local LastUpdate = os.clock()
+local MaxTicks = nil
+local TotalTicks = 0
+
+if MaxTicks then
+    print("Running for", MaxTicks, "ticks")
+else
+    print("Initalization finished, Running server indefinitely")
+end
+
+while true do
+    if MaxTicks and TotalTicks > MaxTicks then
+        print("Ran for", MaxTicks, "ticks, stopping execution.")
+        break
+    end
+
+    if os.clock() - LastUpdate > 1/60 then -- simple busy wait
+        LastUpdate = os.clock()
+        TotalTicks = TotalTicks + 1
+
+        Shared.Update(1/60)
+    end
+end

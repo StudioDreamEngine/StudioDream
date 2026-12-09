@@ -30,7 +30,9 @@ function Sky:new()
     self.Sky = nil
     self.SkyBlockCube = nil
 
-    SkyRenderer = Runtime.Backend3D.SkyRenderer
+    if Runtime.Client then
+        SkyRenderer = Runtime.Backend3D.SkyRenderer
+    end
 
     self.Linked = false
 
@@ -75,7 +77,7 @@ function Sky:SetSunBrightness(Number)
 end
 
 function Sky:UpdateValues()
-    if self.Linked then
+    if self.Linked and SkyRenderer then
         SkyRenderer.Time = self.Time
         SkyRenderer.Latitude = self.Latitude
         SkyRenderer.MoonBrightness = self.MoonBrightness

@@ -59,7 +59,7 @@ function Environment:Raycast(origin, direction, FilterInformation)
 end
 
 function Environment:HandlePhysicsHierachy(Child)
-    if (not self.PhysicsBodies[Child]) and Child:CanAddBody() then -- Add new body
+    if (not self.PhysicsBodies[Child]) then -- Add new body
         self.PhysicsBodies[Child] = true
 
         Child.World = self
@@ -107,7 +107,7 @@ function Environment:PhysicsPostStep(Descendants)
     ---@param Child Drawable3D
     for _, Child in pairs(Descendants) do
         Child.Transform = Child:GetPhysicsTransform()
-        --Child.Velocity = Vector3.FromBullet(Child.PhysicsBody:getLinearVelocity())
+        Child.Velocity = Child:GetVelocity()
         Child:UpdateMatrix()
     end
 end

@@ -16,7 +16,10 @@ function Light:new()
     self.ShadowResolution = 1
     self.Shadow = nil
     self.Attenuation = 2.0
-    self.Light = Dream:newLight(self.LightType, Dream.vec3(0, 0, 0), Dream.vec3(1.0, 1.0, 1.0), 1.0)
+
+    if Runtime.Client then
+        self.Light = Dream:newLight(self.LightType, Dream.vec3(0, 0, 0), Dream.vec3(1.0, 1.0, 1.0), 1.0)
+    end
 
     local LightImage = Runtime.Resources.LoadResourceFromIdentifier("Internal/Light.png")
     --self.Mesh, self.Drawable, self.BufferID = Renderer.Billboard.CreateBillboard(LightImage)

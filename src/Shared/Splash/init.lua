@@ -151,12 +151,17 @@ function Splash.Load()
     end
 
     Scheduler.Yield() -- Yield, otherwise intro animation lags for a frame
-    printVerbose("Finished Initalization, Playing Splash out")
 
-    if (not FLAGS.SecondRun) then
-        Splash.Out()
-    elseif SplashContainer then
-        SplashContainer:Destroy()
+    if Runtime.Client then
+        printVerbose("Finished Initalization, Playing Splash out")
+
+        if (not FLAGS.SecondRun) then
+            Splash.Out()
+        elseif SplashContainer then
+            SplashContainer:Destroy()
+        end
+    else
+        printVerbose("Finished Server Initalization")
     end
 
     if FLAGS.SecondRun and Shared.Target ~= "Client" then

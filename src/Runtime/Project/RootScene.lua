@@ -125,6 +125,8 @@ function RootScene.ConfigureTargets()
     if Root.EnvironmentViewport and Root.HudViewport then
         print("Configuring targets")
 
+        print(Root:GetEnvironment())
+
         Root.EnvironmentViewport:SetRenderContainer(Root:GetEnvironment())
         Root.HudViewport:SetRenderContainer(Root:GetHUD())
     end

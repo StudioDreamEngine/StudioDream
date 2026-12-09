@@ -72,6 +72,11 @@ end
 	Intended to be a way to simplify loading resources from Identifiers or IDs
 ]]
 function Resources.LoadResourceFromIdentifier(Identifier, Object, ResourceInfo)
+	if Runtime.Server then
+		print("Resource loading is currently disabled server-side, this does mean scenes also cannot load")
+		return
+	end
+
 	if (not Identifier) then return end
 
 	-- TODO: Should we deprecate using identifiers for LoadResourceFromIdentifier?

@@ -22,42 +22,73 @@ function Profiler.Benchmark(Name, AlertStart)
     return Benchmark
 end
 
-function Profiler.Start(Name)
-    Dream.delton:start(Name)
+if Dream then
+    function Profiler.Start(Name)
+        Dream.delton:start(Name)
 
-    if Profiler.Frame then
-        Jprof.push(Name)
+        if Profiler.Frame then
+            Jprof.push(Name)
+        end
     end
-end
 
-function Profiler.EndStart(Name)
-    Dream.delton:stop(Name)
-    Dream.delton:start(Name)
+    function Profiler.EndStart(Name)
+        Dream.delton:stop(Name)
+        Dream.delton:start(Name)
 
-    if Profiler.Frame then
-        Jprof.pop()
-        Jprof.push(Name)
+        if Profiler.Frame then
+            Jprof.pop()
+            Jprof.push(Name)
+        end
     end
-end
 
-function Profiler.End(Name)
-    Dream.delton:stop(Name)
+    function Profiler.End(Name)
+        Dream.delton:stop(Name)
 
-    if Profiler.Frame then
-        Jprof.pop(Name)
+        if Profiler.Frame then
+            Jprof.pop(Name)
+        end
     end
-end
 
-function Profiler.Step()
-    Dream.delton:step()
-end
+    function Profiler.Step()
+        Dream.delton:step()
+    end
 
-function Profiler.Render()
-    Dream.delton:present()
-end
+    function Profiler.Render()
+        Dream.delton:present()
+    end
 
-function Profiler.Quit()
-    Jprof.write("prof.mpack")
+    function Profiler.Quit()
+        Jprof.write("prof.mpack")
+    end
+else
+    function Profiler.Start(Name)
+        if Profiler.Frame then
+            Jprof.push(Name)
+        end
+    end
+
+    function Profiler.EndStart(Name)
+        if Profiler.Frame then
+            Jprof.pop()
+            Jprof.push(Name)
+        end
+    end
+
+    function Profiler.End(Name)
+        if Profiler.Frame then
+            Jprof.pop(Name)
+        end
+    end
+
+    function Profiler.Step()
+    end
+
+    function Profiler.Render()
+    end
+
+    function Profiler.Quit()
+        Jprof.write("prof.mpack")
+    end
 end
 
 return Profiler
