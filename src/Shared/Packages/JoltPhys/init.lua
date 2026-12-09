@@ -189,7 +189,7 @@ function jolt.AddBody(World, Dynamic)
 
     function BodyObject.GetVelocity()
         local Velocity = ffi.new("JPH_Vec3")
-        joltLib.JPH_Body_GetLinearVelocity(BodyObject.BodyPtr, Velocity)
+        joltLib.JPH_Body_GetLinearVelocity(ffi.cast("struct JPH_Body*", BodyObject.BodyPtr), Velocity)
 
         return jolt.ConvertFrom(Velocity, "Vec3")
     end
@@ -197,7 +197,7 @@ function jolt.AddBody(World, Dynamic)
     function BodyObject.SetVelocity(Velocity)
         local JoltV = jolt.ConvertTo(Velocity)
 
-        joltLib.JPH_Body_SetLinearVelocity(BodyObject.BodyPtr, ffi.cast("const JPH_Vec3*", JoltV))
+        joltLib.JPH_Body_SetLinearVelocity(ffi.cast("struct JPH_Body*", BodyObject.BodyPtr), ffi.cast("const JPH_Vec3*", JoltV))
     end
 
     function BodyObject.SetTransform(Transform)

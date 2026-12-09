@@ -17,6 +17,8 @@ function Environment:new()
     self.Camera = nil
 
     self.StepPhysics = false
+    self.PausePhysics = false
+
     self.CollisionSteps = 1
     self.Gravity = Vector3.new(0,-10,0)
 
@@ -37,9 +39,9 @@ function Environment:DefineAPI()
     Environment.super.DefineAPI(self)
 
     self.Proxy.Icon("Environment")
-    self.Proxy.Property("Vector3 Gravity", "boolean StepPhysics", "Thing Camera")
+    self.Proxy.Property("Vector3 Gravity", "boolean PausePhysics", "Thing Camera")
     
-    self.Proxy.Group("Physics", "Gravity", "StepPhysics")
+    self.Proxy.Group("Physics", "Gravity", "PausePhysics")
     self.Proxy.Group("Rendering", "Camera")
     
     self.Proxy.MakeCreatable()
@@ -129,13 +131,17 @@ function Environment:Present()
     end
 end
 
+function Environment:CanStep()
+    return self.StepPhysics and (not self.PausePhysics)
+end
+
 function Environment:Update(dt)
     Environment.super.Update(self, dt)
 
     local Descendants = self:ManageWorldHierachy()
     local StepBench = love.timer.getTime()
 
-    if self.StepPhysics then
+    if self:CanStep() then
         Profiler.Start("Step Physics")
             Jolt.StepPhysicsWorld(dt, self.CollisionSteps, self.PhysicsWorld)
         Profiler.EndStart("Step Physics - PostStep")
