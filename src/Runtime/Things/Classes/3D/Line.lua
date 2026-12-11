@@ -29,12 +29,7 @@ function Line:ConvertPoses()
     if Environment then
         local Cam = Environment.Camera
         if Cam then
-            local RelativeFirst = (Cam.Transform * Transform3D.FromPosition(self.StartPosition)).Position
-            local RelativeSecond = (Cam.Transform * Transform3D.FromPosition(self.EndPosition)).Position
-            local First = Cam:ScreenTo2DPoint(RelativeFirst)
-            local Second,IsVisible = Cam:ScreenTo2DPoint(RelativeSecond)
-
-            return First,Second,IsVisible
+            return Cam:WorldToScreenPoint(self.StartPosition), Cam:WorldToScreenPoint(self.EndPosition)
         end
     end
     return Vector2.new(0,0),Vector2.new(0,0)
@@ -47,12 +42,11 @@ end
 function Line:Draw()
     --Line.super.Draw(self)
 
-    local Start,End,IsVisible = self:ConvertPoses()
-    if IsVisible then
-        print(Start,End)
+    local Start,End = self:ConvertPoses()
+    
+    if Start and End then
         love.graphics.line(Start.X,Start.Y,End.X,End.Y)
     end
-    
 end
 
 return Line

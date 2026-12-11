@@ -103,7 +103,7 @@ function ViewportManager.RenderViewport3D(Viewport, Buffer)
 
             --Dream:draw(Runtime.Backend3D.GetAdorns())
             Dream:addLight(Runtime.Backend3D.SunLight)
-            --Dream:addLight(Runtime.Backend3D.MoonLight)
+            Dream:addLight(Runtime.Backend3D.MoonLight)
             Viewport:Present()
             Runtime.Backend3D.PresentAdorns()
 

@@ -107,37 +107,44 @@ function Camera:GetFocalLength()
     return math.tan(CamFov / 2)
 end
 
--- https://devforum.roblox.com/t/converting-3d-position-into-2d-screen-position/1739963/5
-function Camera:ScreenTo2DPoint(Vector)
-    local ViewportSize = self.Viewport.AbsoluteSize
-	local AspectRatio = ViewportSize.X/ViewportSize.Y
-	
-	local VerticalFoV = math.rad(self.FieldOfView)
-	
-    local IsScreen = true
+function Camera:WorldToScreenPoint(Position)
+    local AsMatrix = Dream.mat4(
+        1,0,0,Position.X,
+        0,1,0,Position.Y,
+        0,0,1,Position.Z,
+        0,0,0,1
+    )
 
-	local ScreenSizeY = 2*math.tan(VerticalFoV/2)
-	local ScreenSizeX = AspectRatio*ScreenSizeY
-
-    local Result = self.Transform:Inverse()*Vector
-	local RelativePosition = Vector3.new(Result.Position.X,Result.Position.Y,Result.Position.Z)
-
-    if RelativePosition.Z >= -0.0001 then
-        return Vector2.new(0,0),false
+    local PointNDC = self.Drawable.transformProj * AsMatrix
+    
+    if PointNDC[12] < 0.0 then -- if its offscreen, return nil
+        return nil
     end
 
-	local ScreenPositionX = RelativePosition.X/-RelativePosition.Z
-	local ScreenPositionY = RelativePosition.Y/-RelativePosition.Z
+    PointNDC = Vector3.new(PointNDC[4], PointNDC[8], PointNDC[12]) / PointNDC[16]
+    PointNDC = Vector2.new(PointNDC.X, -PointNDC.Y)
 
-    local IsFront = RelativePosition.Z < 0
+    return (PointNDC * 0.5 + 0.5) * self.Viewport.AbsoluteSize
+end
 
-    local ThePointScale = Vector2.new(0.5 + ScreenPositionX/ScreenSizeX,0.5 - ScreenPositionY/ScreenSizeY)
+function Camera:LocalToScreenPoint(Position)
+    local AsMatrix = Dream.mat4(
+        1,0,0,Position.X,
+        0,1,0,Position.Y,
+        0,0,1,Position.Z,
+        0,0,0,1
+    )
 
-	IsScreen = IsFront and ThePointScale.X >= 0 and ThePointScale.X <= 1 and ThePointScale.Y >= 0 and ThePointScale.Y <= 1
+    local PointNDC = self.Drawable.transformProjOrigin * AsMatrix
 
-    local ThePointOffset = ThePointScale*ViewportSize
+    if PointNDC[12] < 0.0 then -- if its offscreen, return nil
+        return nil
+    end
 
-    return ThePointOffset , IsScreen
+    PointNDC = Vector3.new(PointNDC[4], PointNDC[8], PointNDC[12]) / PointNDC[16]
+    PointNDC = Vector2.new(PointNDC.X, -PointNDC.Y)
+
+    return (PointNDC * 0.5 + 0.5) * self.Viewport.AbsoluteSize
 end
 
 function Camera:ScreenToWorldSpace(vec2) -- Alot of reaserch :sob: i dont want any more math
