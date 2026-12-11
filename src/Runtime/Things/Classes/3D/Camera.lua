@@ -121,10 +121,15 @@ function Camera:ScreenTo2DPoint(Vector)
 
     local Result = self.Transform:Inverse()*Vector
 	local RelativePosition = Vector3.new(Result.Position.X,Result.Position.Y,Result.Position.Z)
+
+    if RelativePosition.Z >= -0.0001 then
+        return Vector2.new(0,0),false
+    end
+
 	local ScreenPositionX = RelativePosition.X/-RelativePosition.Z
 	local ScreenPositionY = RelativePosition.Y/-RelativePosition.Z
 
-    local IsFront = RelativePosition.Z<0
+    local IsFront = RelativePosition.Z < 0
 
     local ThePointScale = Vector2.new(0.5 + ScreenPositionX/ScreenSizeX,0.5 - ScreenPositionY/ScreenSizeY)
 
