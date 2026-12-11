@@ -43,6 +43,9 @@ function Root:Clear()
     printVerbose("Clearing root")
     self:ClearAllChildren()
 
+    Runtime.ScriptUtil.Reset()
+    Runtime.Project.LoadEnviornment(nil)
+
     if self.EnvironmentViewport then
         self.EnvironmentViewport:SetRenderContainer(nil)
     end
@@ -50,9 +53,6 @@ function Root:Clear()
     if self.HudViewport then
         self.HudViewport:SetRenderContainer(nil)
     end
-
-    Runtime.ScriptUtil.Reset()
-    Runtime.Project.LoadEnviornment(nil)
 
     local Services = Runtime.Services
 
@@ -68,8 +68,10 @@ function Root:Clear()
     return self:Collect()
 end
 
-function Root:SetEnvironmentViewport(New)
-    self.EnvironmentViewport = New
+function Root:SetViewports(EnvironmentViewport, HudViewport)
+    self.EnvironmentViewport = EnvironmentViewport
+    self.HudViewport = HudViewport
+
     self.ViewportChanged:Invoke()
 end
 

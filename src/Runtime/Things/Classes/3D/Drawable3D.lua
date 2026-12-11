@@ -211,6 +211,7 @@ function Drawable3D:AddTask()
         self.MaterialDirty = true
     end
 
+    -- If theres ever a referencing issue, comment out this line and see if it fixes it because this line is a little bitch
     Dream:addMesh(self.Drawable, self.Matrix, self.MaterialList)
 end
 

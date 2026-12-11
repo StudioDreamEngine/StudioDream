@@ -60,6 +60,12 @@ function Viewport3D:OnRemove()
     Runtime.SelectionPriority.UnbindSignal(self.Click)
 end
 
+function Viewport3D:SetRenderContainer(NewFolder)
+    Viewport3D.super.SetRenderContainer(self, NewFolder)
+
+    self.AdornRay = nil
+end
+
 -- Pain
 function Viewport3D:GetCamera()
     return self:GetTarget().Camera

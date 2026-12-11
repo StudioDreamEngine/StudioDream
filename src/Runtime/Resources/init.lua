@@ -59,8 +59,17 @@ function Resources.ReloadResources(IdentifierID)
 		local Object = Runtime.Things.Get(ObjectUUID)
 
 		if (not IdentifierID) or (Identifier.ID == IdentifierID) then
+			if (not Resources.GetIdentifierFromID(Identifier.ID)) then
+				print("Ignoring",Identifier," as unloaded")
+				return -- ignore for now, TODO: Dont do this, fucks with start screen
+			end
+			
 			Resources.LoadResource(Identifier)
-			Object["Set"..Property](Object, Identifier)
+			Object["Set"..Property](Object, Identifier.ID)
+
+			if Object.OnPropertyUpdate then
+				Object:OnPropertyUpdate() -- i guess
+			end
 		end
 	end)
 

@@ -90,7 +90,7 @@ function class:addMesh(mesh, transform, reflection, material)
 	if (self.alpha and true) ~= (material.Alpha and true) then
 		return
 	end
-	
+
 	--todo cache
 	local pos = transform:getTranslation()
 	

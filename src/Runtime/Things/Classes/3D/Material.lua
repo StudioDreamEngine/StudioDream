@@ -87,12 +87,14 @@ function Material:OnPropertyUpdate()
     local Proxy = self.Proxy
 
     for Name, _ in pairs(Proxy.Serializable) do
-        local Value = self[Name]
+        if Name ~= "Parent" then
+            local Value = self[Name]
 
-        if Value and Proxy.Types[Name] == "Resource" then
-            self.MaterialList[Name] = Runtime.Resources.LoadResourceFromIdentifier(Value)
-        else
-            self.MaterialList[Name] = Value
+            if Value and Proxy.Types[Name] == "Resource" then
+                self.MaterialList[Name] = Runtime.Resources.LoadResourceFromIdentifier(Value)
+            else
+                self.MaterialList[Name] = Value
+            end
         end
     end
 

@@ -213,8 +213,7 @@ return function(Viewport)
             Parent = Viewport.Container,
         }
         
-        Things.Root:SetEnvironmentViewport(Viewport.EnvironmentViewport)
-        Things.Root.HudViewport = HudViewport
+        Things.Root:SetViewports(Viewport.EnvironmentViewport, HudViewport)
     end
 
     function Viewport.Update(dt)

@@ -18,6 +18,15 @@ function RuntimeService:IsRunningScripts()
     return Runtime.ScriptUtil.IsRunningScripts()
 end
 
+function RuntimeService:Unload()
+    Runtime.Project.Unload()
+    local Orphans = Runtime.Things.Root:Clear()
+
+    if #Orphans > 0 then
+        warn("There are still orphaned objects, Project reload may be unsuccessful!")
+    end
+end
+
 function RuntimeService:Stop()
     if Runtime.Project.IsLoadingProject then print("RuntimeService.Stop() called when project is being loaded") return end
 
@@ -26,15 +35,10 @@ function RuntimeService:Stop()
 
     Runtime.Things.Root:WarnResourceRemoval()
 
-    Runtime.Project.Unload()
-    local Orphans = Runtime.Things.Root:Clear()
+    RuntimeService:Unload()
 
-    if #Orphans > 0 then
-        warn("There are still orphaned objects, Project reload may be unsuccessful!")
-    end
-
-    --Runtime.Project.Reload()
-    --Runtime.Project.LoadedProject:Invoke()
+    Runtime.Project.Reload()
+    Runtime.Project.LoadedProject:Invoke()
 end
 
 -- Returns the current time since the game has started, calculated based of DeltaTime

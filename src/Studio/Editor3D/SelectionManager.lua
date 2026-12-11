@@ -8,6 +8,8 @@ SelectionManager.ObjectPicker = false
 SelectionManager.ObjectPickerEvent = Signal:New("GetThingToPutOnAProperty")
 
 function SelectionManager.DeselectAll()
+    if (not Editor3D) then return end -- debugging purposes
+
     if Editor3D.Selecting then -- 💀💀💀💀💀
         table.clear(Editor3D.Selecting)
         Editor3D.OnDeselect:Invoke(Editor3D.Selecting)

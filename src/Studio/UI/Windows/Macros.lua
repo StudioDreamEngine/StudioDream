@@ -42,6 +42,9 @@ return function(Macros)
             for i = 1,20 do
                 Runtime.Services.Service("SatisfactoryService"):InfuriateMe()
             end
+        end,
+        ["Test Unload"] = function()
+            Runtime.Services.Service("RuntimeService"):Unload()
         end
     }
 

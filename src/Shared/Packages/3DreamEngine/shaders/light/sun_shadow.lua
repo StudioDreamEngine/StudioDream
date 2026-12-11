@@ -22,9 +22,9 @@ function sh:constructDefinesGlobalCommon(dream)
 		shadowUV = vec2(shadowUV.x, 1.0-shadowUV.y);
 
 		float textureShadowDepth = Texel(tex, shadowUV).r;
-		float vertexShadowDepth = vertexShadowSpace.z;
+		float vertexShadowDepth = vertexShadowSpace.z - 0.0002;
 
-		return step(vertexShadowDepth - 0.0005, textureShadowDepth);
+		return step(vertexShadowDepth, textureShadowDepth);
 	}
 	]]
 end
@@ -50,29 +50,32 @@ function sh:constructPixel(ID)
 	float shadow = 0.5f;
 	float normalBias = dot(normal, ss_vec_#ID#);
 	
-	if (normalBias < 0.0) {
-		shadow = 1.0;
-	} else {
-		float blur_size = 1.0f;
-		float resolution = 1024.0f;
-		float samples = 0.0f;
-		vec4 blur_result = vec4(0.0);
+	float blur_size = 1.0f;
+	float resolution = 1024.0f;
+	float samples = 0.0f;
+	vec4 blur_result = vec4(0.0);
 
-		for (float x = -blur_size; x <= blur_size; x++) {
-			for (float y = -blur_size; y <= blur_size; y++) {
-				samples++;
-				shadow += sampleShadowSun(vertexPos, ss_proj_#ID#, ss_tex_#ID#, normal, ss_vec_#ID#, vec2(x,y)/resolution);
+	for (float x = -blur_size; x <= blur_size; x++) {
+		for (float y = -blur_size; y <= blur_size; y++) {
+			samples++;
+
+			float resultShadow = sampleShadowSun(vertexPos, ss_proj_#ID#, ss_tex_#ID#, normal, ss_vec_#ID#, vec2(x,y)/resolution);
+
+			// Temporary bias hack, needs improvement
+			if (normalBias < 0.0 && resultShadow > 0.0) {
+				resultShadow = 0.0;
 			}
+
+			shadow += resultShadow;
 		}
-
-		shadow /= samples;
 	}
 
-	if (shadow > 0.0) {
-		vec3 lightColor = ss_color_#ID# * shadow;
+	shadow /= samples;
+	shadow /= 1.5; // Normalize shadows from base brightness
+
+	vec3 lightColor = ss_color_#ID# * shadow;
 		
-		light += getLight(lightColor, viewVec, ss_vec_#ID#, normal, albedo, roughness, metallic);
-	}
+	light += getLight(lightColor, viewVec, ss_vec_#ID#, normal, albedo, roughness, metallic);
 	]]):gsub("#ID#", ID)
 end
 

@@ -22,8 +22,7 @@ function Client.Init()
         Parent = Things.RenderRoot
     }
 
-    Things.Root:SetEnvironmentViewport(EnvironmentViewport)
-    Things.Root.HudViewport = HudViewport
+    Things.Root:SetViewports(EnvironmentViewport, HudViewport)
 
     -- Commenting out for now, breaks if no icon is set or someth
     --[[if Runtime.Project.Config.Get("Icon") then
