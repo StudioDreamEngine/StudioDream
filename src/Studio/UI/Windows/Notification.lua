@@ -38,7 +38,8 @@ return function(Notify)
             Name = "NotificationText",
             Parent = Window,
             BackgroundTransparency = 1,
-            ForegroundColor = "Text"
+            ForegroundColor = "Text",
+            Font = "FontBold"
         })
 
         local Time = Times[Type]

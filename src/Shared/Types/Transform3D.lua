@@ -21,6 +21,10 @@ function Methods:GetBasis()
     return Transform3D.FromMatrix(self.Basis)
 end
 
+function Methods:Inverse()
+    return Transform3D.FromMatrix(self.Matrix:invert())
+end
+
 function Methods:GetOrigin()
     return Transform3D.FromMatrix(self.Origin)
 end
@@ -37,6 +41,13 @@ local Meta = {
     __mul = function (t1, t2)
         if t1.Type == "Transform3D" and t2.Type == "Transform3D" then
             return Transform3D.FromMatrix(t1:GetMatrix() * t2:GetMatrix())
+        elseif t1.Type == "Transform3D" and t2.Type == "Vector3" then
+            return Transform3D.FromMatrix(t1:GetMatrix() * Dream.mat4(
+                0, 0, 0, t2.X,
+                0, 0, 0, t2.Y,
+                0, 0, 0, t2.Z,
+                0, 0, 0, 0
+            ))
         else
             assert("Transform3D expected, got ("..Utils.TypeOf(t2)..")")
         end

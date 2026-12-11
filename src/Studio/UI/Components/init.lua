@@ -404,7 +404,7 @@ function Components.CreateButtonStyle(Info)
     --ObjStyler.Button:AddPlaceholderSignal(ObjStyler.Clicked)
 
     function ObjStyler:Destroy()
-        ObjStyler.Button:Destroy()
+        ObjStyler.Container:Destroy()
     end
 
     return ObjStyler

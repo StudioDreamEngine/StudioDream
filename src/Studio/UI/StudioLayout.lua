@@ -176,6 +176,10 @@ function StudioLayout.CreateWindow(WindowType, Transform)
     Window.Close = function()
         StudioLayout.ToggleWindow(Window, false)
     end
+
+    Window.Open = function()
+        StudioLayout.ToggleWindow(Window, true)
+    end
     
     Window.Namespace = "Windows."..WindowType
 

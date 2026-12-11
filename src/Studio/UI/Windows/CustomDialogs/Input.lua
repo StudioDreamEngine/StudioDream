@@ -51,6 +51,17 @@ function Input.Init(Parented,Info,Window)
                 end
             end)
         end
+
+        if Info.Cancel then
+            self.Objects.CancelButton = Studio.Components.CreateButtonStyle({
+                Size = Pivot2D.FromScale(0.3,0.1),
+                Parent = Parented,
+                Text = "Cancel",
+                Pivot = Vector2.new(0.5,1),
+                Position = Pivot2D.FromScale(0.8,1),
+            })
+            self.Objects.CancelButton.Clicked:Connect(function() Info.Cancel() Window.Close() end)
+        end
     end
 
     function DialogObject:Init()

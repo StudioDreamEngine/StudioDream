@@ -20,12 +20,24 @@ function Button.link(Thing)
     LinkedThing.RightClicked = Signal:New("ButtonClickedRight")
     LinkedThing.Released = Signal:New("ButtonReleased")
 
-    LinkedThing.ChangeCursorWhileHovering = true
+    LinkedThing.HoverCursor = true
 
     LinkedThing.BeingClicked = false
     LinkedThing.HoverEnter = Signal:New("ButtonHoverEnter")
     LinkedThing.HoverExit  = Signal:New("ButtonHoverExit")
     LinkedThing._WasHovering = false
+    
+    --[[LinkedThing.HoverEnter:Connect(function()
+        if LinkedThing.HoverCursor then
+            Runtime.Cursor:ChangeCursorInternal("Hovering",true)
+        end
+    end)
+
+    LinkedThing.HoverExit:Connect(function()
+        if LinkedThing.HoverCursor then
+            Runtime.Cursor:ChangeCursorInternal("Main",true)
+        end
+    end)]]
 
     Runtime.InterfaceManager.OnClick:Connect(function()
         if not LinkedThing.Hovering then return end

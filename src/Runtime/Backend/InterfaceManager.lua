@@ -160,8 +160,16 @@ function InterfaceManager.Update(dt)
             print("coil")
         end
     end]]
-
-    Runtime.Cursor:ChangeCursorInternal((#CurrentlyHovering > 0) and "Hovering" or "Main", true)
+    if #CurrentlyHovering > 0 then
+        if CurrentlyHovering[1].HoverCursor then
+            Runtime.Cursor:ChangeCursorInternal("Hovering", true)
+        else
+            Runtime.Cursor:ChangeCursorInternal("Main", true)
+        end
+    else
+        Runtime.Cursor:ChangeCursorInternal("Main", true)
+    end
+    --Runtime.Cursor:ChangeCursorInternal((#CurrentlyHovering > 0) and "Hovering" or "Main", true)
 
     -- Hovering pass 2: Sort and determine the currently hovering objects
     if #CurrentlyHovering > 0 then

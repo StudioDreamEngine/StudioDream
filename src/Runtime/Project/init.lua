@@ -214,6 +214,8 @@ end
 -- Create a new project
 function Project.CreateProject(ProjectPath)
     NativeFS.createDirectory(ProjectPath)
+    NativeFS.createDirectory(ProjectPath.."/Assets")
+    NativeFS.createDirectory(ProjectPath.."/Scripts")
 
     ProjectFS.Remount(ProjectPath)
 

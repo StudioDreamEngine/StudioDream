@@ -12,14 +12,14 @@ return function (Output)
             UseCanvasSize = true
         })
 
-        local Context = Studio.Components.CreateStyle("Contextulizer",{
+        --[[local Context = Studio.Components.CreateStyle("Contextulizer",{
             Size = Pivot2D.FromScale(1,1),
             Pivot = Vector2.new(0.5,0.5),
             Position = Pivot2D.FromScale(0.5,0.5),
             --BackgroundTransparency = 1,
             Layer = 999,
             Parent = Output.Container,
-        })
+        })]]
 
         local OutputText = Studio.Components.CreateStyle("Text", {
             Parent = ScrollContainer,
@@ -31,7 +31,7 @@ return function (Output)
             Size = Pivot2D.FromScale(1,1)
         })
 
-        Context:SetChoices({
+        --[[Context:SetChoices({
             {
                 Type = "Button",
                 Text = "Clear Output",
@@ -41,7 +41,7 @@ return function (Output)
                     Menu.Remove()
                 end,
             },
-        })
+        })]]
 
         Studio.Components.RegisterToTheme(Output.Container, "BackgroundColor", "Outline")
 

@@ -106,9 +106,6 @@ end
 
 function Audio:RefreshSource()
     if self.SoundObject then
-        print(debug.traceback())
-        print(self.DoesLoop,self.Volume/100,self.IsSpaceRelative,self.FilterPass)
-
         self.SoundObject:setVolume(self.Volume/100)
         self.SoundObject:setLooping(false)
         self:SetTimePosition(0)

@@ -15,6 +15,8 @@ function Client.Init()
         RenderContainer = Things.Root:GetHUD(),
         Name = "HudViewport",
         Backing = EnvironmentViewport,
+        Pivot = Vector2.new(0.5,1),
+        Position = Pivot2D.FromScale(0.5,1),
         Size = Pivot2D.FromScale(1,1),
         Layer = 2,
         Parent = Things.RenderRoot
@@ -40,27 +42,31 @@ function Client.Init()
     --StudioCamera.Init()
 
     if (not FLAGS.Independent) then
-        Runtime.Things.Create("TextButton") {
+        Runtime.Things.Create("ImageButton") {
             Parent = Runtime.Things.RenderRoot,
-            Size = Pivot2D.FromScale(0.1,0.1),
-            Layer = 999,
-            Text = "Go back to studio",
+            Size = Pivot2D.FromScale(0.05,0.05),
+            Layer = 100,
+            ScaleType = Enum.ScaleType.LockAspect,
+            Resource = "Internal/Studio/TabIcons/Pause.png",
             Clicked = function()
                 Runtime.RequestRestart("Studio")
             end
         }
-    end
 
-    Runtime.Things.Create("TextButton") {
-        Parent = Runtime.Things.RenderRoot,
-        Size = Pivot2D.FromScale(0.1,0.1),
-        Position = Pivot2D.FromScale(0,0.1),
-        Layer = 999,
-        Text = "Test reload",
-        Clicked = function()
-            RuntimeService:Stop()
-        end
-    }
+        Runtime.Things.Create("ImageButton") {
+            Parent = Runtime.Things.RenderRoot,
+            Size = Pivot2D.FromScale(0.05,0.05),
+            Position = Pivot2D.FromScale(0.05,0),
+            Layer = 100,
+            ScaleType = Enum.ScaleType.LockAspect,
+            Resource = "Internal/Studio/TabIcons/RotIcon.png",
+            Clicked = function()
+                RuntimeService:Stop()
+            end
+        }
+
+        HudViewport:SetSize(Pivot2D.FromScale(1,0.95))
+    end
 
     -- 
     Runtime.Project.LoadedProject:Connect(function()

@@ -28,7 +28,7 @@ function Image2D:new()
     self.BackgroundTransparency = 1
 
     self.ScaleType = Enum.ScaleType.Stretch
-    self.FilterType = Enum.FilterType.Pixelated
+    self.FilterType = Enum.FilterType.Linear
 
     self.Flipped = false
     self.ImageSize = Vector2.zero

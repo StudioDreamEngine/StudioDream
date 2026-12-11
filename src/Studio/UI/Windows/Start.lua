@@ -70,7 +70,7 @@ return function(Start)
             Name = tostring(-Info.Time), -- dumb way to sort
             Layer = 2,
             CornerRadius = 5,
-            BackgroundColor = Studio.CurrentTheme.Outline,
+            BackgroundColor = "Outline",
             --OutlineSize = 2,
             --OutlineColor = Studio.CurrentTheme.Outline,
         })
@@ -95,7 +95,7 @@ return function(Start)
             BackgroundTransparency = 1,
             Alignment = Vector2.new(0.5,0.5),
             Size = Pivot2D.FromScale(1,0.5),
-            Font = Studio.CurrentTheme.FontBold,
+            Font = "FontBold",
         })
 
         local Date = Studio.Components.CreateStyle("Text", {
@@ -140,7 +140,7 @@ return function(Start)
             Parent = Options,
             Layer = 2,
             CornerRadius = 5,
-            BackgroundColor = Studio.CurrentTheme.Outline,
+            BackgroundColor = "Outline",
             --OutlineSize = 2,
             Alignment = Vector2.new(1,0.5),
             TextSize = 5,
@@ -207,7 +207,7 @@ return function(Start)
             Position = Pivot2D.FromScale(.25,.75),
             BackgroundColor = "Secondary",
         -- OutlineSize = 2,
-            OutlineColor = Studio.CurrentTheme.Outline,
+            OutlineColor = "Outline",
         })
 
         local RecentProjects = Studio.Components.CreateStyle("Square",{
@@ -219,7 +219,7 @@ return function(Start)
             Position = Pivot2D.FromScale(.75,.75),
             BackgroundColor = "Secondary",
         -- OutlineSize = 2,
-            OutlineColor = Studio.CurrentTheme.Outline,
+            OutlineColor = "Outline",
         })
 
         local Scroll = Studio.Components.CreateStyle("ScrollContainer",{
@@ -257,14 +257,17 @@ return function(Start)
 
         NewProject.Clicked:Connect(function()
             Start.Close()
-            CreateClose(Start.Container)
             --Studio.ProjectManager.NewProject("Demo Project")
             Studio.Layout.GetWindowHandle("Dialogs").CreateDialog("Input",{
                 Topic = "Input a name for your new project",
                 Placeholder = "Name your new creation!",
                 ApplyButton = "Create project",
                 OnEnd = function(Dialog,Text)
+                    CreateClose(Start.Container)
                     Studio.ProjectManager.NewProject(Text)
+                end,
+                Cancel = function()
+                    Start.Open()
                 end,
             })
         end)

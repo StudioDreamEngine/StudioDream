@@ -107,6 +107,34 @@ function Camera:GetFocalLength()
     return math.tan(CamFov / 2)
 end
 
+-- https://devforum.roblox.com/t/converting-3d-position-into-2d-screen-position/1739963/5
+function Camera:ScreenTo2DPoint(Vector)
+    local ViewportSize = self.Viewport.AbsoluteSize
+	local AspectRatio = ViewportSize.X/ViewportSize.Y
+	
+	local VerticalFoV = math.rad(self.FieldOfView)
+	
+    local IsScreen = true
+
+	local ScreenSizeY = 2*math.tan(VerticalFoV/2)
+	local ScreenSizeX = AspectRatio*ScreenSizeY
+
+    local Result = self.Transform:Inverse()*Vector
+	local RelativePosition = Vector3.new(Result.Position.X,Result.Position.Y,Result.Position.Z)
+	local ScreenPositionX = RelativePosition.X/-RelativePosition.Z
+	local ScreenPositionY = RelativePosition.Y/-RelativePosition.Z
+
+    local IsFront = RelativePosition.Z<0
+
+    local ThePointScale = Vector2.new(0.5 + ScreenPositionX/ScreenSizeX,0.5 - ScreenPositionY/ScreenSizeY)
+
+	IsScreen = IsFront and ThePointScale.X >= 0 and ThePointScale.X <= 1 and ThePointScale.Y >= 0 and ThePointScale.Y <= 1
+
+    local ThePointOffset = ThePointScale*ViewportSize
+
+    return ThePointOffset , IsScreen
+end
+
 function Camera:ScreenToWorldSpace(vec2) -- Alot of reaserch :sob: i dont want any more math
     local ViewWidth = self.Viewport.AbsoluteSize.X
     local ViewHeight = self.Viewport.AbsoluteSize.Y
