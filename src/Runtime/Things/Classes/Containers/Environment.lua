@@ -24,6 +24,7 @@ function Environment:new()
 
     self.Objects = {}
     self.Lights = {}
+    self.DisplayList = {}
 
     self.PhysicsWorld = Jolt.NewPhysicsWorld()
     self.PhysicsWorld.SetGravity(self.Gravity)
@@ -82,6 +83,8 @@ function Environment:ManageWorldChildren(Children)
             self:HandlePhysicsHierachy(Child)
         elseif Child:IsA("Light") then
             table.insert(self.Lights, Child.Light)
+        elseif Child:IsA("Line") then
+            self.DisplayList[Child.UUID] = Child
         end
     end
 

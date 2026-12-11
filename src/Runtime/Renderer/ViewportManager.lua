@@ -62,6 +62,13 @@ function ViewportManager.UnregisterViewport(Viewport)
     ViewportManager.Viewports[Viewport.UUID] = nil
 end
 
+function ViewportManager.RenderDisplayElement(Element)
+    Rendered = Rendered + 1
+    Profiler.Start("Draw "..Element.ClassName)
+    Element:DrawStyle()
+    Profiler.End()
+end
+
 -- Render the contents of a 2d viewport
 function ViewportManager.RenderViewport2D(Viewport, Buffer)
     Profiler.Start("Render 2D Viewport ("..Viewport.Name..", "..#Viewport.DisplayList.." Objects)")
@@ -77,10 +84,7 @@ function ViewportManager.RenderViewport2D(Viewport, Buffer)
         for _, Element in pairs(Viewport.DisplayList) do
             love.graphics.push()
             love.graphics.translate(Element.AbsolutePosition.X,Element.AbsolutePosition.Y)
-            Rendered = Rendered + 1
-            Profiler.Start("Draw "..Element.ClassName)
-            Element:DrawStyle()
-            Profiler.End()
+            ViewportManager.RenderDisplayElement(Element)
             love.graphics.pop()
         end
 
@@ -112,6 +116,10 @@ function ViewportManager.RenderViewport3D(Viewport, Buffer)
             end
 
             Dream:present(Camera and Camera.Drawable, Viewport.Canvases)
+
+            for _, Element in pairs(Viewport.RenderContainer.DisplayList) do
+                Element:Draw()
+            end
         else
             love.graphics.printf("Runtime: No render target/container specified",0,Viewport.AbsoluteSize.Y/2,Viewport.AbsoluteSize.X,"center")
         end
