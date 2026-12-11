@@ -34,6 +34,10 @@ local Enums = {
         HighPass = "highpass",
         BandPass = "bandpass"
     },
+    LineStyle = {
+        Rough="rough",
+        Smooth="smooth" ,
+    },
     Serializer = {
         NAML = "NAML", -- NAML is an entity-oriented YAML-like format used by scenes in StudioDream
         JSON = "JSON",

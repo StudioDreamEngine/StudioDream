@@ -72,8 +72,10 @@ end
 
 function Environment:Clear()
     self.PhysicsBodies = {}
+    
     table.clear(self.Objects)
     table.clear(self.Lights)
+    table.clear(self.DisplayList)
 end
 
 function Environment:ManageWorldChildren(Children)
