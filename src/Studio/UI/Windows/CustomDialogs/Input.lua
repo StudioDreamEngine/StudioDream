@@ -2,6 +2,22 @@ local Input = {}
 
 function Input.Init(Parented,Info,Window)
     local DialogObject = {}
+    
+    function DialogObject:CanProceed()
+        if not Info.Filter then return true end
+
+        local Text = self.Objects.Input.Text
+
+        if not Text or Text:match("^%s*$") then
+            return false
+        end
+
+        if Text:find('[!<>:"/\\|%?%*]') then
+            return false
+        end
+
+        return true
+    end
 
     function DialogObject:Create()
         self.Objects.Text = Studio.Components.CreateStyle("Text", {
@@ -37,11 +53,15 @@ function Input.Init(Parented,Info,Window)
                 Position = Pivot2D.FromScale(0.5,1)
             })
             self.Objects.ApplyButton.Clicked:Connect(function()
+                if not self:CanProceed() then return end
+
                 Info.OnEnd(self,self.Objects.Input.Text)
                 Window.Close()
             end)
         else
             self.Objects.Input.FocusEnd:Connect(function(IsEnter)
+                if not self:CanProceed() then return end
+
                 if Info.FilterEnter and IsEnter then
                     Info.OnEnd(self,self.Objects.Input.Text)
                     Window.Close()

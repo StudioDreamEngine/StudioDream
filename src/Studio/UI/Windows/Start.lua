@@ -262,6 +262,7 @@ return function(Start)
                 Topic = "Input a name for your new project",
                 Placeholder = "Name your new creation!",
                 ApplyButton = "Create project",
+                Filter = true,
                 OnEnd = function(Dialog,Text)
                     CreateClose(Start.Container)
                     Studio.ProjectManager.NewProject(Text)
