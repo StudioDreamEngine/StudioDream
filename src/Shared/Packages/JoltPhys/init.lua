@@ -150,7 +150,8 @@ function jolt.CreateShape(ShapeType, Data)
         Shape = joltLib.JPH_BoxShape_Create(jolt.ConvertTo(Data.Size), 0.05)
     elseif ShapeType == "Sphere" then
         Shape = joltLib.JPH_SphereShape_Create((Data.Size:Magnitude()/2) * 1.2)
-    --elseif ShapeType == "Capsule" then -- should i even care
+    elseif ShapeType == "Capsule" then
+        Shape = joltLib.JPH_CapsuleShape_Create(Data.Size.Y/2, (Vector2.new(Data.Size.X, Data.Size.Z):Magnitude())/2)
     --elseif ShapeType == "Mesh" then -- This type should only be used WHEN NEEDED. its probably not very performance friendly!
     else
         warn("Unsupported Shape "..ShapeType..", defaulting to sphere.")
