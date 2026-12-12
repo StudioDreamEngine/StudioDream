@@ -145,7 +145,7 @@ end
 
 function jolt.CreateShape(ShapeType, Data)
     local Shape
-
+    
     if ShapeType == "Box" then
         Shape = joltLib.JPH_BoxShape_Create(jolt.ConvertTo(Data.Size), 0.05)
     elseif ShapeType == "Sphere" then

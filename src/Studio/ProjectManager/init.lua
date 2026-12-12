@@ -67,6 +67,8 @@ end
 
 -- Save the project to a new directory
 function ProjectManager.SaveProjectTo(Callback)
+    if ProjectManager.AlreadyRunning then return end
+    
     Platform.OpenWithCallback("Save Project", Enum.OpenDialog.Folder, function(ProjectPath)
         Runtime.Project.SaveTo(ProjectPath)
         if Callback then Callback() end
@@ -99,6 +101,8 @@ function ProjectManager.StopStudioProject()
 end
 
 function ProjectManager.SaveProject()
+    if ProjectManager.AlreadyRunning then return end
+
     local Success = Runtime.Project.Save()
 
     if Success then

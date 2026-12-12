@@ -159,6 +159,12 @@ function Drawable3D:UpdatePhysicsShape()
     self:UpdateBodyShape()
 end
 
+--[[function Drawable3D:GetMass()
+    if self.Physics.Shape then
+        return 0--self.Physics.Shape:GetMassProperties()
+    end
+end]]
+
 -- Change the actual body shape of the jolt body if needed
 function Drawable3D:UpdateBodyShape()
     if (not self.Physics.Body) then return end
