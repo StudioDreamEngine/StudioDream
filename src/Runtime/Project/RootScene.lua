@@ -48,6 +48,7 @@ function RootScene.LoadEnviornment(IdentifierID)
 
         local Resource, _ = Runtime.Resources.GetResource(Identifier)
         Resource.Scene:SetParent(Root)
+        Resource.Resolve()
 
         CurrentEnv = Resource.Scene
         LoadedScenes[IdentifierID] = Resource.Scene

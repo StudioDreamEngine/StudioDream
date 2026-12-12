@@ -14,6 +14,7 @@ return {
             References = References,
             Resolve = function()
                 Scenes.Objects.ResolveReferences(References)
+                printVerbose("New Ref table:",References)
             end
         }
     end,

@@ -237,6 +237,8 @@ function Objects.ResolveReferences(...)
                 if (not ObjectRef) then
                     printVerbose("No ref")
                 else
+                    RelocationQueue[PropertyName] = nil
+
                     Things.SetProperty(Object, PropertyName, ObjectRef)
                 end
             end
