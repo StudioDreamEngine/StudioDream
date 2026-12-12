@@ -4,6 +4,8 @@ local ScriptHandler = {}
 local AllowedExecutableTypes = {"exe"}
 local ConfiguredEditor
 
+local StarterScript = love.filesystem.read("Assets/Template.lua")
+
 function ScriptHandler.ConfigureEditor()
     local Dialog = Studio.Components.SimpleDialog("You currently do not have a configured editor, press ok to assign one.", function()
         Platform.OpenWithCallback(
@@ -52,7 +54,11 @@ end
 
 function ScriptHandler.CreateOrSelect(ScriptObject)
     if Studio.SettingsManager.Get("AutomaticCreation") then
-        --return Runtime.Resources.CreateIdentifier(ScriptObject.Name..".lua")
+        local IdentifierID = Runtime.Resources.GetOrCreateIdentifierID(ScriptObject.Name..".lua", true)
+
+        Runtime.Resources.WriteResource(IdentifierID, StarterScript)
+
+        return IdentifierID
     else
         local _, Path = Platform.OpenWithCallback("Open a script", Enum.OpenDialog.File, function() end)
         if (not Path) then return end
@@ -60,7 +66,7 @@ function ScriptHandler.CreateOrSelect(ScriptObject)
         local Identifier, _ = Runtime.Resources.LoadIdentifierIDFromPath(Path)
         if (not Identifier) then return end
 
-        return Identifier, nil -- man
+        return Identifier
     end
 end
 
@@ -91,7 +97,7 @@ function ScriptHandler.HandleOpenScript(ScriptObject)
 
     -- Create new resource for object if none is found
     if (not ScriptObject.Resource) then
-        local Identifier, _ = ScriptHandler.CreateOrSelect(ScriptObject)
+        local Identifier = ScriptHandler.CreateOrSelect(ScriptObject)
 
         if (not Identifier) then
             Utils.Warning("Could not create or set the resource, Either something went wrong, or you didnt give one")

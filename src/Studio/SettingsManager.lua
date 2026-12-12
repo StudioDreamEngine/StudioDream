@@ -6,9 +6,9 @@ local DefaultSettings = {
     ProjectHistory = {},
     Version = 2,
     SFXEnabled = true,
-    RecoveryDontAsk = false,
     UsingTheme = "Concept",
     AutomaticCreation = true,
+    RecoveryDontAsk = false, -- If we should never show the recovery box again
     FlagCreation = false -- If or if not we've shown the automatic creation dialog
 }
 

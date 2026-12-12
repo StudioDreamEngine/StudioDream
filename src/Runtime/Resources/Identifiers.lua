@@ -74,7 +74,10 @@ end
 ---@param FilePath string
 ---@param CheckDuplicates boolean?
 --[[
-	Given a file path, create SOLELY the identifier id
+	Given a file path, create a new identifier id, alongside the uid file
+
+	this doesnt create the actual file to go along, 
+	so make sure to create that too with Resources.WriteResource if needed
 ]]
 function Identifiers.GetOrCreateIdentifierID(FilePath, CheckDuplicates)
 	local ProjectFS = Runtime.ProjectFS

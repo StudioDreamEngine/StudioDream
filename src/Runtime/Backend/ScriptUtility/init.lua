@@ -127,6 +127,7 @@ function ScriptUtil.CreateGlobals(Script)
 
         Service = Runtime.Services.Service,
         CreateThing = Runtime.Things.Create,
+        GetThing = Runtime.Things.Get,
 
         pcall = pcall,
         xpcall = xpcall,

@@ -80,24 +80,14 @@ return function(StudioConfig)
                     end,
                 },
                 {
-                    Title = "Mute VFX",
+                    Title = "SFX Enabled",
                     Type = "Checkbox",
                     UserChange = function(InfoGiven)
-                        local Display
-                        if Studio.SettingsManager.Get("SFXEnabled")~=nil then
-                            Display = Studio.SettingsManager.Get("SFXEnabled")
-                        else
-                            Display = true
-                        end
+                        local Display = Studio.SettingsManager.Get("SFXEnabled") -- we do not need extra checks as the SettingsManager handles that for us with fallbacks
                         Studio.SettingsManager.Set("SFXEnabled", (not Display))
                     end,
                     ReturnDisplay = function()
-                        local Display
-                        if Studio.SettingsManager.Get("SFXEnabled")~=nil then
-                            Display = Studio.SettingsManager.Get("SFXEnabled")
-                        else
-                            Display = true
-                        end
+                        local Display = Studio.SettingsManager.Get("SFXEnabled")
                         return Display
                     end
                 },
@@ -111,6 +101,17 @@ return function(StudioConfig)
                         return Studio.SettingsManager.Get("CameraSensitivity") or 1
                     end,
                 },
+                {
+                    Title = "Automatically Create Scripts",
+                    Type = "Checkbox",
+                    UserChange = function(InfoGiven)
+                        local Display = Studio.SettingsManager.Get("AutomaticCreation")
+                        Studio.SettingsManager.Set("AutomaticCreation", (not Display))
+                    end,
+                    ReturnDisplay = function()
+                        return Studio.SettingsManager.Get("AutomaticCreation")
+                    end
+                }
             },
             Shortcuts = StudioConfig.GenerateShortcuts()
         }, StudioConfig)
