@@ -112,7 +112,7 @@ function jolt.NewPhysicsWorld()
         Interface = Interface
     }
 
-    function World.SetGravity(Gravity)
+    function World:SetGravity(Gravity)
         joltLib.JPH_PhysicsSystem_SetGravity(World.System, jolt.ConvertTo(Gravity))
     end
 
@@ -169,6 +169,10 @@ function jolt.MakeQuat()
     })
 end
 
+local function BodyPtr(BodyObject)
+    return ffi.cast("struct JPH_Body*", BodyObject.BodyPtr)
+end
+
 function jolt.AddBody(World, Dynamic)
     local DefaultSettings = joltLib.JPH_BodyCreationSettings_Create3(
         ffi.cast("const struct JPH_Shape *", jolt.EmptyShape), -- Define body with no/empty shape so Drawable can handle changing of shape during runtime
@@ -187,20 +191,33 @@ function jolt.AddBody(World, Dynamic)
         Unrefed = false
     }
 
-    function BodyObject.GetVelocity()
+    function BodyObject:GetVelocity()
         local Velocity = ffi.new("JPH_Vec3")
-        joltLib.JPH_Body_GetLinearVelocity(ffi.cast("struct JPH_Body*", BodyObject.BodyPtr), Velocity)
+        joltLib.JPH_Body_GetLinearVelocity(BodyPtr(BodyObject), Velocity)
 
         return jolt.ConvertFrom(Velocity, "Vec3")
     end
 
-    function BodyObject.SetVelocity(Velocity)
+    function BodyObject:SetVelocity(Velocity)
         local JoltV = jolt.ConvertTo(Velocity)
 
-        joltLib.JPH_Body_SetLinearVelocity(ffi.cast("struct JPH_Body*", BodyObject.BodyPtr), ffi.cast("const JPH_Vec3*", JoltV))
+        joltLib.JPH_Body_SetLinearVelocity(BodyPtr(BodyObject), ffi.cast("const JPH_Vec3*", JoltV))
     end
 
-    function BodyObject.SetTransform(Transform)
+    function BodyObject:GetAngularVelocity()
+        local AngularVelocity = ffi.new("JPH_Vec3")
+        joltLib.JPH_Body_GetAngularVelocity(BodyPtr(BodyObject), AngularVelocity)
+
+        return jolt.ConvertFrom(AngularVelocity, "Vec3")
+    end
+
+    function BodyObject:SetAngularVelocity(Velocity)
+        local JoltA = jolt.ConvertTo(Velocity)
+
+        return joltLib.JPH_Body_SetAngularVelocity(BodyPtr(BodyObject), JoltA)
+    end
+
+    function BodyObject:SetTransform(Transform)
         --local Quaternion = ffi.new("JPH_Quat")
         local Position = ffi.new("JPH_Vec3")
 
@@ -228,12 +245,12 @@ function jolt.AddBody(World, Dynamic)
         --joltLib.JPH_BodyInterface_SetPositionAndRotation(BodyObject.World.Interface, BodyObject.BodyID, RealPosition, ffi.cast("const struct JPH_Quat*", Quaternion), jolt.JPH_Activation_Activate)
     end
 
-    function BodyObject.SetDynamic(Dynamic, Object)
+    function BodyObject:SetDynamic(Dynamic, Object)
         joltLib.JPH_Body_SetMotionType(ffi.cast("struct JPH_Body *", BodyObject.BodyPtr), Dynamic and 2 or 0)
         joltLib.JPH_BodyInterface_ActivateBody(BodyObject.World.Interface, BodyObject.BodyID)
     end
 
-    function BodyObject.GetTransform()
+    function BodyObject:GetTransform()
         local JoltMatrix = ffi.new("JPH_RMat4")
         joltLib.JPH_Body_GetCenterOfMassTransform(BodyObject.BodyPtr, JoltMatrix)
 

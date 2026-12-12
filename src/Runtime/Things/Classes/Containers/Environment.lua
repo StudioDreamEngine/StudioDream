@@ -27,7 +27,7 @@ function Environment:new()
     self.DisplayList = ThingGroup.new()
 
     self.PhysicsWorld = Jolt.NewPhysicsWorld()
-    self.PhysicsWorld.SetGravity(self.Gravity)
+    self.PhysicsWorld:SetGravity(self.Gravity)
 
     RuntimeService.OnRunning:ConnectOnce(function()
         self.StepPhysics = true
@@ -54,7 +54,7 @@ end]]
 
 function Environment:SetGravity(NewGravity)
     self.Gravity = NewGravity
-    self.PhysicsWorld.SetGravity(NewGravity)
+    self.PhysicsWorld:SetGravity(NewGravity)
 end
 
 function Environment:Raycast(origin, direction, FilterInformation)
@@ -115,6 +115,7 @@ function Environment:PhysicsPostStep(Descendants)
     for _, Child in pairs(Descendants) do
         Child.Transform = Child:GetPhysicsTransform()
         Child.Velocity = Child:GetVelocity()
+        Child.RotationalVelocity = Child:GetRotationalVelocity()
         Child:UpdateMatrix()
     end
 end

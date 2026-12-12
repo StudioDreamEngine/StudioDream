@@ -104,11 +104,13 @@ end
 
 ---@param NewVelocity Vector3
 function Drawable3D:SetVelocity(NewVelocity)
-    -- MIGRATE TO JOLT
+    self.Velocity = NewVelocity
+    self.Physics.Body:SetVelocity(NewVelocity)
 end
 
 function Drawable3D:SetRotationalVelocity(NewVelocity)
-    -- MIGRATE TO JOLT
+    self.RotationalVelocity = NewVelocity
+    self.Physics.Body:SetAngularVelocity(NewVelocity)
 end
 
 -- Called when added to a new PhysicsSystem
@@ -131,13 +133,13 @@ function Drawable3D:WorldRemoved()
 end
 
 function Drawable3D:GetPhysicsTransform()
-    return self.Physics.Body.GetTransform()
+    return self.Physics.Body:GetTransform()
 end
 
 function Drawable3D:UpdatePhysicsTransform()
     -- MIGRATE TO JOLT
-    self.Physics.Body.SetTransform(self.Transform)
-    self.Physics.Body.SetDynamic(self.Dynamic, self)
+    self.Physics.Body:SetTransform(self.Transform)
+    self.Physics.Body:SetDynamic(self.Dynamic, self)
 
     --self.PhysicsBody:setWorldTransform(Runtime.Phys:ToBullet(self.Transform))
     --self.PhysicsBody:activate()
@@ -195,12 +197,11 @@ function Drawable3D:UpdateBounds()
 end
 
 function Drawable3D:GetVelocity()
-    return self.Physics.Body.GetVelocity()
+    return self.Physics.Body:GetVelocity()
 end
 
-function Drawable3D:SetVelocity(NewVelocity)
-    self.Velocity = NewVelocity
-    self.Physics.Body.SetVelocity(NewVelocity)
+function Drawable3D:GetRotationalVelocity()
+    return self.Physics.Body:GetAngularVelocity()
 end
 
 function Drawable3D:AddTask()
