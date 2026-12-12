@@ -61,7 +61,7 @@ return function(Start)
 
     function Start.CreateProject(Scroll,Info,Path,FullContainer)
         local Summary = Runtime.Project.GetSummary(Path)
-        local ImageToUse = Summary and Summary.ImageResource or "Internal/Studio/Notify/Error.png"
+        local ImageToUse = Summary and Summary.ImageResource or "Internal/Studio/EditorIcons/File_With_Problem.png"
 
         local Base = Studio.Components.CreateStyle("TextButton",{
             Text = "",

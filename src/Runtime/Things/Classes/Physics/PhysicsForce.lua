@@ -26,11 +26,11 @@ function PhysicsForce:Update(dt)
     PhysicsForce.super.Update(self, dt)
 
     if self.Parent:IsA("Drawable3D") then
-        local Body = self.Parent.PhysicsBody
+        local Body = self.Parent.Physics.Body
         if (not Body) then return end
-
-        Body:applyCentralForce((self.Force/self.Parent.Mass):ToBullet())
-        Body:activate()
+        --print(Body)
+        Body:AddForce(self.Force)
+        --Body:activate()
     end
 end
 

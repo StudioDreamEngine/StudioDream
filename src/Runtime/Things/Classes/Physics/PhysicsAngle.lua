@@ -28,7 +28,7 @@ function PhysicsAngle:Update(dt)
     PhysicsAngle.super.Update(self, dt)
 
     if self.Parent:IsA("Drawable3D") then
-        local Body = self.Parent.PhysicsBody
+        local Body = self.Parent.Physics.Body
         if (not Body) then return end
 
         local Current = self.Parent.Transform.Forward:Unit()
@@ -40,10 +40,10 @@ function PhysicsAngle:Update(dt)
         local Axis = Current:Cross(Target):Unit()
         Axis = Axis * math.sin(Angle)
 
-        local AngularVelocity = Vector3.FromBullet(Body:getAngularVelocity())
+        local AngularVelocity = Body:GetAngularVelocity()
         local Rotation = ((Axis * self.Stiffness) - (AngularVelocity * self.Dampening)) * dt * 8
 
-        Body:applyTorque(Rotation:ToBullet())
+        Body:SetAngularVelocity(Rotation)
     end
 end
 

@@ -39,8 +39,10 @@ function PhysicsPosition:Update(dt)
         local Offset = self.Position - Parent.Transform.Position
         local Spring = Offset * self.Stiffness - Parent.Velocity * self.Damping
 
-        self.Force = (Spring + self.CurrentEnvironment.Gravity:Abs()) * Parent.Mass
-        Parent.Velocity = Parent.Velocity + (self.Force / Parent.Mass) * dt
+        self.Force = (Spring + self.CurrentEnvironment.Gravity:Abs())
+        Parent.Velocity = Parent.Velocity + (self.Force) * dt
+
+        print(self.Force)
     end
 end
 

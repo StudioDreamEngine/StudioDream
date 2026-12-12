@@ -246,6 +246,18 @@ function jolt.AddBody(World, Dynamic)
         --joltLib.JPH_BodyInterface_SetPositionAndRotation(BodyObject.World.Interface, BodyObject.BodyID, RealPosition, ffi.cast("const struct JPH_Quat*", Quaternion), jolt.JPH_Activation_Activate)
     end
 
+    function BodyObject:AddForce(Vector)
+        local JoltF = jolt.ConvertTo(Vector)
+
+        joltLib.JPH_BodyInterface_AddForce(BodyObject.World.Interface, BodyObject.BodyID, JoltF)
+    end
+
+    function BodyObject:AddTorque(Vector)
+        local JoltF = jolt.ConvertTo(Vector)
+
+        joltLib.JPH_BodyInterface_AddTorque(BodyObject.World.Interface, BodyObject.BodyID, JoltF)
+    end
+
     function BodyObject:SetDynamic(Dynamic, Object)
         joltLib.JPH_Body_SetMotionType(ffi.cast("struct JPH_Body *", BodyObject.BodyPtr), Dynamic and 2 or 0)
         joltLib.JPH_BodyInterface_ActivateBody(BodyObject.World.Interface, BodyObject.BodyID)
