@@ -100,7 +100,7 @@ function jolt.Init()
         objectLayerPairFilter = objectLayerPairFilter,
     })
 
-    print("Jolt physics is Ready")
+    print("Jolt physics is Ready.")
 end
 
 function jolt.NewPhysicsWorld()

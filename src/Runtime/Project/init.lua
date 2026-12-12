@@ -75,7 +75,7 @@ function Project.ValidateAndMount(ProjectPath)
     end
 
     -- Convert to a path object
-    print("ProjectPath: "..ProjectPath)
+    printVerbose("ProjectPath: "..ProjectPath)
     local ProjectPath = Path.new(ProjectPath)
     local RealPath
 

@@ -30,6 +30,8 @@ function SettingsManager.Init()
             for Setting, Value in pairs(Deserialized) do
                 Settings[Setting] = Value
             end
+
+            printVerbose("Loaded Studio config:", Settings)
         end)
 
         if (not Success) then

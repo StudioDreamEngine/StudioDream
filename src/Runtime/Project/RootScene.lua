@@ -31,7 +31,7 @@ end
 
 -- Load an enviornment from an IdentifierID
 function RootScene.LoadEnviornment(IdentifierID)
-    if (IdentifierID == Root.Scene) then
+    if IdentifierID and (IdentifierID == Root.Scene) then
         print("Cannot load root scene as environment")
         return
     end

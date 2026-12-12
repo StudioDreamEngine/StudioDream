@@ -18,7 +18,7 @@ function Splash.ChangeStatus(NewStatus)
     PreviousBenchmark = Profiler.Benchmark(NewStatus, true)
 
     if FLAGS.Independent then return end
-    printVerbose(NewStatus)
+    --printVerbose(NewStatus)
 
     if FLAGS.Verbose or FLAGS.Independent then
         DebugLog(NewStatus)
