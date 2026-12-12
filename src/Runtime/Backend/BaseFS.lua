@@ -40,11 +40,11 @@ function BaseFS.Mount(PathString, MountName, IsLocal)
     end
 
     -- Create a directory at this mount point
-    function MountObject.CreateDirectory(Path)
+    function MountObject.CreateDirectory(Name)
         if MountObject.ReadOnly then print("MountFS.CreateDirectory - Mount object is read only (zip)") end
 
-        error("MountObject.CreateDirectory currently not tested! dont wanna fuck shit up if it doesnt work...")
-        love.filesystem.createDirectory(MountDir..Path)
+        --error("MountObject.CreateDirectory currently not tested! dont wanna fuck shit up if it doesnt work...")
+        NativeFS.createDirectory(Path.FilePath..Name)
     end
 
     -- Get the mount path

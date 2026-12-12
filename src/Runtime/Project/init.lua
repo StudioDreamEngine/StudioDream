@@ -175,6 +175,8 @@ function Project.Reload()
         Resources.Load()
         RootScene.Load()
 
+        Runtime.Resources.CreateBuiltinFolders() -- Always re-created if they dont exist
+
         Project.IsLoadingProject = false
     end, function(Error)
         return debug.traceback(Error)
@@ -214,8 +216,6 @@ end
 -- Create a new project
 function Project.CreateProject(ProjectPath)
     NativeFS.createDirectory(ProjectPath)
-    NativeFS.createDirectory(ProjectPath.."/Assets")
-    NativeFS.createDirectory(ProjectPath.."/Scripts")
 
     ProjectFS.Remount(ProjectPath)
 

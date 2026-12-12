@@ -23,7 +23,8 @@ function Identifiers.LoadIdentifierIDFromPath(FilePath)
 		FileName = FileName[#FileName]
 
 		local Data = Runtime.BaseFS.ReadFile(FilePath)
-		return Identifiers.LoadOrCreateIdentifier(FileName, Data)
+
+		return Identifiers.LoadOrCreateIdentifier("Assets/"..FileName, Data)
 	else
 		printVerbose("Loading from local")
 

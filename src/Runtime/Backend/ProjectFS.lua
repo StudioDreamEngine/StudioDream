@@ -20,7 +20,6 @@ function ProjectFS.GetFullPath(FilePath) return Mount.GetFullPath(FilePath) end
 
 -- File and Directory general
 function ProjectFS.CreateDirectory(Path)
-    print(NativeFS.getInfo(Mount..Path))
     Mount.CreateDirectory(Path)
 end
 

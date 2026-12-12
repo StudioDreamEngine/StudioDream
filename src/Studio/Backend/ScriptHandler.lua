@@ -54,7 +54,8 @@ end
 
 function ScriptHandler.CreateOrSelect(ScriptObject)
     if Studio.SettingsManager.Get("AutomaticCreation") then
-        local IdentifierID = Runtime.Resources.GetOrCreateIdentifierID(ScriptObject.Name..".lua", true)
+        Runtime.Resources.CreateBuiltinFolders() -- Temporary for now, needs improvement
+        local IdentifierID = Runtime.Resources.GetOrCreateIdentifierID("Scripts/"..ScriptObject.Name..".lua", true)
 
         Runtime.Resources.WriteResource(IdentifierID, StarterScript)
 

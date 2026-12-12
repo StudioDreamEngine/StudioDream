@@ -76,6 +76,14 @@ function Resources.ReloadResources(IdentifierID)
 	print("Done")
 end
 
+local BuiltinFolders = {"Scripts", "Assets"}
+
+function Resources.CreateBuiltinFolders()
+	for _, Folder in pairs(BuiltinFolders) do
+		Runtime.ProjectFS.CreateDirectory(Folder)
+	end
+end
+
 --[[
 	Get or Load a resource from an IdentifierID or Identifier
 	Intended to be a way to simplify loading resources from Identifiers or IDs
