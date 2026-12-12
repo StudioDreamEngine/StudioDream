@@ -43,6 +43,17 @@ function ScriptUtil.LoadScript(Script)
     Script:Load()
 end
 
+function ScriptUtil.DisconnectEvents()
+    printVerbose("Connected Events:",Bridge.EventObjects)
+
+    for _, Object in pairs(Bridge.EventObjects) do
+        Object:Disconnect()
+        table.clear(Object)
+    end
+
+    table.clear(Bridge.EventObjects)
+end
+
 -- Queue a script for loading, as we may not want to start scripts immediately
 ---@param Script BaseScript
 function ScriptUtil.RequestLoad(Script)
@@ -75,6 +86,8 @@ function ScriptUtil.Reset()
     StartedScripts = false
     RunningScripts = false
     table.clear(LoadQueued)
+
+    ScriptUtil.DisconnectEvents()
 end
 
 function ScriptUtil.StartedScripts()
@@ -125,7 +138,9 @@ function ScriptUtil.CreateGlobals(Script)
         Assets = ScriptUtil.BridgeProxy(Things.Root:FindFirstChild("Assets")),
         HUD = ScriptUtil.BridgeProxy(Things.Root:FindFirstChild("HUD")),
 
-        Service = Runtime.Services.Service,
+        Service = function(...)
+            return ScriptUtil.BridgeProxy(Runtime.Services.Service(...))
+        end,
         CreateThing = Runtime.Things.Create,
         GetThing = Runtime.Things.Get,
 

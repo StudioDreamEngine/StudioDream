@@ -87,9 +87,40 @@ local function ProxyObject(Object)
     end
 end
 
+Bridge.EventObjects = {}
+
+local function ProxySignal(Signal)
+    local SignalMethods = {}
+
+    function SignalMethods:Connect(...)
+        local EventObject = Signal:Connect(...)
+        table.insert(Bridge.EventObjects, EventObject)
+
+        return EventObject
+    end
+
+    function SignalMethods:ConnectDeferred(...)
+        local EventObject = Signal:ConnectDeferred(...)
+        table.insert(Bridge.EventObjects, EventObject)
+
+        return EventObject
+    end
+
+    function SignalMethods:ConnectOnce(...)
+        local EventObject = Signal:ConnectOnce(...)
+        table.insert(Bridge.EventObjects, EventObject)
+
+        return EventObject
+    end
+
+    return SignalMethods
+end
+
 function BridgeIndexer(Table, k)
     if Utils.TypeOf(Table) == "Thing" then -- Custom proxy if the table is a thing
         return ProxyThing(Table, k)
+    elseif Utils.TypeOf(Table[k]) == "Signal" then
+        return ProxySignal(Table[k])
     else -- Otherwise, return regular proxied object
         return ProxyObject(Table[k])
     end
