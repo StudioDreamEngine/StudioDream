@@ -221,6 +221,9 @@ function Project.CreateProject(ProjectPath)
 
     local SceneID = Project.CreateScene("MainScene")
     Project.Config.Set("MainScene", SceneID) -- Also saves the config, so we dont need to worry about that before calling reload!!
+    Project.Config.Set("EditorData", { -- I know we shouldnt have editor stuff here, but this is an exception
+        Tabs = { SceneID }
+    })
 
     -- Load the project itself
     local Success, Message = Project.Reload()
@@ -230,9 +233,10 @@ function Project.CreateProject(ProjectPath)
         Shared.QueueAbort("Error while creating project")
     end
 
-    -- Now do our initial project save, saving all template resources & the root scene
-    Project.Save()
     Project.LoadedProject:Invoke()
+
+    ---- Now do our initial project save, as we have setup the project itself.
+    Project.Save()
 end
 
 -- Take current project and package it into a zip file, returns the zip file as bytes
@@ -245,7 +249,7 @@ function Project.Package()
     -- Manually write our writes to the ZIP
     local Writes = ProjectFS.GetWrites()
 
-    Zip:_add("README", "Well atleast it works")
+    Zip:_add("README", "Well atleast it works!\nThis is a PACKAGED version of a studiodream project.")
 
     for Path, Data in pairs(Writes) do
         Zip:_add(Path, Data)

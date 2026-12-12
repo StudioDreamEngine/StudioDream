@@ -119,9 +119,9 @@ return function(Viewport)
                 Viewport.CreateTab(SceneID)
             end
 
-            local DefaultSceneID = Viewport.CreateDefaultScene()
-            
-            if DefaultSceneID then
+            local DefaultSceneID = Runtime.Project.Config.Get("MainScene")
+
+            if DefaultSceneID and table.find(Tabs, DefaultSceneID) then
                 Viewport.SelectScene(DefaultSceneID)
             end
         end)

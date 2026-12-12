@@ -40,10 +40,6 @@ function Material:new()
     self.MaterialList = {} -- Processed table
 end
 
-function Material:OnReady()
-    self:OnPropertyUpdate()
-end
-
 function Material:DefineAPI()
     Material.super.DefineAPI(self)
 
@@ -63,6 +59,11 @@ end
 
 -- Create a list with overrides for drawables
 function Material:CreateList(Overrides)
+    if table.length(self.MaterialList) == 0 then
+        printVerbose("MaterialList empty, creating new MaterialList")
+        self:UpdateMaterial()
+    end
+
     local MaterialList = table.clone(self.MaterialList)
 
     for Name, Value in pairs(Overrides) do

@@ -185,7 +185,7 @@ function Drawable3D:UpdateMatrix()
     if self.Physics.Body then
         self:UpdatePhysicsTransform()
     else
-        print("Did not update physics body")
+        printVerbose("Did not update physics body")
     end
 end
 
@@ -227,7 +227,7 @@ end
 -- Hacky mesh resource system because dream loads an object directly from a file's contents
 function Drawable3D:SetResource(NewResource)
     self.Drawable, self.Resource = Runtime.Backend3D.LoadMesh(NewResource, self.UUID)
-    print(self.Resource,self.Drawable)
+    printVerbose("Set new resource:",self.Resource,self.Drawable)
     if (not self.Drawable) then return end
     
     self.Size = self.Scale * self.Drawable:getBoundingBox()
@@ -240,8 +240,6 @@ function Drawable3D:Update(dt)
     Drawable3D.super.Update(self, dt)
 
     if self.Material and self.Material.Dirty ~= self.MaterialDirty then
-        printVerbose("Material dirty, updating local material list")
-
         self.MaterialDirty = self.Material.Dirty
         self.MaterialList = self.Material:CreateList(self.MaterialOverrides)
     end

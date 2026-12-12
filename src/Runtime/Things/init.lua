@@ -205,7 +205,7 @@ function Things.CollectOrphans()
         if (Object.Unreferenced) then
             table.insert(Orphans, Object.OrphanedPath.." ("..Object.ClassName..")")
         elseif (not Object.Parent) then
-            table.insert(ScriptOrphans, Object.OrphanedPath.." ("..Object.ClassName..")")
+            table.insert(ScriptOrphans, Object.OrphanedPath.." ("..Object.ClassName..(Object.Scene and ", Scene" or "")..")")
         end
     end
 
