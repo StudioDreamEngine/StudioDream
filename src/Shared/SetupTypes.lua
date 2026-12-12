@@ -12,5 +12,6 @@ return function ()
     GradientSequence = require("Shared.Types.GradientSequence")
     Effect = require("Shared.Types.Effects")
     Corners = require("Shared.Types.Corners")
+    ThingGroup = require("Shared.Types.ThingGroup")
     --ipairs = require("Shared.Types.ipairs")
 end

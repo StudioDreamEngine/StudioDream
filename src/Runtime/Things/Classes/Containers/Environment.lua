@@ -24,7 +24,7 @@ function Environment:new()
 
     self.Objects = {}
     self.Lights = {}
-    self.DisplayList = {}
+    self.DisplayList = ThingGroup.new()
 
     self.PhysicsWorld = Jolt.NewPhysicsWorld()
     self.PhysicsWorld.SetGravity(self.Gravity)
@@ -75,7 +75,7 @@ function Environment:Clear()
     
     table.clear(self.Objects)
     table.clear(self.Lights)
-    table.clear(self.DisplayList)
+    self.DisplayList:Destroy()
 end
 
 function Environment:ManageWorldChildren(Children)
@@ -86,7 +86,7 @@ function Environment:ManageWorldChildren(Children)
         elseif Child:IsA("Light") then
             table.insert(self.Lights, Child.Light)
         elseif Child:IsA("Line") then
-            self.DisplayList[Child.UUID] = Child
+            self.DisplayList:AddThing(Child)
         end
     end
 

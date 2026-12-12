@@ -49,7 +49,7 @@ function Line:OnRemove()
     local Environment = Things.Root:GetEnvironment()
 
     if Environment then
-        Environment.DisplayList[self.UUID] = nil
+        Environment.DisplayList:RemoveThing(self)
     end
 end
 

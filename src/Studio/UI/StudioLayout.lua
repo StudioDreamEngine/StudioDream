@@ -326,7 +326,7 @@ function StudioLayout.CreateLayout()
         Size = Pivot2D.FromScale(0.1,1),
         Pivot = Vector2.new(0,0.5),
         Position = Pivot2D.FromScale(0,0.5),
-        Layer = 999,
+        Layer = 99999999,
         TopLevel = true
     })
 
