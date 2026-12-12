@@ -105,12 +105,18 @@ end
 ---@param NewVelocity Vector3
 function Drawable3D:SetVelocity(NewVelocity)
     self.Velocity = NewVelocity
-    self.Physics.Body:SetVelocity(NewVelocity)
+
+    if self.Physics.Body then
+        self.Physics.Body:SetVelocity(NewVelocity)
+    end
 end
 
 function Drawable3D:SetRotationalVelocity(NewVelocity)
     self.RotationalVelocity = NewVelocity
-    self.Physics.Body:SetAngularVelocity(NewVelocity)
+
+    if self.Physics.Body then
+        self.Physics.Body:SetAngularVelocity(NewVelocity)
+    end
 end
 
 -- Called when added to a new PhysicsSystem

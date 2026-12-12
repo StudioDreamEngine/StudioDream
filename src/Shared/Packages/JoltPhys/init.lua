@@ -203,6 +203,7 @@ function jolt.AddBody(World, Dynamic)
         local JoltV = jolt.ConvertTo(Velocity)
 
         joltLib.JPH_Body_SetLinearVelocity(BodyPtr(BodyObject), ffi.cast("const JPH_Vec3*", JoltV))
+        BodyObject:Activate()
     end
 
     function BodyObject:GetAngularVelocity()
@@ -260,6 +261,9 @@ function jolt.AddBody(World, Dynamic)
 
     function BodyObject:SetDynamic(Dynamic, Object)
         joltLib.JPH_Body_SetMotionType(ffi.cast("struct JPH_Body *", BodyObject.BodyPtr), Dynamic and 2 or 0)
+    end
+
+    function BodyObject:Activate()
         joltLib.JPH_BodyInterface_ActivateBody(BodyObject.World.Interface, BodyObject.BodyID)
     end
 
