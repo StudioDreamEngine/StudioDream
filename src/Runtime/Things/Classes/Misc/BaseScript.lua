@@ -46,15 +46,22 @@ function BaseScript:Traceback(Error)
         tostring(Error),
         "Traceback:"
     }
+
     local Level = 1
     while true do
-        local info = debug.getinfo(Level,"nSl")
+        local info = debug.getinfo(Level,"nSlf")
         if not info then break end
+
         if info.source and info.name == "ModuleFunction" then--string.sub(info.source,1,1) ~= "@" then  (..(info.name or "[NIL]"))
-            table.insert(TraceMessage,"  At: "..(self:GetPath())..", Line: "..(info.currentline-1 or "-1").." ("..((info.currentline or "?"))..")")
+            table.insert(TraceMessage,"\tat "..(self:GetPath())..":"..(info.currentline or "0"))
         end
         Level = Level + 1
     end
+
+    if FLAGS.Verbose then
+        table.insert(TraceMessage, debug.traceback("\nTraceback (INTERNAL)", 2))
+    end
+
     return table.concat(TraceMessage,"\n")
 end
 

@@ -99,7 +99,9 @@ function ScriptUtil.CreateGlobals(Script)
 
             for i,v in pairs({...}) do
                 if type(v) == "table" then
-                    table.insert(Rebuilt,table.format(v))
+                    local stringfunc = table.getToString(v)
+
+                    table.insert(Rebuilt, (stringfunc and stringfunc or table.format)(v))
                 else
                     table.insert(Rebuilt,tostring(v))
                 end

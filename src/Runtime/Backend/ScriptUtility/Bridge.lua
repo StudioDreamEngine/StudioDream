@@ -27,18 +27,34 @@ local function BridgeCreator(Table, k, v)
 end
 
 local function ProxyFunction(OldFunction, ...)
-    local Result = OldFunction(...)
-    local NewResult = Result
+    local Results = table.pack(OldFunction(...))
 
-    if Utils.IsType(Result, "table[Thing]") then
-        for _, v in pairs(Result) do
-            table.insert(NewResult, Bridge.Proxy(v))
+    -- When the table is packed, it ignores any nil args, so for unpacking to
+    -- work we have to nil any indexes that arent nil. 
+    -- (persumably internally when you nil an index it isnt actually removed until the next collection round but idk)
+    --[[for i = 1, Result.n do 
+        if (not Result[i]) and (type(Result[i]) ~= "boolean") then 
+            Result[i] = nil 
+        end 
+    end]]
+
+    local NewResults = {}
+
+    for i, Result in pairs(Results) do
+        local NewResult = Result
+
+        if Utils.IsType(Result, "table[Thing]") then
+            for _, v in pairs(Result) do
+                table.insert(NewResult, Bridge.Proxy(v))
+            end
+        elseif type(Result) == "table" and Result.Type then
+            NewResult = Bridge.Proxy(Result)
         end
-    elseif Utils.TypeOf(Result) == "Thing" then
-        NewResult = Bridge.Proxy(Result)
+
+        NewResults[i] = NewResult
     end
 
-    return NewResult
+    return unpack(NewResults)
 end
 
 local function ProxyThing(Instance, Key)
@@ -85,8 +101,7 @@ function Bridge.Proxy(Table, Script)
         local Metatable = getmetatable(Table)
 
         return setmetatable({
-            Bridged = true,
-            "This is a bridged object, you cannot look into the contents of bridged objects directly"
+            Bridged = "This is a bridged object, you cannot look into the contents of bridged objects directly",
         }, {
             __index = function (_,k)
                 return BridgeIndexer(Table, k)
