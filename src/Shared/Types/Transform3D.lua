@@ -30,10 +30,19 @@ function Methods:GetOrigin()
 end
 
 function Methods:Lerp(OtherTransform, Alpha)
-    local Matrix1 = self.Matrix ---@class DreamMat4
-    local Matrix2 = OtherTransform:GetMatrix() ---@class DreamMat4
+    --local Matrix1Quat = Dream.quat.fromMatrix(self.Matrix:getBasis())
+    local Matrix2Quat = Dream.quat.fromMatrix(OtherTransform.Matrix:getBasis())
 
-    return Transform3D.FromMatrix(Matrix1 + (Matrix2 - Matrix1) * Alpha)
+    local Matrix1Pos = self.Position
+    local Matrix2Pos = OtherTransform.Position
+
+    --local LerpQuat = Matrix1Quat:lerp(Matrix2Quat, Alpha)
+    local LerpPos = Matrix1Pos:Lerp(Matrix2Pos, Alpha)
+
+    local Matrix = Dream.mat4.getIdentity()
+    Matrix = Matrix:translate(LerpPos.X, LerpPos.Y, LerpPos.Z)
+
+    return Transform3D.FromMatrix(Matrix * Matrix2Quat:toMatrix())
 end
 
 local Meta = {

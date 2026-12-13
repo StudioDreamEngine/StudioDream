@@ -130,8 +130,59 @@ function quat.toMatrix(p)
 	return c
 end
 
---requires compatible mat4 lib
+-- http://www.euclideanspace.com/maths/geometry/rotations/conversions/matrixToQuaternion/index.htm
+--- set from matrix rotation
 function quat.fromMatrix(m)
+	local e = m
+	local m11, m12, m13 = e[1], e[ 2], e[ 3]
+	local m21, m22, m23 = e[5], e[ 6], e[ 7]
+	local m31, m32, m33 = e[9], e[10], e[11]
+
+	if e:det() < 0 then
+		m11, m21, m31 = -m11, -m21, -m31
+	end
+	--local m11, m12, m13 = e[1], e[ 5], e[ 9]
+	--local m21, m22, m23 = e[2], e[ 6], e[10]
+	--local m31, m32, m33 = e[3], e[ 7], e[11]
+
+	local tr = (m11 + m22) + m33
+
+	local x,y,z,w
+
+	if tr > 0 then
+		local s = math.sqrt(tr + 1)
+		local n = 0.5 / s
+		x = (m32 - m23) * n
+		y = (m13 - m31) * n
+		z = (m21 - m12) * n
+		w = s * 0.5
+	elseif m11 >= m22 and m11 >= m33 then
+		local s = math.sqrt(((1 + m11) - m22) - m33)
+		local n = 0.5 / s
+		x = 0.5 * s
+		y = (m12 + m21) * n
+		z = (m13 + m31) * n
+		w = (m32 - m23) * n
+	elseif m22 > m33 then
+		local s = math.sqrt(((1 + m22) - m11) - m33)
+		local n = 0.5 / s
+		x = (m12 + m21) * n
+		y = 0.5 * s
+		z = (m23 + m32) * n
+		w = (m13 - m31) * n
+	else
+		local s = math.sqrt(((1 + m33) - m11) - m22)
+		local n = 0.5 / s
+		x = (m13 + m31) * n
+		y = (m23 + m32) * n
+		z = 0.5 * s
+		w = (m21 - m12) * n
+	end
+	return quat.new(x, y, z, w)
+end
+
+--requires compatible mat4 lib
+--[[function quat.fromMatrix(m)
 	local tr = m[1] + m[5] + m[9]
 	local w, x, y, z
 	if tr > 0 then
@@ -160,7 +211,7 @@ function quat.fromMatrix(m)
 		z = 0.25 * S
 	end
 	return quat.new(x, y, z, w)
-end
+end]]
 
 meta = {
 	__add = quat.add,
