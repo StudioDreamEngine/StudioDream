@@ -2,7 +2,7 @@
 local LoveMajor,LoveMinor = love.getVersion()
 
 VERSION = "0.10"
-TITLE = "(Early Riser)"
+TITLE = "(New Pitstop)"
 VERSION_FULL = VERSION.." "..TITLE
 LOVER_FULL = "(LOVE: "..LoveMajor.."."..LoveMinor..")"
 

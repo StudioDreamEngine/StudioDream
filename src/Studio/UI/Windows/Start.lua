@@ -187,7 +187,7 @@ return function(Start)
         })
 
         local Version = Studio.Components.CreateStyle("Text", {
-            Text = "Welcome to Early Riser! ("..VERSION..")",
+            Text = "Welcome to New Pitstop! ("..VERSION..")",
             ForegroundColor = "Outline",
             Position = Pivot2D.FromScale(0.5,0),
             Size = Pivot2D.FromScale(1,0.05),

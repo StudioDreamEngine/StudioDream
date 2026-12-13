@@ -144,7 +144,7 @@ Once again, new record for the largest update (over 150 tasks were completed in 
 
 Theres definitely alot of issues, which will be addressed in the next patch if any arise
 
-- **This release is BREAKING**, all projects will need to be migrated over manually
+- **This release is BREAKING!!!**, all projects will need to be migrated over manually
 - **NEW SCENE SYSTEM!** Allows you to have several different enviornments within your studiodream project
     - You can switch between scenes through the scene tab switcher in studio or through the new provided api functions
     - To create and load scenes, hit the little + icon on the top-right of the viewport while in studio
