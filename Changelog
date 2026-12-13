@@ -139,6 +139,8 @@
     - Resources should now properly handle invalid filetypes
 
 0.10:
+New Pitstop
+
 Once again, new record for the largest update (over 150 tasks were completed in the trello over the time this update was in development god..)
 -# (Funny thing is, this was meant to be a patch for 0.9)
 
