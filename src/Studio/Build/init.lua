@@ -6,12 +6,14 @@ local LoveDirectories = {
     "Client",
     "Shared",
     "Assets",
+    "Empty"
     --"CLibraries",
 }
 
 local LoveFiles = {
     "conf.lua",
     "main.lua",
+    "ReportLog.lua"
     --"flags.lua"
 }
 
