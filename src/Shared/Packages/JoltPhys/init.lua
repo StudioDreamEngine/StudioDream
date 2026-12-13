@@ -220,7 +220,7 @@ function jolt.AddBody(World, Dynamic)
     end
 
     function BodyObject:SetTransform(Transform)
-        --local Quaternion = ffi.new("JPH_Quat")
+        local Quaternion = ffi.new("JPH_Quat")
         local Position = ffi.new("JPH_Vec3")
 
         local DreamMatrix = Transform.Matrix
@@ -236,15 +236,15 @@ function jolt.AddBody(World, Dynamic)
         local AsPointer = ffi.cast("JPH_Mat4*", JoltMatrix)
 
         joltLib.JPH_Mat4_GetTranslation(AsPointer, Position)
-        --joltLib.JPH_Mat4_GetQuaternion(AsPointer, Quaternion)
+        joltLib.JPH_Mat4_GetQuaternion(AsPointer, Quaternion)
 
         local RealPosition = ffi.new("JPH_RVec3")
         RealPosition.x = Position.x
         RealPosition.y = Position.y
         RealPosition.z = Position.z
 
-        joltLib.JPH_BodyInterface_SetPosition(BodyObject.World.Interface, BodyObject.BodyID, RealPosition, jolt.JPH_Activation_Activate)
-        --joltLib.JPH_BodyInterface_SetPositionAndRotation(BodyObject.World.Interface, BodyObject.BodyID, RealPosition, ffi.cast("const struct JPH_Quat*", Quaternion), jolt.JPH_Activation_Activate)
+        --joltLib.JPH_BodyInterface_SetPosition(BodyObject.World.Interface, BodyObject.BodyID, RealPosition, jolt.JPH_Activation_Activate)
+        joltLib.JPH_BodyInterface_SetPositionAndRotation(BodyObject.World.Interface, BodyObject.BodyID, RealPosition, ffi.cast("const struct JPH_Quat*", Quaternion), jolt.JPH_Activation_Activate)
     end
 
     function BodyObject:AddForce(Vector)

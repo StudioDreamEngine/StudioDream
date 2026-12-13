@@ -25,7 +25,7 @@ function Things.Init()
     Things.ObjectProxy = require("Runtime.Things.ObjectProxy")
     Things.Mixins = require("Runtime.Things.Mixins")
 
-    Templates.DefaultMaterial = Things.New("Material")
+    Templates.DefaultMaterial = Things.New("Material", "DefaultMaterialObject")
 
     printVerbose("Creating root tree")
     Things.Root, Things.RenderRoot, Things.WindowRoot = Templates.CreateRoot()

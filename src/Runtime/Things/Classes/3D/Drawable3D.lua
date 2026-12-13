@@ -30,12 +30,12 @@ function Drawable3D:new()
     self.Velocity = Vector3.zero
     self.RotationalVelocity = Vector3.zero
 
-    self.MaterialDirty = 0 -- Previous dirty number for the material
+    self.MaterialDirty = true -- Previous dirty number for the material
 
     self.MaterialOverrides = {}
     self.Material = Runtime.Things.CreateTemplate("Material") ---@class Material
 
-    self.MaterialList = self.Material.MaterialList
+    self.MaterialList = {}
     printVerbose("Create reflection")
 end
 

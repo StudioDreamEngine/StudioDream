@@ -19,7 +19,7 @@ end
 
 function RotateControl:OnStart()
     self.InitalPos = self.Adornee.Position
-    self.AxisNormal = self.Down.Thing
+    self.AxisNormal = self.Down.Ref
 
     self.InitialRotation = self:GetRotation()
 end
