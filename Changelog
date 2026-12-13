@@ -139,17 +139,122 @@
     - Resources should now properly handle invalid filetypes
 
 0.10:
-- Studio
-    - Automatic script creation should now handle duplicates
-    - Improved project builds
-    - Added windows build
+- This release is BREAKING, all projects will need to be migrated over manually
+- NEW SCENE SYSTEM! Allows you to have several different enviornments within your studiodream project
+    - You can switch between scenes through the scene tab switcher in studio or through the new provided api functions
+    - To create and load scenes, hit the little + icon on the top-right of the viewport while in studio
+    - This new system affects many different parts of the engine, so it is listed above the rest
+- 3D
+    - Rewritten Shadow system
+        - Currently only affects sun shadows
+    - New physics engine (jolt)
+        - Brings improved performance to the engine
+        - PhysicalShape has been added, Current options are Capsule, Cube and Sphere
+            - Mesh-based physics are put on hold until 0.11
+    - Management of 3d objects reworked to now more directly display objects to the screen, without the previous complexity parts of 3DreamEngine added
+    - Rewritten skybox
+        - Skybox is now customizable
+        - Skybox now has a primitive day and night cycle
+    - Improved Primitive models
+        - UVs have been updated to be more sensible
+        - Sizes of objects have been updated to be more in line with the physics engine
+    - Improvements to camera object
+        - Added VectorToWorldSpace
+        - Added WorldToScreenPoint
+        - Added LocalToScrenePoint
+        - Added GetMouseRay, a simple alternative to casting the mouse ray yourself
+    - Added new line object, used for drawing primitive lines onto the screen
+        - There is no depth buffering on these lines!
+    - Improvements to materials
+        - Added a material override system, currently only usable as an api however
+    - New physics bodymovers
+        - Added PhysicsAngle and PhysicsPosition
 - UI
-    - UI objects can how have dropshadows
-    - Fixed text wrapping issues brought by 0.9
-    - Fixed scrollbar not being properly aligned with the scroll position of the ScrollContainer
-    - Fixed ScrollContainers not properly using CanvasSize provided
+    - Added support for 3D guis
+        - This means that elements such as buttons can now be clicked in 3d space
+    - Gradient Support
+        - Added GradientSequence, Studio Gradient Editor
+        - Gradients can also be rotated and have up to 16 colors.
+    - Clear color is now grey, only visible in client during certain cases.
+    - Improvements to text input system
+        - You can now hold down the arrows to go left and right
+        - You can also go up and down
+        - Mouse clicks will now also point the text input cursor properly
+    - Individually rounded corners
+    - Immediate mode rendering on viewports
+        - Objects such as images and squares can be directly rendered to viewports as a more performance-based approach to rendering ui
+        - ViewportLite added, simple layer rendering where objects cannot go behind the their parent through negative z-indexing, Unlike Viewport2D where they can
+    - Constraints are now Overrides
+    - Improvements to flex object
+    - Added UI Blending modes
+    - Added new objects: Slidebar, AnimatedImage2D, Padding, Video
+    - Viewport Changes
+        - EXPERIMENTAL: Viewports can now have buffer identifiers, simply images they can display to that can be used anywhere where an image can
+        - Viewports can now have a backing viewport, used for blending modes
+    - ScrollContainer can now have a custom sidebar
+    - EXPERIMENTAL: replaceable Window topbar
+    - Many other general improvements to UI
 - Runtime/Misc
+    - 👀
+    - Default script template, comes with some primitive documentation
+    - Configuration files (such as Project.sdc and StudioSettings.dat) now use JSON to store their information
+    - Misc Objects
+        - Many new functionalities added to Root object
+            - Garbage collection through Root:Collect()
+            - Clearing the root through Root:Clear()
+            - General internal API Improvements
+        - Improvements to audio
+            - Idk im too lazy for this shit
+        - New script tracebacks
+    - Projects
+        - Improved project builds
+        - Projects can now be loaded directly from the love file system if needed
+        - Many new project configuration options, such as window size and icon, alongside the main/initial scene resource
+        - Improvements to resource lookups
+        - Project thumbnails have been deprecated
+        - New default folders in projects: ``/Assets`` and ``/Scripts``
+            - ``/Scripts`` will be where any automatically created scripts will be stored at
+            - ``/Assets`` will be where any imported assets will be automatically stored
+        - New custom serialization format called NAML, will be helpful for version control
+        - (Old projects can no longer be loaded due to the breaking changes from 0.10)
     - Backend
-        - New shader pipeline for ui objects
-- Changes from previous versions not addressed:
-    - (0.9) Reverted negative ui layer support due to aforementioned memory leaks
+        - Mixin system for objects/things
+        - General changes and improvements to the buffer system
+        - Resources can now be unloaded or reloaded
+        - Fixed many issues with hovering order
+        - Fixed issue where certain devices wouldn't be unable to use the keyboard
+        - New template system for templates to be created by the runtime
+            - Current Templates: Enviornement, Root, Root + RenderRooot
+        - Object Benchmarks
+        - Re-implemented delton for profiling
+        - New flag: AlwaysCrash, used if you want to always know when something fails, can result in long error messages however
+        - Fixed many issues related to the script proxy system
+        - Many changes to Backend adorn objects with the change regarding how 3DreamEngine objects are managed
+        - Compatbility management for 2d rendering
+            - With this, a bug where the stencil8 canvas mode isnt supported on some systems is fixed
+        - Many new debug-related improvements
+        - EXPERIMENTAL: The runtime can now run under luajit, one step towards a server version of StudioDream
+        - Many general improvements to how classes are handled code-wise, should hopefully have performance and memory improvements
+        - New error reporting system
+            - crash reports will appear in the /crash folder in the studiodream save data
+            - crash reports can optionally come with extra files to narrow down a crash (this is useful for shaders)
+        - Other general QOL and Stability fixes
+    - Services
+        - Added DataService for storing user data
+        - InputService now supports joysticks
+        - Services now use ":" instead of "." for functions
+        - Added ResourceService as a support for the new scene system and also for streamlining of the identifier system
+        - TweenService: Added Tween Groups, groups of tweens that can be individually stopped and started
+        - SerializationService added as a basic data serializer
+            - Currently supported serialization formats: NAML, JSON, binser
+        - Many other improvements and additions to other services
+            - TODO: List RuntimeService, SpatialService and PlatformService changes
+- Studio
+    - TODO Tomorrow
+    - Many Improvements to icons
+    - Topbar UI Improvements
+    - Revamped Inspector
+    - Start screen now uses project icons instead of the old thumbnailing system
+- Client
+    - New topbar added
+        - Removes old primitive button, new reload button added alongside
