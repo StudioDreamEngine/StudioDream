@@ -107,6 +107,20 @@ function Camera:GetFocalLength()
     return math.tan(CamFov / 2)
 end
 
+function Camera:VectorToWorldSpace(Vector)
+    local AsMatrix = Dream.mat4(
+        1,0,0,Vector.X,
+        0,1,0,Vector.Y,
+        0,0,1,Vector.Z,
+        0,0,0,1
+    )
+
+    local CameraBasis = self.Transform:GetBasis()
+    local Calculation = CameraBasis * AsMatrix
+
+    return Vector3.new(Calculation[4], Calculation[8], Calculation[12])
+end
+
 function Camera:WorldToScreenPoint(Position)
     local AsMatrix = Dream.mat4(
         1,0,0,Position.X,
