@@ -139,15 +139,20 @@
     - Resources should now properly handle invalid filetypes
 
 0.10:
-- This release is BREAKING, all projects will need to be migrated over manually
-- NEW SCENE SYSTEM! Allows you to have several different enviornments within your studiodream project
+Once again, new record for the largest update (over 150 tasks were completed in the trello over the time this update was in development god..)
+-# (Funny thing is, this was meant to be a patch for 0.9)
+
+Theres definitely alot of issues, which will be addressed in the next patch if any arise
+
+- **This release is BREAKING**, all projects will need to be migrated over manually
+- **NEW SCENE SYSTEM!** Allows you to have several different enviornments within your studiodream project
     - You can switch between scenes through the scene tab switcher in studio or through the new provided api functions
     - To create and load scenes, hit the little + icon on the top-right of the viewport while in studio
     - This new system affects many different parts of the engine, so it is listed above the rest
 - 3D
     - Rewritten Shadow system
         - Currently only affects sun shadows
-    - New physics engine (jolt)
+    - **New physics engine** (jolt)
         - Brings improved performance to the engine
         - PhysicalShape has been added, Current options are Capsule, Cube and Sphere
             - Mesh-based physics are put on hold until 0.11
@@ -185,14 +190,18 @@
         - Objects such as images and squares can be directly rendered to viewports as a more performance-based approach to rendering ui
         - ViewportLite added, simple layer rendering where objects cannot go behind the their parent through negative z-indexing, Unlike Viewport2D where they can
     - Constraints are now Overrides
-    - Improvements to flex object
     - Added UI Blending modes
-    - Added new objects: Slidebar, AnimatedImage2D, Padding, Video
+        - Currently Supported modes: Normal, Replace, Screen, Add, Subtract
+        - Blending modes will only work if the object being blended with is in the same viewport
+            - Otherwise, you need to use backing viewports
+    - Added new objects: Slidebar, AnimatedImage2D, Padding, Video, Dragpoint
     - Viewport Changes
         - EXPERIMENTAL: Viewports can now have buffer identifiers, simply images they can display to that can be used anywhere where an image can
         - Viewports can now have a backing viewport, used for blending modes
     - ScrollContainer can now have a custom sidebar
     - EXPERIMENTAL: replaceable Window topbar
+    - Performance Improvements
+        - Text objects now cache fonts (no idea why we wrent doing this sorry)
     - Many other general improvements to UI
 - Runtime/Misc
     - 👀
@@ -219,6 +228,7 @@
         - (Old projects can no longer be loaded due to the breaking changes from 0.10)
     - Backend
         - Mixin system for objects/things
+        - File dialogs now use the native love api
         - General changes and improvements to the buffer system
         - Resources can now be unloaded or reloaded
         - Fixed many issues with hovering order
@@ -254,7 +264,15 @@
     - Many Improvements to icons
     - Topbar UI Improvements
     - Revamped Inspector
+        - Color Property Support
+        - Gradient property support
     - Start screen now uses project icons instead of the old thumbnailing system
+    - Option to now either have scripts be automatically created or for you to choose the resource to use for a script (if there is none)
+    - Improvements to Dialogs and project builds
+    - Automatic Recovery project handling
+    - Changed default theme to concept
+    - Many other additions and improvements
+    - Misc improvements and fixes
 - Client
     - New topbar added
         - Removes old primitive button, new reload button added alongside
