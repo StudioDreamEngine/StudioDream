@@ -10,7 +10,6 @@ function Drawable3D:new()
     self.Drawable = nil ---@class DreamObject
     self.Resource = nil
 
-    self.Matrix = Dream.mat4.getIdentity()
     self.BoundingSphere = Dream:newBoundingSphere()
 
     self.WorldChanged = Signal:New("PhysicsWorldChanged")

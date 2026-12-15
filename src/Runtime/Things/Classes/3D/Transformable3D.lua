@@ -8,6 +8,7 @@ function Transformable3D:new()
     Transformable3D.super.new(self)
 
     self.TopLevel = false -- yes im stealing this from godot
+    self.Matrix = Dream.mat4.getIdentity()
 
     --self.GlobalTransform = Dream.mat4.getIdentity()
     

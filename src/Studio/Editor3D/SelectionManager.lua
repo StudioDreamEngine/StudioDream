@@ -39,7 +39,7 @@ function SelectionManager.ZoomTo()
     local Size = Target.Size or Vector3.one ---@class Vector3
     local StudioCamera = Editor3D.StudioCamera
 
-    local Distance = Vector3.GetHigherAxis(Size)*2
+    local Distance = Size:GetHigherAxis()*2
     local Position = Target.Position ---@class Vector3
 
     local SnapThisShit = Position+StudioCamera.GetTransform().Forward*Distance
