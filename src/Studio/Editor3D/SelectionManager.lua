@@ -49,7 +49,7 @@ end
 
 -- Select object itself
 function SelectionManager.SelectObjectInternal(Thing)
-    if InputService.KeyDown(Enum.InputCode.LeftShift) then
+    if InputService:KeyDown(Enum.InputCode.LeftShift) then
         if table.find(Editor3D.Selecting, Thing) then return end
         
         table.insert(Editor3D.Selecting, Thing)

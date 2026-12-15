@@ -247,7 +247,7 @@ function Shortcuts.Init()
 
                 -- God this is probably the worse handle thing but okay
                 for Key,_ in pairs(BuildedTable.Modifiers) do
-                    BuildedTable.Modifiers[Key] = Input.KeyDown(Key)
+                    BuildedTable.Modifiers[Key] = Input:KeyDown(Key)
                 end
 
                 for i, KeyPress in pairs(BuildedTable.Modifiers) do

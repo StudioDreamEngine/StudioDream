@@ -58,7 +58,7 @@ function Methods:Unit()
 end
 
 function Methods:Limit(Vector,Limit)
-    if (self-Vector).Magnitude > Limit then
+    if (self-Vector):Magnitude() > Limit then
         return self:Unit()*Limit
     end
     

@@ -41,7 +41,7 @@ function WindowManager.ConfigureTitleBar(Enabled, Size)
     if Enabled then
         local Platform = Runtime.Services.Service("PlatformService") ---@class PlatformService
         
-        Platform.SetFlag("borderless", Enabled)
+        Platform:SetFlag("borderless", Enabled)
     end
 
     SDLC.SDL_SetWindowHitTest(SDLWindow, Enabled and HitTest or nil, nil)

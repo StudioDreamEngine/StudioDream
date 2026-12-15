@@ -282,7 +282,7 @@ function BaseGui:new()
     self.Transparency = 0
 
     self.ViewportPosition = Vector2.one
-
+    
     self.AbsolutePosition = Vector2.zero
     self.AbsoluteRotation = 0
     self.AbsolutePivot = Vector2.zero

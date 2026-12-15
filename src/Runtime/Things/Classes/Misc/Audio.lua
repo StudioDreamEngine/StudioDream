@@ -248,6 +248,11 @@ function Audio:OnRemove()
     Audio.super.OnRemove(self)
     
     self.SoundObject = nil
+
+    if self.SoundObject then
+        self:Stop()
+        self.SoundObject:release()
+    end
 end
 
 return Audio

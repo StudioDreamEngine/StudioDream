@@ -518,6 +518,13 @@ end
 -- TODO: Also, couldnt we just call DescendantOf on the Descendant to check if the thing is an ancestor?
 -- Idk what is this supost to do so im leaving it like this!!
 function Thing:AncestorOf(Descendant)
+    for i,v in pairs(self:GetDescendants()) do
+        if v == Descendant then
+            return true
+        end
+    end
+
+    return false
 end
 
 function Thing:FindFirstChildOfClass(Class)

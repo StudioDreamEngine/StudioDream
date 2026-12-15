@@ -3,7 +3,7 @@ local InputService = {}
 
 InputService.JoysticksConnected = {}
 
-function InputService.GetJoystickByPrimitive(Primitive)
+function InputService:GetJoystickByPrimitive(Primitive)
     for ID,Joystick in pairs(InputService.JoysticksConnected) do
         if Joystick.Primitive == Primitive then
             return Joystick
@@ -11,15 +11,15 @@ function InputService.GetJoystickByPrimitive(Primitive)
     end
 end
 
-function InputService.GetJoystickByID(ID)
+function InputService:GetJoystickByID(ID)
     return InputService.JoysticksConnected[ID]
 end
 
-function InputService.GetJoysticks()
+function InputService:GetJoysticks()
     return InputService.JoysticksConnected
 end
 
-function InputService.GetJoystickCount()
+function InputService:GetJoystickCount()
     return #InputService.JoysticksConnected
 end
 
@@ -111,24 +111,24 @@ function InputService.Init()
     end)
 
     LoveEvents.JoystickRemoved:Connect(function(Primitive)
-        local JoyObject = InputService.GetJoystickByPrimitive(Primitive)
+        local JoyObject = InputService:GetJoystickByPrimitive(Primitive)
         JoyObject:Destroy()
-        --InputService.JoystickRemoved:Invoke(NewJoyObject)
+        InputService.JoystickRemoved:Invoke(JoyObject.ID)
         InputService.JoysticksConnected[JoyObject.ID] = nil
     end)
 
     LoveEvents.JoystickPressed:Connect(function(Primitive,Button)
-        local JoyObject = InputService.GetJoystickByPrimitive(Primitive)
+        local JoyObject = InputService:GetJoystickByPrimitive(Primitive)
         JoyObject.ButtonPressed:Invoke(Button)
     end)
 
     LoveEvents.JoystickReleased:Connect(function(Primitive,Button)
-        local JoyObject = InputService.GetJoystickByPrimitive(Primitive)
+        local JoyObject = InputService:GetJoystickByPrimitive(Primitive)
         JoyObject.ButtonReleased:Invoke(Button)
     end)
 
     LoveEvents.MouseMoved:Connect(function(x,y,dx,dy) 
-        local MouseObject = { Position = Vector2.new(x,y), Delta = Vector2.new(dx,dy) } ---@class InputMouseObject
+        local MouseObject = { Position = Vector2.new(x,y), Delta = Vector2.new(dx,dy), Type = "InputMouseObject" } ---@class InputMouseObject
         InputService.MouseMoved:Invoke(nil, MouseObject) 
     end)
 
@@ -136,8 +136,13 @@ function InputService.Init()
     LoveEvents.KeyReleased:Connect(function(key) InputService.KeyEvent:Invoke(key, false)  end)
 end
 
-InputService.KeyDown = Runtime.Backend2D.KeyDown
-InputService.MouseButtonDown = Runtime.Backend2D.GetMouseDown
+function InputService:KeyDown(Key)
+    return Runtime.Backend2D.KeyDown(Key)
+end
+
+function InputService:MouseButtonDown(Key)
+    return Runtime.Backend2D.GetMouseDown(Key)
+end
 
 function InputService:KeyDownNumber(Key)
     return InputService.KeyDown(Key) and 1 or 0

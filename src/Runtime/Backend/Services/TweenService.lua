@@ -14,7 +14,8 @@ end
 function TweenService:CreateGroup()
     local Group = {}
     local ActiveTweens = {}
-
+    
+    Group.Type = "TweenGroup"
     Group.Playing = true
     Group.Tick = 0
 

@@ -27,6 +27,13 @@ local Words = { -- Who types this shit is Luz im not jokin
     "This will be studiodream in 2017- oh my god its almost been 10 years"
 }
 
+local AIErrors = {
+    "Sorry but that request is outside my capabilities",
+    "Sorry, I cannot fulfill this request",
+    "I cannot reply to this",
+    "TOKEN INSUFICIENT, PLEASE BUY MORE TOKENS AT: studiodream.dev"
+}
+
 function SatisfactoryService:SatisfyMe()
     return Words[math.random(1,#Words)]
 end
@@ -61,6 +68,10 @@ function SatisfactoryService:ColonThreeify()
     end
 
     print(":3 mode activated")
+end
+
+function SatisfactoryService:DoForMeAI(Question)
+    return AIErrors[math.random(1,#AIErrors)] 
 end
 
 return SatisfactoryService
