@@ -95,11 +95,11 @@ function Camera:LocalRayDirectionToPlane(PlaneOrigin, PlaneAxis, RayDirection)
     return Plane - PlaneOrigin
 end
 
-function Camera:LocalRayDirectionToLine(LineOrigin, PlaneAxis, RayDirection)
+--[[function Camera:LocalRayDirectionToLine(LineOrigin, PlaneAxis, RayDirection)
     local Plane = self:RayDirectionToLine(LineOrigin, PlaneAxis, RayDirection)
 
     return Plane - LineOrigin
-end
+end]]
 
 function Camera:GetFocalLength()
     local CamFov = math.rad(self.Drawable.fov)

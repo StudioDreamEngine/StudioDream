@@ -73,6 +73,11 @@ function Methods:Dot(SecondVector)
     return (self.X * SecondVector.X) + (self.Y * SecondVector.Y) + (self.Z * SecondVector.Z)
 end
 
+function Methods:GetHigherAxis()
+   return math.max(self.X,self.Y,self.Z)
+end
+
+
 -- Return the simple version of the vector2, Useful for serialization
 function Methods:Simple()
     return {
@@ -185,10 +190,6 @@ function Vector3.FromString(String)
 
     -- Theres 100% a better way to do this
     return Vector3.new(tonumber(SplitText[1]) or 0, tonumber(SplitText[2]) or 0, tonumber(SplitText[3]) or 0)
-end
-
-function Vector3.GetHigherAxis(Vector)
-   return math.max(Vector.X,Vector.Y,Vector.Z)
 end
 
 function Vector3.new(x,y,z,w)
