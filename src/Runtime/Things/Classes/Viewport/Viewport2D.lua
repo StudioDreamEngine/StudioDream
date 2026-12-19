@@ -35,6 +35,8 @@ function Viewport2D:SendChild(Child)
         self.CurrentOrder = self.CurrentOrder + Child.TotalLayers
     end
 
+    Child.DisplayUI = self
+
     -- Check if the viewport has given a request to update the transforms
     Viewport2D.super.SendChild(self, Child)
 end
