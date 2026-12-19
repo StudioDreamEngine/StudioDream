@@ -94,6 +94,7 @@ function InputService.Init()
     InputService.KeyEvent = Signal:New("KeyEvent")
     InputService.MouseEvent = Signal:New("MouseEventSignal")
     InputService.MouseMoved = Signal:New("MouseMoveSignal")
+    InputService.MouseWheelMoved = Signal:New("MouseWheelMoved")
 
     InputService.JoystickAdded = Signal:New("Input-JoystickConnect")
     InputService.JoystickRemoved = Signal:New("Input-JoystickRemove")
@@ -101,6 +102,10 @@ function InputService.Init()
     -- Pass the value itself as we assume the enum is used anyways
     LoveEvents.MousePressed:Connect(function(_,_,button) InputService.MouseEvent:Invoke(button, true)  end)
     LoveEvents.MouseReleased:Connect(function(_,_,button) InputService.MouseEvent:Invoke(button, false) end)
+
+    LoveEvents.WheelMoved:Connect(function(_,y)
+        InputService.MouseWheelMoved:Invoke(y)
+    end)
 
     LoveEvents.JoystickAdded:Connect(function(Primitive) 
         local NewJoyObject = CreateJoystickObject(Primitive)
