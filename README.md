@@ -18,7 +18,7 @@ Despite StudioDream being under the EPL-2.0 License, We are strongly against the
 Any pull requests where LLMs have been used will be immediately closed.
 
 # Overview
-The documentation repo is located [here](https://github.com/StudioDreamEngine/StudioDream-Docs), hosted [here](https://docs.studiodream.dev/)!
+The documentation repo is located [here](https://github.com/StudioDreamEngine/StudioDream-Docs), hosted on our website [here](https://docs.studiodream.dev/)!
 
 StudioDream currently uses the [3DreamEngine](https://github.com/3dreamengine/3DreamEngine) project, however it is a highly edited version of it tailored to our needs
 
