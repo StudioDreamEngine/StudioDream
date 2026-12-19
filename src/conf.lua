@@ -1,7 +1,7 @@
 -- Major.Minor.Patch
 local LoveMajor,LoveMinor = love.getVersion()
 
-VERSION = "0.10"
+VERSION = "0.10.1"
 TITLE = "(New Pitstop)"
 VERSION_FULL = VERSION.." "..TITLE
 LOVER_FULL = "(LOVE: "..LoveMajor.."."..LoveMinor..")"
