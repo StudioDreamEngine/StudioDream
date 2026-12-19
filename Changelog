@@ -278,3 +278,11 @@ Theres definitely alot of issues, which will be addressed in the next patch if a
 - Client
     - New topbar added
         - Removes old primitive button, new reload button added alongside
+
+0.10.1:
+- Migrated over InputService, PresenceService and PlatformService to now use ``:`` instead of ``.``
+- Removed ``Camera:LocalRayDirectionToLine``, as the implementation is in progress
+- Moved Internal Matrix property from Drawable3D to Transformable3D
+- Added ``Thing:AncestorOf``
+- Moved Vector3.GetHigherAxis to the Vector3 Object
+- Fixed issue where builds would error due to ``ReportLog.lua`` not being included
