@@ -18,12 +18,32 @@ return function(Macros)
 
             Selected:SetPosition(Selected.Position + (Vector3.yAxis * 5))
         end,
-        ["STRESS TEST - ui objects"] = function()
+        ["STRESS TEST - text objects"] = function()
             local Objects = {}
             local Bench = Profiler.Benchmark("Create 500 text objects")
 
             for i = 0,500 do
                 table.insert(Objects, Runtime.Things.Create("Text") {
+                    Parent = Runtime.Things.RenderRoot,
+                    Name = i
+                })
+            end
+            Bench.End()
+
+            local Bench2 = Profiler.Benchmark("Destroy all")
+            for _, object in pairs(Objects) do
+                object:Destroy()
+            end
+
+            table.clear(Objects)
+            Bench2.End()
+        end,
+        ["STRESS TEST - basegui objects"] = function()
+            local Objects = {}
+            local Bench = Profiler.Benchmark("Create 500 basegui objects")
+
+            for i = 0,500 do
+                table.insert(Objects, Runtime.Things.Create("BaseGui") {
                     Parent = Runtime.Things.RenderRoot,
                     Name = i
                 })

@@ -38,7 +38,7 @@ function BaseGui:GetAbsolutePosition()
     local ParentRect = self:GetParentRect(true)
 
     local Position = self:GetOffsetPosition()
-    local Display = self:GetDisplayUI() ---@class Viewport2D
+    local Display = self.DisplayUI ---@class Viewport2D
     
     if ParentRect then
         Position = Position + ParentRect.Origin
@@ -329,6 +329,8 @@ function BaseGui:DefineAPI()
 end
 
 function BaseGui:IsVisible()
+    if (not self.Visible) then return false end
+
     local Visible = true
 
     --Profiler.Start("IsVisible")
@@ -498,7 +500,7 @@ function BaseGui:ProcessInvalidations()
     end
 
     if self.TruelyVisible then
-        self:UpdateTransforms() 
+        self:UpdateTransforms()
     end
 
     Runtime.Things.LogInvalidation()
@@ -511,7 +513,7 @@ function BaseGui:ProcessInvalidation(Origin)
     --if (not self:InTree()) then return end -- Hacky fix
     if (not self.Parent) then return end
 
-    self.DisplayUI = self:GetDisplayUI()
+    --self.DisplayUI = self:GetDisplayUI()
 
     --print("Invalidating from "..Origin.Name)
     self:ProcessInvalidations()
@@ -539,7 +541,8 @@ end
 function BaseGui:SetParent(NewParent)
     local CouldParent, Reason = BaseGui.super.SetParent(self, NewParent)
 
-    self:InvalidateRendering()
+    self.DisplayUI = self:GetDisplayUI()
+    --self:InvalidateRendering()
     self:ProcessInvalidation(self)
     --self:InvalidateAutomaticSize()
 
