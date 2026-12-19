@@ -145,7 +145,7 @@ function InputService:MouseButtonDown(Key)
 end
 
 function InputService:KeyDownNumber(Key)
-    return InputService.KeyDown(Key) and 1 or 0
+    return InputService:KeyDown(Key) and 1 or 0
 end
 
 function InputService.Update(dt)

@@ -43,14 +43,14 @@ function Lighting:DefineAPI()
     --self.Proxy.Group("Fog","FogScatter","FogDensity","FogHeightMin","FogHeightMax","FogColor")
     --self.Proxy.Group("Ambient Occlusion","AmbOccQuality","AmbOccResolution","AmbOccBlur")
     self.Proxy.Group("Bloom","BloomQuality","BloomResolution","BloomSize","BloomStrength")
-    self.Proxy.Group("Misc","ShadowIntensity","Gamma","GodRaysQuality","Sky")
+    self.Proxy.Group("Misc","ShadowIntensity","Gamma","Sky")
     self.Proxy.Icon("Lighting")
     self.Proxy.MakeNonDuplicatable()
 end
 
 function Lighting:UpdateFogDREAM()
-    --[[Dream:setFog(self.FogDensity,self.FogColor,self.FogScatter)
-    Dream:setFogHeight(self.FogHeightMin,self.FogHeightMax)]]
+    --Dream:setFog(self.FogDensity,self.FogColor,self.FogScatter)
+    --Dream:setFogHeight(self.FogHeightMin,self.FogHeightMax)
 end
 
 function Lighting:UpdateBloomDREAM()
