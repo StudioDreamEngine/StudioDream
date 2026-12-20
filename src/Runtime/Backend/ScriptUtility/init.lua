@@ -94,6 +94,27 @@ function ScriptUtil.StartedScripts()
     return StartedScripts
 end
 
+function ScriptUtil.PrintScript(...)
+    local Rebuilt = {}
+
+    for i,v in pairs({...}) do
+        if type(v) == "table" then
+            local stringfunc = table.getToString(v)
+
+            table.insert(Rebuilt, (stringfunc and stringfunc or table.format)(v))
+        else
+            table.insert(Rebuilt,tostring(v))
+        end
+    end
+
+    local text = tostring(table.concat(Rebuilt,", "))
+    local Output = "["..tostring(os.clock()).."] Root."..Script:GetPath()..":"..(debug.getinfo(2).currentline-1)..": "..text
+
+    -- mikl why the fuck did you do it that way :sob:
+    PrintCallback(Output)
+    PrintOG(Output)
+end
+
 -- Returns a table of the global variables that a script will have on initialization, used as the env
 function ScriptUtil.CreateGlobals(Script)
     return {
@@ -107,25 +128,7 @@ function ScriptUtil.CreateGlobals(Script)
         tostring = tostring,
         tonumber = tonumber,
         print = function(...)
-            --text = text or "Hello World! :D"
-            local Rebuilt = {}
-
-            for i,v in pairs({...}) do
-                if type(v) == "table" then
-                    local stringfunc = table.getToString(v)
-
-                    table.insert(Rebuilt, (stringfunc and stringfunc or table.format)(v))
-                else
-                    table.insert(Rebuilt,tostring(v))
-                end
-            end
-
-            local text = tostring(table.concat(Rebuilt,", "))
-            local Output = "["..tostring(os.clock()).."] Root."..Script:GetPath()..":"..(debug.getinfo(2).currentline-1)..": "..text
-
-            -- mikl why the fuck did you do it that way :sob:
-            PrintCallback(Output)
-            PrintOG(Output)
+            ScriptUtil.PrintScript(...)
         end,
         math = math,
         pairs = pairs,

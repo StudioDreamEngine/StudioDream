@@ -57,7 +57,7 @@ function Utils.AssingReadOnlyKey(Table,...)
             return pairs(Table)
         end
     })
-    
+
     return Proxied
 end
 
@@ -186,7 +186,7 @@ function Utils.GetFolderDescendants(Folder, NoPath, NoExtension)
     local FolderData = {}
     for _, FileName in pairs(Filesystem.getDirectoryItems(Folder)) do
         local Info = Filesystem.getInfo(Folder..FileName)
-
+        
         if Info.type == "directory" then
             table.combine(FolderData, Utils.GetFolderDescendants(Folder..FileName.."/"))
         else

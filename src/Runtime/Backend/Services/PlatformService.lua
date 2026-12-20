@@ -53,6 +53,10 @@ function PlatformService.Init()
     Dimensions = Vector2.new(_Width, _Height)
 end
 
+function PlatformService:Quit()
+    love.event.quit()
+end
+
 -- Open a link in a browser
 function PlatformService:OpenURL(Link)
     love.system.openURL(Link)

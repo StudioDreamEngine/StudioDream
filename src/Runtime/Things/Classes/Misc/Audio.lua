@@ -235,7 +235,7 @@ end
 
 function Audio:ResourceRemoval()
     Audio.super.ResourceRemoval(self)
-    
+
     if self.SpaceNode then
         self.SpaceNode = nil
     end
@@ -256,6 +256,7 @@ function Audio:OnRemove()
     if self.SoundObject then
         self:Stop()
         self.SoundObject:release()
+        self.SoundObject = nil
     end
 end
 

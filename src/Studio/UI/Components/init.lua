@@ -40,6 +40,7 @@ function Components.Init()
     local DialogWindows = require("Studio.UI.Components.DialogWindows")
 
     Components.ContextMenu = require("Studio.UI.Components.ContextMenu")
+    Components.ContextPlus = require("Studio.UI.Components.ContextPlus")
     Components.PropertyValue = require("Studio.UI.Components.PropertyValue")
     Components.DropdownPlus = require("Studio.UI.Components.DropdownPlus")
     Components.Settings = require("Studio.UI.Components.Settings")
@@ -48,7 +49,8 @@ function Components.Init()
     Components.CreateDialog = DialogWindows.CreateDialogWindow
     Components.ShowFade = DialogWindows.ShowFade
     Components.HideFade = DialogWindows.HideFade
-    Components.ContextMenu.Init()
+    
+    Components.ContextPlus.Init()
     
     Shared.AbortAPI = Components.SimpleDialog
 end

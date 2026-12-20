@@ -18,6 +18,23 @@ return function(Macros)
 
             Selected:SetPosition(Selected.Position + (Vector3.yAxis * 5))
         end,
+        ["Create context"] = function()
+            local Context = Studio.Components.ContextPlus:Create(
+                {
+                    {
+                        Type = "Button",
+                        Text = #Studio.Editor3D.Selecting > 1 and "Duplicate things" or "Duplicate thing",
+                        --SubText = "Sets cloned thing to current parent",
+                        Image = "Internal/Studio/ContextMenu/Clone.png",
+                        --Applicable = #Studio.Editor3D.Selecting > 0,
+                        Function = function(Menu)
+                            Studio.Editor3D.SelectionManager.DuplicateAll()
+                            Explorer.Redraw()
+                        end,
+                    },
+                }
+            )
+        end,
         ["STRESS TEST - text objects"] = function()
             local Objects = {}
             local Bench = Profiler.Benchmark("Create 500 text objects")
