@@ -12,9 +12,6 @@ function Drawable3D:new()
 
     self.BoundingSphere = Dream:newBoundingSphere()
 
-    self.WorldChanged = Signal:New("PhysicsWorldChanged")
-    self.World = nil
-
     self.Collidable = true
     self.Dynamic = false
 
@@ -120,8 +117,7 @@ end
 
 -- Called when added to a new PhysicsSystem
 function Drawable3D:WorldAdded()
-    self.WorldChanged:Invoke(Enum.Hierachy.Added)
-
+    Drawable3D.super.WorldAdded(self)
     local PhysicsWorld = self.World.PhysicsWorld
 
     self.Physics.Body = Jolt.AddBody(PhysicsWorld)
@@ -133,7 +129,7 @@ end
 
 -- Called when removed from a PhysicsSystem
 function Drawable3D:WorldRemoved()
-    self.WorldChanged:Invoke(Enum.Hierachy.Removed)
+    Drawable3D.super.WorldRemoved(self)
     self:DestroyBody()
 end
 

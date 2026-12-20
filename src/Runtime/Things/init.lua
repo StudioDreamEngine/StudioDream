@@ -62,7 +62,7 @@ function Things.CreateApiDump()
     for Class, _ in pairs(Classes) do
         local Success, Message = pcall(function()
             local ClassObject = Things.Type(Class) ---@class Thing
-            --Things.ClassDump[Class] = ClassObject
+            Things.ClassDump[Class] = ClassObject
 
             ClassObject = ClassObject()
             ClassObject:DefineAPI()

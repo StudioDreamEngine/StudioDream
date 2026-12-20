@@ -10,6 +10,9 @@ function Transformable3D:new()
     self.TopLevel = false -- yes im stealing this from godot
     self.Matrix = Dream.mat4.getIdentity()
 
+    self.WorldChanged = Signal:New("PhysicsWorldChanged")
+    self.World = nil
+
     --self.GlobalTransform = Dream.mat4.getIdentity()
     
     self.Position = Vector3.zero
@@ -30,9 +33,18 @@ end
 
 ---@return Environment
 function Transformable3D:GetWorld()
-    return self:GetParentCallback(function(ParentObject)
-        return ParentObject:IsA("Environment")
-    end)
+    return self.World
+end
+
+-- Called when added to a new PhysicsSystem
+function Transformable3D:WorldAdded()
+    self.WorldChanged:Invoke(Enum.Hierachy.Added)
+end
+
+
+-- Called when removed from a PhysicsSystem
+function Transformable3D:WorldRemoved()
+    self.WorldChanged:Invoke(Enum.Hierachy.Removed)
 end
 
 function Transformable3D:IsTopLevel()

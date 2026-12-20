@@ -443,10 +443,8 @@ function Thing:DescendantOf(Object)
 end
 
 function Thing:IsA(ObjectType)
-    local Type = Things.Type(ObjectType)
+    local Type = Things.ClassDump[ObjectType] or Things.Type(ObjectType)
     local Result = self:is(Type)
-
-    Type = nil
 
     return Result
 end

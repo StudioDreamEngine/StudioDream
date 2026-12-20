@@ -9,7 +9,7 @@ function SpatialService:FindObjectsInArea(AreaRect, World)
 	local InArea = {}
 
 	---@param Object Drawable3D
-	for _, Object in pairs(World.Objects) do
+	for _, Object in pairs(World.Drawables) do
 		assert(Object:IsA("Drawable3D"), "Object was not a Drawable3D, this should not be possible")
 
 		if Object:CheckAABB(AreaRect.Min, AreaRect.Max) then
