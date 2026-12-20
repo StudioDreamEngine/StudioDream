@@ -54,6 +54,9 @@ return { new = function()
     ObjectProxy.TypeDefs = {}
 
     ObjectProxy.Enums = {}
+
+    ObjectProxy.ReadOnly = {}
+
     ObjectProxy.Description = "No Description"
     ObjectProxy.Category = "Nothin"
 
@@ -140,6 +143,20 @@ return { new = function()
 
     function ObjectProxy.Describe(Desc)
         ObjectProxy.Description = Desc
+    end
+    
+    function ObjectProxy.SetReadOnly(...)
+        for _,Property in pairs({...}) do
+            ObjectProxy.ReadOnly[Property] = true
+        end
+    end
+
+    function ObjectProxy.IsReadOnly(Property)
+        return ObjectProxy.ReadOnly[Property]
+    end
+
+    function ObjectProxy.GetTypeDef(Property)
+        return ObjectProxy.TypeDefs[Property]
     end
 
     function ObjectProxy.TypeDef(...)

@@ -35,6 +35,32 @@ function Utils.IsType(Object, Type)
     return IsType
 end
 
+function Utils.AssingReadOnlyKey(Table,...)
+    assert(Table, "No table passed")
+
+    Table.__ignored = {}
+    
+    for _,v in pairs({...}) do
+        Table.__ignored[v] = true
+    end
+
+    local Proxied = setmetatable({}, {
+        __index = Table,
+        __newindex = function(_,Property,Value)
+            if Table.__ignored[Property] then
+                error("Read only Key! Unable to edit it.")
+            else
+                rawset(Table,Property,Value)
+            end
+        end,
+        __pairs = function(...)
+            return pairs(Table)
+        end
+    })
+    
+    return Proxied
+end
+
 function Utils.TypeOf(Object)
     if type(Object) == "table" then
         return Object.Type or "table"
