@@ -62,7 +62,7 @@ function TextInput:new()
         end
     end, Enum.MouseButton.LeftClick)
 
-    self.StartFocusEvent = Runtime.InterfaceManager.OnClick:Connect(function()
+    self.StartFocusEvent = Runtime.InterfaceManager.ClickProcess:Connect(function()
         if not self.Active then return end
         
         if self.Hovering then
@@ -84,6 +84,9 @@ end
 
 function TextInput:StartFocus()
     if not self.Active then return end
+
+    Runtime.InterfaceManager.AddToProcessment(self.UUID)
+
     self.FocusStart:Invoke()
     self.InputActive = true
 
@@ -92,6 +95,9 @@ end
 
 function TextInput:StopFocus(IsEnter)
     if not self.Active then return end
+
+    Runtime.InterfaceManager.RemoveToProcessment(self.UUID)
+
     self.FocusEnd:Invoke(IsEnter)
     self.InputActive = false
 
@@ -130,13 +136,15 @@ function TextInput:OnInitalParent(NewParent)
 end
 
 function TextInput:OnRemove()
+    self:StopFocus()
+
     self.KeyEvent:Disconnect()
     self.FocusEnd:DisconnectAll()
     self.FocusStart:DisconnectAll()
     self.Typed:DisconnectAll()
     self.StartFocusEvent:Disconnect()
     self.StopFocusEvent:Disconnect()
-
+    
     Runtime.InterfaceManager.UnregisterButton(self.UUID)
     TextInput.super.OnRemove(self)
 end

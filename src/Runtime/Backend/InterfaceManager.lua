@@ -6,10 +6,30 @@ InterfaceManager.Buttons = {}
 InterfaceManager.Clicking = false
 InterfaceManager.Hovering = false
 InterfaceManager.ClickSurface = nil
+InterfaceManager.BeingProcessed = false
+
+InterfaceManager.Processing = {}
+
+function InterfaceManager.AddToProcessment(UUID)
+    InterfaceManager.BeingProcessed = true
+    
+    InterfaceManager.Processing[UUID] = true
+end
+
+function InterfaceManager.RemoveToProcessment(UUID)
+    InterfaceManager.Processing[UUID] = nil
+
+    if table.length(InterfaceManager.Processing)==0 then
+        InterfaceManager.BeingProcessed = false
+    end
+end
 
 function InterfaceManager.Init()
     InterfaceManager.OnMouseMove = Signal:New("MouseMove") 
     InterfaceManager.OnClick = Signal:New("MouseClick", true) 
+
+    InterfaceManager.ClickProcess = Signal:New("MouseClickProcess") -- Runs earlier for process stuff only
+
     InterfaceManager.OnRelease = Signal:New("MouseClick") 
     InterfaceManager.OnRightClick = Signal:New("MouseClick2")
     InterfaceManager.OnClickPress = Signal:New("MouseClick4")
@@ -28,13 +48,14 @@ function InterfaceManager.Init()
     end)
 
     Runtime.SelectionPriority.GuiClick:Connect(function()
-        InterfaceManager.OnClick:Invoke()
+        InterfaceManager.ClickProcess:Invoke()
+        InterfaceManager.OnClick:Invoke(InterfaceManager.BeingProcessed)
         InterfaceManager.Clicking = true
     end)
 
     InputService.MouseEvent:Connect(function(Pressed)
         if not Pressed then
-            InterfaceManager.OnRelease:Invoke()
+            InterfaceManager.OnRelease:Invoke(InterfaceManager.BeingProcessed)
             InterfaceManager.Clicking = false
         end
     end, Enum.MouseButton.LeftClick)

@@ -65,6 +65,14 @@ function Context:Init()
         Alignment = Vector2.new(0.5,0)
     })
 
+    self.MouseButtonConnection = Runtime.InterfaceManager.OnClick:Connect(function(BeingProcessed)
+        if BeingProcessed then return end
+
+        if Utils.IntersectPoint2D(self.Container:GetProperty("ChildRect"), self.Viewport.MousePosition) then
+            Context:Destroy()
+        end
+    end)
+
     self.Buttons = {}
 
     self:Render()

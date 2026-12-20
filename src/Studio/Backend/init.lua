@@ -11,6 +11,10 @@ function Backend.Init()
     Studio.PresenceService:InitDiscord()
     Studio.History.Init()
     Studio.ShortcutsHandler.Init()
+
+    Runtime.InterfaceManager.OnClick:Connect(function(BeingProcessed)
+        print(BeingProcessed)
+    end)
 end
 
 function Backend:SetProperty(Object,Index,Value) -- ONLY USED FOR INSPECTOR
