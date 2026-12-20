@@ -31,11 +31,11 @@ function Context:CreateButton(Choice)
 end
 
 function Context:PlayAnimation(Toggle)
-    local anim1 = TweenService:Create(self.Container,{Pivot = Vector2.new(0,Toggle and 0 or 1)},Enum.EasingStyle.QuintOut,.2)
-    local anim2 = TweenService:Create(self.Viewport, {ForegroundTransparency = Toggle and 0 or 1}, Enum.EasingStyle.QuintOut, .2)
+    local anim1 = TweenService:Create(self.Container,{Pivot = Vector2.new(0,Toggle and 0 or 1), ForegroundTransparency = Toggle and 0 or 1},Enum.EasingStyle.QuintOut,.2)
+    --local anim2 = TweenService:Create(self.Viewport, {ForegroundTransparency = Toggle and 0 or 1}, Enum.EasingStyle.QuintOut, .2)
     anim1:Play()
-    anim2:Play()
-    return anim2
+    --anim2:Play()
+    return anim1
 end
 
 function Context:Render()
@@ -46,28 +46,19 @@ function Context:Render()
 end
 
 function Context:Init()
-    self.Viewport = Things.Create("ViewportLite") {
+    self.Container = Components.CreateStyle("ViewportLite", {
         AutomaticSize = Enum.AutomaticSize.Y,
         Size = Pivot2D.FromOffset(100,800),
-        BackgroundTransparency = 0.5,
+        BackgroundColor = "Outline",
+        BackgroundTransparency = 0,
         Layer = 999,
         Parent = Things.RenderRoot,
-    }
-
-    self.Viewport:SetPosition(Studio.Layout.GetMouseContext(self.Viewport))
-
-    self.Container = Components.CreateStyle("Square", {
-        BackgroundTransparency = 0,
-        BackgroundColor = "Outline",
-        Size = Pivot2D.FromScale(1,1),
-        Position = Pivot2D.FromScale(0,0),
-        Pivot = Vector2.new(0,0),
-        AutomaticSize = Enum.AutomaticSize.Y,
-        Parent = self.Viewport,
         CornerRadius = Corners.new(0,0,5,5),
         OutlineColor = "Primary",
         OutlineSize = 2,
     })
+
+    self.Container:SetPosition(Studio.Layout.GetMouseContext(self.Container))
 
     self.ListLayout = Components.CreateStyle("ListLayout", {
         Parent = self.Container,
