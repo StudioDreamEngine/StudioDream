@@ -2,7 +2,7 @@ local ResourceService = {}
 
 function ResourceService.Init() end
 
-function ResourceService:LoadScene(Identifier)
+function ResourceService:GetScene(Identifier)
     return Runtime.Project.Scenes.LoadScene(Identifier)
 end
 

@@ -26,7 +26,7 @@ end
 
 -- Loads a scene as a scene object
 function Scenes.LoadScene(IdentifierID)
-    local Resource, Identifier = Runtime.Resources.LoadResourceFromIdentifier(IdentifierID)
+    local Resource, Identifier = Runtime.Resources.LoadResourceFromIdentifier(IdentifierID, nil, "Scene")
     if (not Resource) then error("Invalid IdentifierID "..IdentifierID) end
 
     return Resource.Instantiate()

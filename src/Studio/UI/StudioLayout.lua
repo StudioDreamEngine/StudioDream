@@ -7,6 +7,14 @@ local Menubar
 
 function StudioLayout.ToggleMenubar(Toggle)
     Menubar:SetVisible(Toggle)
+
+    if Toggle then
+        StudioLayout.Windows:SetPosition(Pivot2D.new(0,0,0.1,25))
+        StudioLayout.Windows:SetSize(Pivot2D.new(1,0,0.9,-25))
+    else
+        StudioLayout.Windows:SetPosition(Pivot2D.new(0,0,0,25))
+        StudioLayout.Windows:SetSize(Pivot2D.new(1,0,1,-25))
+    end
 end
 
 function StudioLayout.CreateWindowContainer(Transform, HaveName)
