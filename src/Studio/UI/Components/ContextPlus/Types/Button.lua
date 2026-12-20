@@ -22,7 +22,7 @@ return function(Choice, Object, Parent)
 
     if Choice.Function then
         Button.Clicked:Connect(function()
-            Object:Toggle(false)
+            Object:Destroy()
             Choice.Function()
         end)
     end

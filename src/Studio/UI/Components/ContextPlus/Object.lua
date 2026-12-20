@@ -30,13 +30,14 @@ function Context:CreateButton(Choice)
     return Button
 end
 
-function Context:PlayAnimation(Toggle)
+--[[function Context:PlayAnimation(Toggle)
+    print(self.Container)
     local anim1 = TweenService:Create(self.Container,{Pivot = Vector2.new(0,Toggle and 0 or 1), ForegroundTransparency = Toggle and 0 or 1},Enum.EasingStyle.QuintOut,.2)
     --local anim2 = TweenService:Create(self.Viewport, {ForegroundTransparency = Toggle and 0 or 1}, Enum.EasingStyle.QuintOut, .2)
     anim1:Play()
     --anim2:Play()
     return anim1
-end
+end]]
 
 function Context:Render()
     for i,v in ipairs(self.Choices) do
@@ -67,9 +68,9 @@ function Context:Init()
 
     self.MouseButtonConnection = Runtime.InterfaceManager.OnClick:Connect(function(BeingProcessed)
         if BeingProcessed then return end
-
-        if Utils.IntersectPoint2D(self.Container:GetProperty("ChildRect"), self.Viewport.MousePosition) then
-            Context:Destroy()
+            
+        if self.Container and not Utils.IntersectPoint2D(Rect.new(Vector2.zero,self.Container.AbsoluteSize), Runtime.Backend2D.GetMousePosition()) then
+            self:Destroy()
         end
     end)
 
@@ -79,13 +80,18 @@ function Context:Init()
 end
 
 function Context:Toggle(T)
-    self:PlayAnimation(T)
+    self.Container:SetVisible(T)
 end
 
 function Context:Destroy()
     Components.ContextPlus.Current = nil
-    self:PlayAnimation(T).Completed:Wait()
-    self.Viewport:Destroy()
+    if not self.Container or self.BeingDestroyed then return end
+    self.BeingDestroyed = true
+    
+    self:Toggle(false)
+    self.Container:Destroy()
+    self.MouseButtonConnection:Disconnect()
+    self.MouseButtonConnection = nil
     table.clear(self.Buttons)
     table.clear(self)
 end

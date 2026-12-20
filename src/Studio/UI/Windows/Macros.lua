@@ -28,8 +28,9 @@ return function(Macros)
                         Image = "Internal/Studio/ContextMenu/Clone.png",
                         --Applicable = #Studio.Editor3D.Selecting > 0,
                         Function = function(Menu)
-                            Studio.Editor3D.SelectionManager.DuplicateAll()
-                            Explorer.Redraw()
+                            print("bleh")
+                            --Studio.Editor3D.SelectionManager.DuplicateAll()
+                           -- Explorer.Redraw()
                         end,
                     },
                 }

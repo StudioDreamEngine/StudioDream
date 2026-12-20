@@ -56,7 +56,7 @@ function TweenService:Create(Subject, Target, Style, Time)
     Tween.Type = "Tween"
     Tween.Group = nil
     Tween.Elapsed = 0
-
+    
     Subject.OnDestroy:ConnectOnce(function()
         Tween:RemoveGroup()
     end)
