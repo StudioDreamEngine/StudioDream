@@ -320,6 +320,9 @@ function BaseGui:DefineAPI()
     self.Proxy.Group("Layout", "Visible",  "Layer", "ListOrder", "IgnoreOverrides")
     self.Proxy.Group("Color", "ColorMultiplier", "BlendMode", "BackgroundColor", "ForegroundColor", "ForegroundTransparency", "BackgroundTransparency")
 
+    self.Proxy.TypeDef("Size <table: Pivot2D>", "Position <table: Pivot2D>", "Pivot <table: Vector2>", "SquareAxis <string: Enum SquareAxis>")
+    self.Proxy.TypeDef("BackgroundColor <table: Color>", "ForegroundColor <table: Color>", "AutomaticSize <table: Enum AutomaticSize>", "BlendingMode <string: Enum BlendingMode>")
+
     self.Proxy.Info({
         OverrideUpdator = function()
             self:ProcessInvalidation(self)
@@ -356,19 +359,19 @@ function BaseGui:HasStencil()
     return self.DisplayUI and self.DisplayUI.StencilCanvas
 end
 
-function BaseGui:IsActive()
-    local Active = true
+--[[function BaseGui:IsActive()
+    --local Active = true
 
     --Profiler.Start("IsActive Check")
-    self:GetParentCallback(function(Parent)
-        if Parent:IsA("BaseGui") and (not Parent.Active) then
-            Active = false
-        end
-    end)
+    --self:GetParentCallback(function(Parent)
+    --    if Parent:IsA("BaseGui") and (not Parent.Active) then
+    --        Active = false
+    --    end
+    --end)
     --Profiler.End()
 
-    return self.Active and Active
-end
+    return self.Active --and Active -- for now
+end]]
 
 function BaseGui:SetMouseLocked(NewLocked)
     local Display = self:GetDisplayUI(true) ---@class Viewport2D

@@ -40,6 +40,10 @@ function Things.GetTemplates()
     return Templates
 end
 
+function Things.ResetBenchmark(Name)
+    Things.Benchmarks[Name] = 0
+end
+
 function Things.AddBenchmark(Name, Value)
     if (not Things.Benchmarks[Name]) then
         Things.Benchmarks[Name] = 0
@@ -217,6 +221,8 @@ function Things.LogInvalidation()
 end
 
 function Things.New(ThingType, CustomUUID)
+    local Start = love.timer.getTime()
+
     ---@class Thing
     local Thing = Things.Type(ThingType)()
     Thing:new()
@@ -254,6 +260,8 @@ function Things.New(ThingType, CustomUUID)
     assert(not Objects[Proxy.UUID], "UUID Collision ("..Proxy.UUID..")! Make sure the CustomUUID isnt colliding with another object in the scene. Otherwise, this isnt good!!")
 
     Objects[Proxy.UUID] = Proxy
+
+    Things.AddBenchmark("CreateObject", love.timer.getTime()-Start)
     
     return Proxy
 end
@@ -288,11 +296,13 @@ function Things.UpdatePass(Name, dt, Function)
             but this works too - Bloctans
         ]]
         if Thing.ShouldProcess then
+            --Profiler.Start("Update "..Thing.ClassName)
             if Function then
                 Function(Thing)
             else
                 Thing[Name](Thing, dt)
             end
+            --Profiler.End()
         end
     end
 
@@ -300,7 +310,8 @@ function Things.UpdatePass(Name, dt, Function)
 end
 
 function Things.Update(dt)
-    Things.Benchmarks = {}
+    Things.ResetBenchmark("PhysicsTime")
+
     Invalidated = 0
 
     Profiler.Start("Things - Update")

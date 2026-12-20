@@ -28,7 +28,7 @@ function Button:new()
 
     Runtime.InterfaceManager.OnClick:Connect(function()
         if not self.Hovering then return end
-        if (not self:IsActive()) then print("Inactive") return end --OPTIMIZATION: this isnt good!!!
+        if (not self.Active) then print("Inactive") return end --OPTIMIZATION: this isnt good!!!
         self.BeingClicked = true
         self.Clicked:Invoke()
     end)

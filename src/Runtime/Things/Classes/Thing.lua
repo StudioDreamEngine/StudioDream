@@ -71,6 +71,8 @@ function Thing:DefineAPI()
     self.Proxy.PropertyAccess("Resource Scene")
     self.Proxy.PropertyAccess("string ClassName")
     
+    self.Proxy.TypeDef("Parent <table: Thing>")
+
     self.Proxy.Group("General", "Parent", "Name", "Debug", "Scene", "ClassName")
 
     self.Proxy.Icon("Unkown")

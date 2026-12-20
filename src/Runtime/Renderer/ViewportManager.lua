@@ -64,9 +64,9 @@ end
 
 function ViewportManager.RenderDisplayElement(Element)
     Rendered = Rendered + 1
-    Profiler.Start("Draw "..Element.ClassName)
+    --Profiler.Start("Draw "..Element.ClassName)
     Element:DrawStyle()
-    Profiler.End()
+    --Profiler.End()
 end
 
 -- Render the contents of a 2d viewport

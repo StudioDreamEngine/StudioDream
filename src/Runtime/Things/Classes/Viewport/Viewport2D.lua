@@ -31,7 +31,7 @@ function Viewport2D:SendChild(Child)
     self.CurrentOrder = self.CurrentOrder + 1
     Child.AbsoluteLayer = self.AbsoluteLayer + self.CurrentOrder
 
-    if Child:IsA("Viewport") then
+    if Child:IsViewport() then
         self.CurrentOrder = self.CurrentOrder + Child.TotalLayers
     end
 
@@ -59,7 +59,7 @@ function Viewport2D:SubmitContainerChildren(Container, Initial)
 
     local RenderBehind, RenderAbove = {}, {}
 
-    if Initial or (not Container:IsA("Viewport2D")) then
+    if Initial or (not Container:IsViewport()) then
         for _, Child in pairs(InterfaceChildren) do
             if Child:IsAlwaysOnTop() then
                 table.insert(self.TopLayer, Child)

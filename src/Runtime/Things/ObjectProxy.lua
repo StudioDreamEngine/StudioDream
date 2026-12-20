@@ -1,6 +1,13 @@
 -- idk what to call this
 -- basically stores all api related stuff, icons, if an object is creatable, etc etc
 
+local PrimitiveTypes = {
+    string = "string",
+    number = "number",
+    table = "table",
+    boolean = "boolean",
+}
+
 return { new = function()
     ---@class ObjectProxy
     local ObjectProxy = {}
@@ -83,10 +90,40 @@ return { new = function()
 
         Table[Name] = true
         ObjectProxy.Types[Name] = Type
+
+        local PrimitiveType = PrimitiveTypes[Type]
+
+        if PrimitiveType then
+            ObjectProxy.TypeDefs[PrimitiveType] = {}
+        end
+    end
+
+    local function ProcessDef(Def, TargetTable)
+        local Primitive, Options = string.match(Def, "(%a+): ([%w ]+)")
+        if (not Primitive) then Primitive = Def end
+
+        local TypeTable = {}
+
+        if Options and string.find(Options, "Enum ") then
+            local SplitEnum = string.split(Options, " ")
+
+            TypeTable.Enum = SplitEnum[2]
+        else
+            TypeTable.Type = Options
+        end
+
+        ObjectProxy.TypeDefs[Primitive] = TypeTable
     end
 
     local function ProcessTypeDef(TypeDef)
-        --string
+        local Property, Defs = string.match(TypeDef, "(%a+) <([^>]+)>")
+        Defs = string.split(Defs, ", ")
+
+        ObjectProxy.TypeDefs[Property] = {}
+
+        for _, Value in pairs(Defs) do
+            ProcessDef(Value, ObjectProxy.TypeDefs[Property])
+        end
     end
 
     function ObjectProxy.SetCategory(Name)
@@ -106,7 +143,9 @@ return { new = function()
     end
 
     function ObjectProxy.TypeDef(...)
-        
+        for _,Value in pairs({...}) do
+            ProcessTypeDef(Value)
+        end
     end
 
     function ObjectProxy.RemoveProperty(...)

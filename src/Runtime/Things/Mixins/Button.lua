@@ -41,14 +41,14 @@ function Button.link(Thing)
 
     Runtime.InterfaceManager.OnClick:Connect(function()
         if not LinkedThing.Hovering then return end
-        if (not LinkedThing:IsActive()) then return end
+        if (not LinkedThing.Active) then return end
         LinkedThing.BeingClicked = true
         LinkedThing.Clicked:Invoke()
     end)
 
     Runtime.InterfaceManager.OnRightClick:Connect(function()
         if not LinkedThing.Hovering then return end
-        if (not LinkedThing:IsActive()) then return end
+        if (not LinkedThing.Active) then return end
 
         LinkedThing.RightClicked:Invoke()
     end)
@@ -86,7 +86,7 @@ function Button:Update(dt)
     local DisplayUI = TheLinkedThing.DisplayUI
     if (not DisplayUI) then return end
     
-    if TheLinkedThing:IsActive() then
+    if TheLinkedThing.Active then
         local Delta = TheLinkedThing.Transition and math.min(dt*20,1) or 1
 
         if TheLinkedThing.HoveringStyle == "colorM" then

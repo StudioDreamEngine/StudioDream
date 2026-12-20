@@ -27,11 +27,15 @@ end
 function Square:DefineAPI()
     Square.super.DefineAPI(self)
 
-    self.Proxy.Property("Corners CornerRadius", "number OutlineSize", "Color OutlineColor", "boolean Hovering")
+    self.Proxy.Property("Corners CornerRadius", "number OutlineSize", "Color OutlineColor")
+    self.Proxy.PropertyAccess("boolean Hovering")
     self.Proxy.Property("GradientSequence Gradient", "boolean Dropshadow")
     self.Proxy.Group("Outline", "CornerRadius", "OutlineSize", "OutlineColor")
     self.Proxy.Group("Visual", "Gradient", "Dropshadow")
     self.Proxy.Icon("Square")
+
+    self.Proxy.TypeDef("CornerRadius <number, table: Corners>")
+    self.Proxy.TypeDef("Gradient <table: GradientSequence>")
     
     self.Proxy.MakeCreatable()
 

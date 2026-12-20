@@ -118,7 +118,8 @@ function Shared.RenderStats()
         { Name = "(Runtime) Scheduler Tasks",                                                                                                                           Value = Scheduler.GetTasks() },
         { Name = "(Runtime) Orphaned - Destroyed",          Help = "Objects that have been destroyed, but still have a reference and thus are still in memory.",        Value = ThingStats.Orphans },
         { Name = "(Runtime) Orphaned - Unparented",         Help = "Objects that have been created by scripts but are not parented that are still in memory.",          Value = ThingStats.ScriptOrphans },
-        { Name = "(Runtime) Benchmark - Physics Time (MS)", Help = "Time it takes for every enviornment object to step their physics",                                  Value = Runtime.Things.GetBenchmark("PhysicsTime") },
+        { Name = "(Runtime) Benchmark - Physics Time",      Help = "Time it takes for every enviornment object to step their physics",                                  Value = Runtime.Things.GetBenchmark("PhysicsTime") },
+        { Name = "(Runtime) Benchmark - Object Creation",   Help = "Total time spent creating objects themself",                                                        Value = Runtime.Things.GetBenchmark("CreateObject") },
         { Name = "(Lua) Heap Size",                         Help = "In other words, how much RAM StudioDream itself takes up (excluding assets)",                       Value = math.round(collectgarbage("count")).."kb" }
     }
 
