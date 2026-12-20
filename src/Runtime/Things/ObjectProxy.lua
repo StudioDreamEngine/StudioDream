@@ -112,7 +112,7 @@ return { new = function()
             TypeTable.Type = Options
         end
 
-        ObjectProxy.TypeDefs[Primitive] = TypeTable
+        TargetTable[Primitive] = TypeTable
     end
 
     local function ProcessTypeDef(TypeDef)
