@@ -184,8 +184,6 @@ function Things.SetProperty(Object, Index, Value)
         CopiedValue = Value
     end]]
 
-    Things.ValidateType(Object, Index, Value)
-
     if not Things.ValidateType(Object, Index, Value) then
         local ErrorString = "Given type has not been accepted to the validation!"
         return false, ErrorString

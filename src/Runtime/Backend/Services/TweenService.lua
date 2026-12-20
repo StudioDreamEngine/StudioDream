@@ -18,7 +18,7 @@ function TweenService:CreateGroup()
     Group.Type = "TweenGroup"
     Group.Playing = true
     Group.Tick = 0
-
+    
     function Group:Add(Tween)
         ActiveTweens[Tween.UUID] = Tween
         Tween.Group = Group
@@ -30,7 +30,7 @@ function TweenService:CreateGroup()
     end
 
     function Group:Toggle(Paused)
-        Group.Playing = not Paused
+        rawset(Group,"Playing",Paused)
     end
 
     function Group:Update(dt)
@@ -40,6 +40,8 @@ function TweenService:CreateGroup()
             end
         end
     end
+
+    Utils.AssingReadOnlyKey(Group,"Type","Playing")
 
     return Group
 end
@@ -68,7 +70,7 @@ function TweenService:Create(Subject, Target, Style, Time)
     local InitalValues = {}
     
     function Tween:Play()
-        Tween.Playing = true
+        rawset(Tween,"Playing",true) -- oga booga ass code 😭
 
         for Name, _ in pairs(Target) do
             InitalValues[Name] = Subject[Name]
@@ -101,16 +103,16 @@ function TweenService:Create(Subject, Target, Style, Time)
     function Tween:Stop(GotoTarget)
         if GotoTarget then Tween:Set(1) end
 
-        Tween.Playing = false
+        rawset(Tween,"Playing",false)
     end
     
     function Tween:Pause()
-        Tween.Playing = false
+        rawset(Tween,"Playing",false)
     end
 
     -- Stop the tween, then set it back to zero
     function Tween:Cancel()
-        Tween.Playing = false
+        rawset(Tween,"Playing",false)
         Tween:Set(0)
     end
 
@@ -145,6 +147,8 @@ function TweenService:Create(Subject, Target, Style, Time)
         local LerpedAlpha = EasingFunction(Elapsed, 0, 1, Time)
         Tween:Set(LerpedAlpha)
     end
+
+    Utils.AssingReadOnlyKey(Tween,"Type","Playing")
 
     return Tween
 end
