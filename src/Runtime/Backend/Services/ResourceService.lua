@@ -32,4 +32,8 @@ function ResourceService:ChangeBufferReference(IdentifierID, NewReference)
     Runtime.Resources.ChangeBuffer(IdentifierID, NewReference)
 end
 
+function ResourceService:LoadResourceFromIdentifier(Identifier)
+    return Runtime.Resources.LoadResourceFromIdentifier(Identifer)
+end
+
 return ResourceService
