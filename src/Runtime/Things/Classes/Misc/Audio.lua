@@ -17,10 +17,16 @@ function Audio:new()
     self.Playing = false
     self.DoesLoop = false
     self.Volume = 100
+
+    self.AbsoluteVolume = 1
+
     self.Velocity = 1
     self.Duration = 0
     self.TimePosition = 0
+
     self.IsSpaceRelative = false
+    self.SpaceMaxDistance = 100
+
     self.ChannelCount = 0
     self.FilterPass = Enum.FilterPass.LowPass
     self.Effects = {}
@@ -30,21 +36,6 @@ function Audio:new()
     self._EffectsConnections = {}
 
     self.StoppedPlaying = Signal:New("AudioStopplaying")
-end
-
-function Audio:GetTranformParent()
-
-    local function LoopThoughParents(Object)
-        if Object.Parent:IsA("Transform3D") then
-            return Object.Parent
-        elseif Object.Parent:IsA("Folder") then
-            LoopThoughParents(Object.Parent)
-        else
-            return nil
-        end
-    end
-
-    return LoopThoughParents(self.Object)
 end
 
 function Audio:DefineAPI()
@@ -106,7 +97,7 @@ end
 
 function Audio:RefreshSource()
     if self.SoundObject then
-        self.SoundObject:setVolume(self.Volume/100)
+        self.SoundObject:setVolume(self.AbsoluteVolume)
         self.SoundObject:setLooping(false)
         self:SetTimePosition(0)
         self:UpdateChannelCount()
@@ -114,6 +105,11 @@ function Audio:RefreshSource()
         self:SetFilterPass(self.FilterPass)
         self:RefreshEffects()
     end
+end
+
+function Audio:SetAbsoluteVolume(Absolute)
+    self.AbsoluteVolume = Absolute
+    self.SoundObject:setVolume(self.AbsoluteVolume)
 end
 
 function Audio:CalculateLoudness()
@@ -169,8 +165,14 @@ function Audio:SetResource(Identifier)
 end
 
 function Audio:SetVolume(NewVol)
-    self.Volume = NewVol
-    self:RefreshSource()
+    if not self.IsSpaceRelative then
+        self.Volume = NewVol
+        self.AbsoluteVolume = (NewVol/100)
+        self:RefreshSource()
+    else
+        self.Volume = NewVol
+        self:RefreshSource()
+    end
 end
 
 function Audio:SetLoop(DoesIt)
@@ -192,23 +194,16 @@ function Audio:UpdateChannelCount() -- This is only for internal stuff
     end
 end
 
-function Audio:HandleRelative()
-    if self.SoundObject and self.SoundObject:getChannelCount()==1 and self.SoundObject:isRelative() then
-        local TranformObject = self:GetTranformParent()
-        if TranformObject then
-            self.SoundObject:setPosition(TranformObject.Position.X,TranformObject.Position.Y,TranformObject.Position.Z)
-        else
-            self.SoundObject:setPosition(0,0,0)
-        end
-    end
-end
+function Audio:SetIsSpaceRelative(Boolean)
+    self.IsSpaceRelative = Boolean
 
-function Audio:SetIsSpaceRelative(NewBoolean)
-    self.IsSpaceRelative = NewBoolean
-    if self.SoundObject and self.SoundObject:getChannelCount()==1 then
-        self.SoundObject:setRelative(NewBoolean)
-    elseif self.SoundObject and self.ChannelCount~=1 then
-        assert("IsSpaceRelative Can only be used if the ChannelCount is one")
+    if self.IsSpaceRelative then
+        self.SpaceNode = Things.Nodes:Create(self,"AudioSpacial")
+    else
+        if self.SpaceNode then
+            self.SpaceNode:Destroy()
+        end
+        self.SpaceNode = nil
     end
 end
 
@@ -223,32 +218,41 @@ function Audio:Update(dt)
             print("Stopped")
             self.StoppedPlaying:Invoke()
         end
-
+        
         self.Playing = Playing
 
         self.Duration = self.SoundObject:getDuration()
 
-        self:HandleRelative()
-
         self:SetTimePosition(self.SoundObject:tell())
 
         self:CalculateLoudness()
+
+        if self.SpaceNode then
+            self.SpaceNode:Render(dt)
+        end
     end
 end
 
 function Audio:ResourceRemoval()
     Audio.super.ResourceRemoval(self)
+    
+    if self.SpaceNode then
+        self.SpaceNode = nil
+    end
     if self.SoundObject then
         self:Stop()
         self.SoundObject:release()
+
+        self.SoundObject = nil
     end
 end
 
 function Audio:OnRemove()
     Audio.super.OnRemove(self)
     
-    self.SoundObject = nil
-
+    if self.SpaceNode then
+        self.SpaceNode = nil
+    end
     if self.SoundObject then
         self:Stop()
         self.SoundObject:release()

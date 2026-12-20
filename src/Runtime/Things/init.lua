@@ -24,6 +24,7 @@ function Things.Init()
 
     Things.ObjectProxy = require("Runtime.Things.ObjectProxy")
     Things.Mixins = require("Runtime.Things.Mixins")
+    Things.Nodes = require("Runtime.Things.Nodes")
 
     Templates.DefaultMaterial = Things.New("Material", "DefaultMaterialObject")
 
@@ -132,6 +133,7 @@ end]]
 
 ---@param Object Thing
 function Things.SetProperty(Object, Index, Value)
+    
     local HasSetter = Object["Set"..Index]
     --[[local CopiedValue
 
