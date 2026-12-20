@@ -23,6 +23,16 @@ return {
             }
         },
         {
+            Component = "ToolbarButton",
+            Arguments = {
+                Name = "Wireframe Mode",
+                Icon = "EyeOpen",
+                OnClick = function(Button)
+                    Runtime.Backend3D.GlobalWireframe = !Runtime.Backend3D.GlobalWireframe
+                end,
+            }
+        },
+        {
             Component = "Seperator",
         },
         {

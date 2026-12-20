@@ -31,11 +31,6 @@ function Preprocessor.ProcessScript(ScriptContents)
 
     -- Find \ escape sequences in pattern matches? (TODO)
 
-    -- Find any `!=` comparision operator 
-    for i,v in string.gfind(ScriptContents,  "[%!]=") do
-        table.insert(Replacements, {i, i+2, "~="})
-    end
-
     -- Find for tokens (for luau-like for loops) (TODO)
 
     -- Apply replacements from preprocessor parsing

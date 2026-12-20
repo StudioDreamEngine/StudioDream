@@ -13,6 +13,8 @@
 local Backend3D = {}
 local DreamAdorns = {}
 
+Backend3D.GlobalWireframe = false
+
 function Backend3D.Init()
     Dream:setDefaultReflection(false)
     Dream:setBloom(3)

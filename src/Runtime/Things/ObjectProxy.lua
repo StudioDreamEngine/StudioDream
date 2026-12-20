@@ -20,6 +20,32 @@ return { new = function()
     ObjectProxy.Proxies = {}
     ObjectProxy.Overrides = {}
 
+    --[[
+        (All of the indexes in a validation clause will internally be shared accross all types)
+
+        TypeDefs = {
+            CornerRadius = {
+                number = { -- The index is the basic type, checked via the type() function
+                    Predicate = function(v) return v < 10 end -- example predicates, these are supplied seperately from a typedef
+                    Range = [0,10]
+                },
+                table = { -- Whats in the table are "validation clauses", these are extra things that can be added as we go which narrow down the validation for these
+                    Type = "Corners" -- In this case, the table needs a type of "corners" in its table.
+                }
+            },
+            SquareAxis = {
+                string = {
+                    Enum = Enum.SquareAxis -- enum to check the string with
+                },
+            }
+        }
+
+        Defining a typedef
+            Proxy.TypeDef("CornerRadius <number: Range 0-10, table: Corners>")   
+            Proxy.TypeDef("SquareAxis <string: Enum SquareAxis>")    
+    ]]
+    ObjectProxy.TypeDefs = {}
+
     ObjectProxy.Enums = {}
     ObjectProxy.Description = "No Description"
     ObjectProxy.Category = "Nothin"
@@ -59,6 +85,10 @@ return { new = function()
         ObjectProxy.Types[Name] = Type
     end
 
+    local function ProcessTypeDef(TypeDef)
+        --string
+    end
+
     function ObjectProxy.SetCategory(Name)
         ObjectProxy.Category = Name
     end
@@ -73,6 +103,10 @@ return { new = function()
 
     function ObjectProxy.Describe(Desc)
         ObjectProxy.Description = Desc
+    end
+
+    function ObjectProxy.TypeDef(...)
+        
     end
 
     function ObjectProxy.RemoveProperty(...)
