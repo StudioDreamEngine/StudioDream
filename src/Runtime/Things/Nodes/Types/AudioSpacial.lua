@@ -52,7 +52,6 @@ end
 function Node:Render(dt)
     self:CalculateSpacialVolume()
     self.Thing:SetAbsoluteVolume(self:CalculateAbsoluteVolume()/100)
-    print(self.Thing.AbsoluteVolume,self.Thing.SpacialVolume)
 end
 
 function Node:Destroy()

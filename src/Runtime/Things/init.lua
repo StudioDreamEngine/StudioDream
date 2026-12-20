@@ -135,9 +135,46 @@ end
     end
 end]]
 
+function Things.ValidateType(Object,Index,Value)
+    local TypeDef = Object.Proxy.GetTypeDef(Index)
+    local PrimitiveType = type(Value)
+    local EngineType = Utils.TypeOf(Value)
+
+    if PrimitiveType == EngineType then -- If both are primitive types (aka lua types: string, number, etc)
+        return true
+    end
+
+    if TypeDef and TypeDef[PrimitiveType] then -- Checks if the primitive type of value is in TypeDef table
+        local TypeDefTable = TypeDef[PrimitiveType]
+
+        if TypeDefTable.Type == EngineType then -- Checks if the TypeDef primitive table type is equal to the Value EngineType
+            return true
+        elseif TypeDefTable.Enum and TypeDefTable.Enum == Enum[TypeDefTable.Enum].NameFromValue(Value) then -- Checks if the TypeDef primitive table given enum has the given value
+            return true
+        end
+    else
+        return true
+    end
+
+    return false
+end
+
+function Things.ValidateReadOnly(Object,Index)
+    if Object.Proxy.IsReadOnly(Index) then
+        return false
+    else
+        return true
+    end
+end
+
 ---@param Object Thing
 function Things.SetProperty(Object, Index, Value)
-    
+
+    if not Things.ValidateReadOnly(Object,Index) then
+        local ErrorString = "This property is for read only!"
+        return false, ErrorString
+    end
+
     local HasSetter = Object["Set"..Index]
     --[[local CopiedValue
 
@@ -147,7 +184,12 @@ function Things.SetProperty(Object, Index, Value)
         CopiedValue = Value
     end]]
 
-    --Things.ValidateType(Object, Index, Value)
+    Things.ValidateType(Object, Index, Value)
+
+    if not Things.ValidateType(Object, Index, Value) then
+        local ErrorString = "Given type has not been accepted to the validation!"
+        return false, ErrorString
+    end
 
     if HasSetter then
         xpcall(function()
