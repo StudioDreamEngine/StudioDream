@@ -149,7 +149,7 @@ function Things.ValidateType(Object,Index,Value)
 
         if TypeDefTable.Type == EngineType then -- Checks if the TypeDef primitive table type is equal to the Value EngineType
             return true
-        elseif TypeDefTable.Enum and TypeDefTable.Enum == Enum[TypeDefTable.Enum].NameFromValue(Value) then -- Checks if the TypeDef primitive table given enum has the given value
+        elseif TypeDefTable.Enum and Enum[TypeDefTable.Enum].NameFromValue(Value) then -- Checks if the TypeDef primitive table given enum has the given value
             return true
         end
     else
@@ -186,6 +186,8 @@ function Things.SetProperty(Object, Index, Value)
 
     if not Things.ValidateType(Object, Index, Value) then
         local ErrorString = "Given type has not been accepted to the validation!"
+        print("Error while setting "..Index.." to "..tostring(Value)..": "..ErrorString)
+
         return false, ErrorString
     end
 
