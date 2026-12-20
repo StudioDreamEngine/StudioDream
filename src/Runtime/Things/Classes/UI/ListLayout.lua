@@ -162,6 +162,7 @@ function ListLayout:UpdateLayout()
     end
 
     self.Parent:ProcessInvalidation()
+    self.Parent:UpdateAutomaticSize(self.Parent)
 
     local Remaining = (TotalSpace - FlexSize)
     self.RemainingSize = Pivot2D.FromOffset((ParentSize * OpposingVector) + (Remaining * AxisVector))

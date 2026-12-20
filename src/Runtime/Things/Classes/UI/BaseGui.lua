@@ -505,6 +505,12 @@ function BaseGui:ProcessInvalidations()
     --Profiler.End()
 end
 
+function BaseGui:UpdateAutomaticSize(Object)
+    if Object and Object.AutomaticSize then
+        Object:SetAbsoluteSize(Object:GetAbsoluteSize()) -- Update AutomaticSize without notifying, we DO assume once again that all objects are using offset!!!
+    end
+end
+
 -- Process the invalidation for an object
 function BaseGui:ProcessInvalidation(Origin)
     --if (not self:InTree()) then return end -- Hacky fix
@@ -526,9 +532,7 @@ function BaseGui:ProcessInvalidation(Origin)
         end
     end
 
-    if self.Parent and self.Parent.AutomaticSize then
-        self.Parent:SetAbsoluteSize(self.Parent:GetAbsoluteSize()) -- Update AutomaticSize without notifying, we DO assume once again that all objects are using offset!!!
-    end
+    self:UpdateAutomaticSize(self.Parent)
     --Profiler.End()
 end
 
