@@ -326,7 +326,7 @@ function BaseGui:DefineAPI()
     self.Proxy.Info({
         OverrideUpdator = function()
             self:ProcessInvalidation(self)
-            self:InvalidateAutomaticSize()
+            --self:InvalidateAutomaticSize()
         end
     })
 end
@@ -486,15 +486,6 @@ function BaseGui:UpdateTransforms()
     end]]
 end
 
-function BaseGui:InvalidateAutomaticSize()
-    --Profiler.Start("Invalidate - Automatic Size")
-    --[[if self.Parent and self.Parent.AutomaticSize then
-        self.Parent:ProcessInvalidation()
-        self.Parent:InvalidateAutomaticSize()
-    end]]
-    --Profiler.End()
-end
-
 -- Same as ProcessInvalidation, Except it doesnt Update WasInvalidated, and doesnt propagate, used for handling AutomaticSize changes
 function BaseGui:ProcessInvalidations()
     --Profiler.Start("BaseGui - Process Invalidation")
@@ -533,6 +524,10 @@ function BaseGui:ProcessInvalidation(Origin)
         if v:IsA("BaseGui") then
             v:ProcessInvalidation(Origin)
         end
+    end
+
+    if self.Parent and self.Parent.AutomaticSize then
+        self.Parent:SetAbsoluteSize(self.Parent:GetAbsoluteSize()) -- Update AutomaticSize without notifying, we DO assume once again that all objects are using offset!!!
     end
     --Profiler.End()
 end
@@ -603,7 +598,6 @@ end
 function BaseGui:Invalidate(dt)
     if self.WasInvalidated or self.MouseLocked then
         self:ProcessInvalidation(self)
-        self:InvalidateAutomaticSize()
     end
 end
 
