@@ -286,6 +286,7 @@ function lib:render(cam, canvases, dynamic, isShadow, blacklist)
 				end
 				
 				--object transformation
+				love.graphics.setWireframe(material.Wireframe)
 				shader:send("transform", task:getTransform())
 				
 				--per task
