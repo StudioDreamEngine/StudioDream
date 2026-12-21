@@ -2,7 +2,7 @@
 ---@diagnostic disable: param-type-mismatch, need-check-nil
 
 local Things = Runtime.Things
-local Interface = Runtime.Renderer.Interface
+local Interface = Runtime.Nodes.Get("Interface")
 
 -- using @module here gives the lua language server a base type to use!
 ---@class Square: BaseGui

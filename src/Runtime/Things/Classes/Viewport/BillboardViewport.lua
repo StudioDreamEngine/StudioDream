@@ -1,5 +1,5 @@
 local Things = Runtime.Things
-local Renderer = Runtime.Renderer
+local BillboardNode = Runtime.Nodes.Get("Billboard")
 
 ---@class BillboardViewport: SurfaceViewport
 local BillboardViewport = Things.Extend("SurfaceViewport")
@@ -17,7 +17,7 @@ function BillboardViewport:UpdateDrawable(Parent)
     local ParentViewport = self:GetDisplayUI(true)
     if (not ParentViewport) then return end
 
-    Renderer.Billboard.UpdateTransform(self, Parent.Position, ParentViewport)
+    BillboardNode.UpdateTransform(self, Parent.Position, ParentViewport)
 end
 
 return BillboardViewport

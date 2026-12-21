@@ -23,8 +23,9 @@ function Things.Init()
     Templates = require("Runtime.Things.Templates")
 
     Things.ObjectProxy = require("Runtime.Things.ObjectProxy")
-    Things.Mixins = require("Runtime.Things.Mixins")
-    Things.Nodes = require("Runtime.Things.Nodes")
+    
+    Runtime.Mixins = require("Runtime.Things.Mixins")
+    Runtime.Nodes = require("Runtime.Things.Nodes")
 
     Templates.DefaultMaterial = Things.New("Material", "DefaultMaterialObject")
 

@@ -1,5 +1,5 @@
 local Things = Runtime.Things
-local Renderer = Runtime.Renderer
+local BillboardNode = Runtime.Nodes.Get("Billboard")
 
 ---@class SurfaceViewport: Viewport2D
 local SurfaceViewport = Things.Extend("Viewport2D")
@@ -7,7 +7,7 @@ local SurfaceViewport = Things.Extend("Viewport2D")
 function SurfaceViewport:new()
     SurfaceViewport.super.new(self)
 
-    self.Drawable, self.CanvasIdentifier = Renderer.Billboard.CreateBillboard(self.ViewportCanvas)
+    self.Drawable, self.CanvasIdentifier = BillboardNode.CreateBillboard(self.ViewportCanvas)
     self.Drawable.material:UpdateMaterial()
 
     self.Drawable.ClassReference = self

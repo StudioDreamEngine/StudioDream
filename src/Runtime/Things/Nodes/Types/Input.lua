@@ -1,5 +1,5 @@
 ---@class InputRender: TextRender
-local Input = Runtime.Renderer.Text:extend()
+local Input = Runtime.Nodes.Get("Text"):extend()
 
 --[[
     My idea is that:

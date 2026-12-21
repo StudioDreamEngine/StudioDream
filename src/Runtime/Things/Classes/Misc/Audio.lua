@@ -198,7 +198,7 @@ function Audio:SetIsSpaceRelative(Boolean)
     self.IsSpaceRelative = Boolean
 
     if self.IsSpaceRelative then
-        self.SpaceNode = Things.Nodes:Create(self,"AudioSpacial")
+        self.SpaceNode = Runtime.Nodes.Create("AudioSpacial", self)
     else
         if self.SpaceNode then
             self.SpaceNode:Destroy()

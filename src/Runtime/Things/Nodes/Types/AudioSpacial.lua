@@ -1,16 +1,11 @@
-local Node = {}
-Node.__index = Node
-
+local Node = Object:extend()
 local Things = Runtime.Things
 
-function Node.new(Thing)
-    local self = setmetatable({},Node)
+function Node:new(Thing)
+    Node.super.new(self)
 
     Thing.SpacialVolume = 0
-    
     self.Thing = Thing
-
-    return self
 end
 
 function Node:GetTranformParent()

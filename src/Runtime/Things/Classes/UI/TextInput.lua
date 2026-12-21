@@ -72,8 +72,7 @@ function TextInput:new()
 end
 
 function TextInput:OnReady()
-    self.RenderClass = Runtime.Renderer.Input() ---@class InputRender
-    self.RenderClass:new(self)
+    self.RenderClass = Runtime.Nodes.Create("Input", self) ---@class InputRender
 end
 
 function TextInput:Draw()

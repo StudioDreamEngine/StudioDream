@@ -9,15 +9,19 @@ local Nodes = {}
 function Nodes.Init()
 end
 
-function Nodes:Type(Name)
+local function GetType(Name)
     return require("Runtime.Things.Nodes.Types."..Name)
 end
 
-function Nodes:Create(Object,Type)    
-    local Typed = self:Type(Type)
-    local Mixel = Typed.new(Object)
+function Nodes.Get(Type)
+    return GetType(Type)
+end
 
-    return Mixel
+function Nodes.Create(Type, Object)    
+    local Typed = GetType(Type)()
+    Typed:new(Object)
+
+    return Typed
 end
 
 return Nodes

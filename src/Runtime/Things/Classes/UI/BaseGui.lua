@@ -449,7 +449,7 @@ end
 
 function BaseGui:UpdateTransforms()
     --local Success, Message = xpcall(function()
-    Profiler.Start("BaseGui - Process UpdateTransforms")
+    --Profiler.Start("BaseGui - Process UpdateTransforms")
     self.AbsoluteRotation = self:GetAbsoluteRotation()
 
     local Size = self:GetProperty("Size")
@@ -476,7 +476,7 @@ function BaseGui:UpdateTransforms()
 
     self.PostTransform:Invoke()
 
-    Profiler.End()
+    --Profiler.End()
     --[[end, function(Message)
         error("Failed to update transforms for "..self:GetPath()..", "..Message)
     end)

@@ -221,7 +221,7 @@ function lib:prepareRuntime()
 	printVerbose("Loaded Objects")
 
 	lib.cubeObject = Runtime.Backend3D.LoadMesh("Internal/DefaultMeshes/sky.obj", "sky")
-	lib.planeObject = Runtime.Renderer.Billboard.GetQuadMesh(1,1,0,0,1,1)
+	lib.planeObject = Runtime.Nodes.Get("Billboard").GetQuadMesh(1,1,0,0,1,1)
 	
 	--default textures
 	local pix = love.image.newImageData(2, 2)

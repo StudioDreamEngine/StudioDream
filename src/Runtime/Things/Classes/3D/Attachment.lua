@@ -1,5 +1,5 @@
 local Things = Runtime.Things
-local Renderer = Runtime.Renderer
+local BillboardNode = Runtime.Nodes.Get("Billboard")
 local RuntimeService = Runtime.Services.Service("RuntimeService") ---@class RuntimeService
 
 ---@class Attachment: Transformable3D
@@ -11,7 +11,7 @@ function Attachment:new()
     self.LocalTransform = Transform3D.FromPosition(0,0,0)
 
     local AttachImage = Runtime.Resources.LoadResourceFromIdentifier("Internal/Attachment.png")
-    self.Drawable = Renderer.Billboard.CreateBillboard(AttachImage)
+    self.Drawable = BillboardNode.CreateBillboard(AttachImage)
 
     RuntimeService.OnRunning:ConnectOnce(function() Runtime.Backend3D.UnregisterAdorn(self.UUID) end)
 end
@@ -53,7 +53,7 @@ end
 function Attachment:Update(dt)
     Attachment.super.Update(self, dt)
 
-    Renderer.Billboard.UpdateTransform(self, self.Transform.Position, self:GetWorld())
+    BillboardNode.UpdateTransform(self, self.Transform.Position, self:GetWorld())
 end
 
 return Attachment

@@ -24,8 +24,7 @@ function Text:new()
 end
 
 function Text:OnReady()
-    self.RenderClass = Runtime.Renderer.Text() ---@class TextRender
-    self.RenderClass:new()
+    self.RenderClass = Runtime.Nodes.Create("Text") ---@class TextRender
 end
 
 function Text:DefineAPI()
