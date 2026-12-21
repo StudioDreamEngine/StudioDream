@@ -2,7 +2,7 @@ print("Please Wait (Started love project @ "..os.clock().."s)")
 require("Shared")
 require("ReportLog")
 
-DebugFont = love.graphics.newFont(10)
+DebugFont = love.graphics.newFont("Assets/Fonts/monaco.ttf",20)
 
 local function SetupModifications()
     -- Fix issue where empty directories return nothing
@@ -152,7 +152,7 @@ function love.draw()
 
     Profiler.Step()
 
-    if love.keyboard.isDown(".") then
+    if love.keyboard.isDown("f1") then
         Shared.RenderStats()
         Profiler.Render()
     end

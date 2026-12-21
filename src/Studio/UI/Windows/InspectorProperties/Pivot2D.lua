@@ -15,8 +15,8 @@ function Pivot2DS:Update()
     local IsAllTheSame = Runtime.Things.IsPropertiesTheSame(Selecting,PropertyName)
 
     self.Visual.Button:SetText(tostring(IsAllTheSame) or "{~,~},{~,~}")
-    self.Visual.Scale.Button:SetText(tostring(IsAllTheSame.Scale) or "{~,~}")
-    self.Visual.Offset.Button:SetText(tostring(IsAllTheSame.Offset) or "{~,~}")
+    self.Visual.Scale.Button:SetText(IsAllTheSame and tostring(IsAllTheSame.Scale) or "{~,~}")
+    self.Visual.Offset.Button:SetText(IsAllTheSame and tostring(IsAllTheSame.Offset) or "{~,~}")
 end
 
 function Pivot2DS:CreateSubVisual(Type)

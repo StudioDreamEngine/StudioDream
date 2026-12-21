@@ -6,7 +6,6 @@ local Folder = Things.Extend("Thing")
 
 function Folder:new() 
     Folder.super.new(self)
-    self.LockObjectsIn = false
     self.IconColor = Color.new(1)
 end
 
@@ -20,7 +19,6 @@ function Folder:DefineAPI()
     self.Proxy.Icon("Folder")
     self.Proxy.Property("boolean LockObjectsIn","Color IconColor")
     self.Proxy.Group("General", "IconColor")
-    self.Proxy.Group("Objects", "LockObjectsIn")
     self.Proxy.MakeCreatable()
 end
 
