@@ -66,7 +66,9 @@ function ToolManager.Init()
 
     Studio.Editor3D.OnSelect:Connect(function(Thing)
         if Thing:IsA("Transformable3D") then
-            ToolManager.Select(Thing)
+            LatestSelection = Thing
+
+            ToolManager.Select()
         end
     end)
 
@@ -78,9 +80,9 @@ function ToolManager.ChangeTool(Tool)
 
     Runtime.SelectionPriority.Use3DSelection = (ChosenTool == nil) -- Dumbassery at play 
 
-    if CurrentTool then -- HACK
-        ToolManager.Select()
-    end
+    --if CurrentTool then -- HACK
+    ToolManager.Select()
+    --end
 end
 
 function ToolManager.GetTool()
@@ -102,11 +104,7 @@ function ToolManager.Deselect()
     LatestSelection = nil
 end
 
-function ToolManager.Select(NewSelection)
-    if NewSelection then
-        LatestSelection = NewSelection
-    end
-
+function ToolManager.Select()
     ToolManager.CleanupTool()
 
     CurrentTool = ChosenTool
