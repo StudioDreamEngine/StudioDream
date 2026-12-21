@@ -94,7 +94,7 @@ function ScriptUtil.StartedScripts()
     return StartedScripts
 end
 
-function ScriptUtil.PrintScript(...)
+function ScriptUtil.PrintScript(Script,...)
     local Rebuilt = {}
 
     for i,v in pairs({...}) do
@@ -128,7 +128,7 @@ function ScriptUtil.CreateGlobals(Script)
         tostring = tostring,
         tonumber = tonumber,
         print = function(...)
-            ScriptUtil.PrintScript(...)
+            ScriptUtil.PrintScript(Script,...)
         end,
         math = math,
         pairs = pairs,

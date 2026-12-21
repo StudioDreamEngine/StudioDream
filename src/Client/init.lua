@@ -66,7 +66,6 @@ function Client.Init()
 
         HudViewport:SetSize(Pivot2D.FromScale(1,0.95))
     end
-
     -- 
     Runtime.Project.LoadedProject:Connect(function()
         local MainScene = Runtime.Project.Config.Get("MainScene")
@@ -82,7 +81,6 @@ function Client.Init()
     RuntimeService.Quitting:Connect(function()
         Runtime.Things.RenderRoot:ClearAllChildren()
     end)
-    
 end
 
 function Client.Update(dt)
