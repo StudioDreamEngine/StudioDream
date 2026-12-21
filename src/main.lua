@@ -178,6 +178,13 @@ function love.quit()
     print("Gracefully shutting down StudioDream...")
     print("(IF YOU DO NOT SEE THE ABOVE DURING AN ABRUPT EXIT, SOMETHING WENT REALLY WRONG!)")
 
+    if (not Runtime.RestartRequested) then
+        if (not FLAGS.Independent) and (FLAGS.Target == "Client") then
+            Runtime.RequestRestart("Studio")
+            return true
+        end
+    end
+
     Profiler.Frame = true
     Profiler.Start("frame")
 

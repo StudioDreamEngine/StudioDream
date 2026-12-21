@@ -34,7 +34,11 @@ function Runtime.Init()
     --Runtime.WindowManager.Init()
 end
 
+Runtime.RestartRequested = false
+
 function Runtime.RequestRestart(NextTarget)
+    Runtime.RestartRequested = true
+
     love.event.restart({
         Runtime.ProjectFS.GetMount(),
         "--Target",
