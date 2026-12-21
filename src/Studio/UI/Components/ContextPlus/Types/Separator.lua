@@ -8,4 +8,4 @@ return function(Func, Object, Parent)
         BackgroundTransparency = 0,
         Parent = Parent,
     })
-end,
+end
