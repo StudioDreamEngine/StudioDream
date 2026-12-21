@@ -115,11 +115,11 @@ end
 function Audio:CalculateLoudness()
     if not self.Playing or not self.SoundData then self.Loudness = 0 return end
 
-    local SampleIndex = math.floor(self.TimePosition*self.SoundData:getSampleRate())
+    local SampleIndex = math.floor(self.TimePosition*self.SoundData:getSampleRate()*self.SoundData:getChannelCount())
     SampleIndex = math.max(0,SampleIndex)
 
     local SampleValue = 0
-    local Samples = self.SoundData:getSampleRate()/60
+    local Samples = self.SoundData:getSampleRate()/10
 
     -- taken from https://discourse.ardour.org/t/calculating-rms-in-digital-audio/109812/32
     for i = -Samples/2, Samples/2 do
@@ -128,7 +128,7 @@ function Audio:CalculateLoudness()
         SampleValue = SampleValue + Sample*Sample
     end
 
-    SampleValue = math.log10(math.sqrt(SampleValue/Samples) * math.sqrt(2))
+    SampleValue = 1/math.log10(math.sqrt(SampleValue/Samples) * math.sqrt(2))
 
     self.Loudness = math.abs(SampleValue)
 end
