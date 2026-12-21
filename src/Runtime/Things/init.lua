@@ -73,7 +73,7 @@ function Things.CreateApiDump()
 
         if (not Success) then
             print(Message)
-            error("Failed to create API dump for "..Class..", make sure the class is properly formatted and created")
+            error("Failed to create API dump for "..Class..", make sure the class is properly formatted, error reported in log.")
         end
     end
 end

@@ -116,8 +116,16 @@ function Audio:CalculateLoudness()
     if not self.Playing or not self.SoundData then self.Loudness = 0 return end
 
     local SampleIndex = math.floor(self.TimePosition*self.SoundData:getSampleRate())
-    SampleIndex = math.max(0,math.min(SampleIndex))
-    local SampleValue = self.SoundData:getSample(SampleIndex)
+    SampleIndex = math.max(0,SampleIndex)
+
+    local SampleValue = 0
+    local Samples = self.SoundData:getSampleRate()/10
+
+    for i = 0, Samples do
+        SampleValue = SampleValue + self.SoundData:getSample(SampleIndex + i)
+    end
+
+    SampleValue = SampleValue / Samples
 
     self.Loudness = math.abs(SampleValue)
 end
