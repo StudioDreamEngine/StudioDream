@@ -46,10 +46,14 @@ function Audio:DefineAPI()
     self.Proxy.Property("Resource Resource")
     self.Proxy.Property("number Duration", "number TimePosition", "number Loudness")
     self.Proxy.Property("number Volume","number Velocity")
-    self.Proxy.Property("boolean DoesLoop","boolean IsSpaceRelative")
+    self.Proxy.Property("boolean DoesLoop","boolean IsSpaceRelative","number SpaceMaxDistance")
 
-    self.Proxy.Group("Audio","Resource","Duration","TimePosition","Volume","DoesLoop","Velocity","IsSpaceRelative","Loudness")
+    self.Proxy.Group("Audio","Resource","Duration","Volume","DoesLoop")
     self.Proxy.Icon("Audio")
+
+    self.Proxy.Group("Space","IsSpaceRelative","SpaceMaxDistance")
+
+    self.Proxy.Group("Time","Loudness","Velocity","TimePosition")
 
     self.Proxy.Attribute("TimePosition", "RenderType","Timer")
 
@@ -97,8 +101,8 @@ end
 
 function Audio:RefreshSource()
     if self.SoundObject then
-        self.SoundObject:setVolume(self.AbsoluteVolume)
-        self.SoundObject:setLooping(false)
+        self:SetDoesLoop(self.DoesLoop)
+        self:SetAbsoluteVolume(self.AbsoluteVolume)
         self:SetTimePosition(0)
         self:UpdateChannelCount()
         self:SetIsSpaceRelative(self.IsSpaceRelative)
@@ -110,6 +114,12 @@ end
 function Audio:SetAbsoluteVolume(Absolute)
     self.AbsoluteVolume = Absolute
     self.SoundObject:setVolume(self.AbsoluteVolume)
+end
+
+function Audio:NewCalculateLoud()
+    if not self.Playing or not self.SoundData then self.Loudness = 0 return end
+    
+    
 end
 
 function Audio:CalculateLoudness()
@@ -136,7 +146,6 @@ end
 function Audio:SetEffect(Effect)
     assert(Utils.TypeOf(Effect)=="Effect","Effect expected, got: "..Utils.TypeOf(Effect))
     self.Effects[Effect.Name] = Effect
-    
     
 
     if self.SoundObject then
@@ -179,16 +188,18 @@ function Audio:SetVolume(NewVol)
     if not self.IsSpaceRelative then
         self.Volume = NewVol
         self.AbsoluteVolume = (NewVol/100)
-        self:RefreshSource()
+        self:SetAbsoluteVolume(self.AbsoluteVolume)
     else
         self.Volume = NewVol
-        self:RefreshSource()
     end
 end
 
-function Audio:SetLoop(DoesIt)
+function Audio:SetDoesLoop(DoesIt)
     self.DoesLoop = DoesIt
-    self:RefreshSource()
+    
+    if self.SoundObject then
+        self.SoundObject:setLooping(self.DoesLoop)
+    end
 end
 
 function Audio:SetTimePosition(NewTime)
@@ -215,6 +226,7 @@ function Audio:SetIsSpaceRelative(Boolean)
             self.SpaceNode:Destroy()
         end
         self.SpaceNode = nil
+        self:SetVolume(self.Volume)
     end
 end
 
@@ -252,8 +264,6 @@ function Audio:ResourceRemoval()
     end
     if self.SoundObject then
         self:Stop()
-        self.SoundObject:release()
-
         self.SoundObject = nil
     end
 end
@@ -266,7 +276,6 @@ function Audio:OnRemove()
     end
     if self.SoundObject then
         self:Stop()
-        self.SoundObject:release()
         self.SoundObject = nil
     end
 end
