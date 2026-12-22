@@ -8,11 +8,11 @@ local SkyRenderer
 function Lighting:new()
     Lighting.super.new(self)
 
-    self.FogDensity = 1
-    self.FogScatter = 1
+    self.FogDensity = 0
+    self.FogScatter = 0.1
     self.FogHeightMin = 1
     self.FogHeightMax = -1
-    self.FogColor = Color.new(1)
+    self.FogColor = Color.new(0,1,1)
     self.BloomQuality = 1
     self.BloomResolution = 0.5
 	self.BloomSize = 0.1
@@ -25,6 +25,8 @@ function Lighting:new()
     self.GodRaysQuality = 0
 
     self.Sky = nil
+
+    self:UpdateFogDREAM()
 
     if Runtime.Client then
         SkyRenderer = Runtime.Backend3D.SkyRenderer
@@ -40,8 +42,8 @@ function Lighting:DefineAPI()
     self.Proxy.Property("number Gamma","number GodRaysQuality")
     self.Proxy.Property("Thing Sky")
     self.Proxy.Property("number AmbOccQuality","number AmbOccResolution","boolean AmbOccBlur")
-    --self.Proxy.Group("Fog","FogScatter","FogDensity","FogHeightMin","FogHeightMax","FogColor")
-    --self.Proxy.Group("Ambient Occlusion","AmbOccQuality","AmbOccResolution","AmbOccBlur")
+    self.Proxy.Group("Fog","FogScatter","FogDensity","FogHeightMin","FogHeightMax","FogColor")
+    self.Proxy.Group("Ambient Occlusion","AmbOccQuality","AmbOccResolution","AmbOccBlur")
     self.Proxy.Group("Bloom","BloomQuality","BloomResolution","BloomSize","BloomStrength")
     self.Proxy.Group("Misc","ShadowIntensity","Gamma","Sky")
     self.Proxy.Icon("Lighting")
@@ -49,8 +51,8 @@ function Lighting:DefineAPI()
 end
 
 function Lighting:UpdateFogDREAM()
-    --Dream:setFog(self.FogDensity,self.FogColor,self.FogScatter)
-    --Dream:setFogHeight(self.FogHeightMin,self.FogHeightMax)
+    Dream:setFog(self.FogDensity,self.FogColor.ToShader(),self.FogScatter)
+    Dream:setFogHeight(self.FogHeightMin,self.FogHeightMax)
 end
 
 function Lighting:UpdateBloomDREAM()
@@ -144,13 +146,13 @@ function Lighting:SetFogHeightMax(Number)
     self:UpdateFogDREAM()
 end
 
-function Lighting:SetFogMin(Number)
-    self.FogMin = Number
+function Lighting:SetFogDensity(Number)
+    self.FogDensity = Number
     self:UpdateFogDREAM()
 end
 
-function Lighting:SetFogMax(Number)
-    self.FogMax = Number
+function Lighting:SetFogScatter(Number)
+    self.FogScatter = Number
     self:UpdateFogDREAM()
 end
 

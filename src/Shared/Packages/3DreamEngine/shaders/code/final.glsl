@@ -15,7 +15,7 @@ uniform mediump float exposure;
 
 #ifdef FOG_ENABLED
 varying vec3 viewVec;
-uniform mat4 transformInverse;
+uniform highp mat4 transformInverse;
 #endif
 
 #ifdef AUTO_EXPOSURE_ENABLED
