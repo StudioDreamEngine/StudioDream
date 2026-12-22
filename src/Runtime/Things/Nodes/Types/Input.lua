@@ -19,6 +19,8 @@ function Input:new(TextInput)
 
     self.TextInput = TextInput ---@class TextInput
 
+    self.VerticalPixelPosition = 0
+
     self.BlinkTick, self.BlinkOn = 0, false
     self.Held = {
         Key = nil,
@@ -164,7 +166,7 @@ function Input:_HandleKey(Control, Key)
 
         -- Get where the cursor should be on the line
         local LineString = self.Lines.Lines[TargetLine]
-        local Length, PixelPosition = self:CharacterAtPixelPos(self.Cursor.PixelPosition, LineString)
+        local Length, PixelPosition = self:CharacterAtPixelPos(self.VerticalPixelPosition, LineString)
 
         local CurrentPosition = 0
 
@@ -227,6 +229,8 @@ function Input:UpdateCursor()
 
     self.Cursor.Line = Line
     self.Cursor.PixelPosition = self:GetWidth(Character)
+
+    self.VerticalPixelPosition = self.Cursor.PixelPosition
 
     CursorBench.End()
 end

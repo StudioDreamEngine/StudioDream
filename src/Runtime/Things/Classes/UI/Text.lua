@@ -41,9 +41,7 @@ end
 function Text:AttemptWrap(Size)
     if (not self.TruelyVisible) then return end
 
-    Profiler.Start("Text - Attempt Wrap")
     self.RenderClass:AttemptWrap(Size, self.TextScaled, self.TextSize)
-    Profiler.End()
 end
 
 -- TODO: DO NOT invalidate rendering for text updates please!!!
@@ -68,7 +66,10 @@ end
 
 function Text:ProcessInvalidations()
     Text.super.ProcessInvalidations(self)
+    
+    --Profiler.Start("Text - Attempt Wrap")
     self:AttemptWrap(self.AbsoluteSize)
+    --Profiler.End()
 end
 
 function Text:Draw()
