@@ -22,14 +22,13 @@ function Light:new()
     end
 
     local LightImage = Runtime.Resources.LoadResourceFromIdentifier("Internal/Light.png")
-    --self.Mesh, self.Drawable, self.BufferID = Renderer.Billboard.CreateBillboard(LightImage)
+    self.BillboardAdorn = Runtime.Renderer.ViewportManager.CreateAdornBillboard(LightImage)
 
     RuntimeService.OnRunning:ConnectOnce(function() Runtime.Backend3D.UnregisterAdorn(self.UUID) end)
 end
 
 function Light:OnReady()
-    -- Register billboard as an adorn object for now, fucks w/ other viewports but yea
-    --Runtime.Backend3D.RegisterAdorn(self.Drawable, self.UUID)
+
 end
 
 function Light:SetShadowResolution(Number)
@@ -56,7 +55,7 @@ end
 
 function Light:OnRemove()
     Light.super.OnRemove(self)
-    Runtime.Backend3D.UnregisterAdorn(self.UUID)
+    self.BillboardAdorn:Destroy()
 end
 
 function Light:DefineAPI()
@@ -75,6 +74,8 @@ end
 function Light:SetTransform(NewTransform)
     Light.super.SetTransform(self,NewTransform)
     local Pos = NewTransform.Position
+
+    self.BillboardAdorn.Position = Pos
 
     self.Light:setPosition(Pos.X,Pos.Y,Pos.Z) -- im probably just doin some bs
 
@@ -114,8 +115,7 @@ end
 
 function Light:Update(dt)
     Light.super.Update(self, dt)
-
-   -- Renderer.Billboard.UpdateTransform(self, self.Transform.Position, self:GetWorld())
+    self.BillboardAdorn:Update()
 end
 
 return Light

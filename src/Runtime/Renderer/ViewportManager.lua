@@ -8,6 +8,7 @@ Rendered = 0
 
 function ViewportManager.Init()
     ViewportManager.Viewports = {}
+    ViewportManager.AdornViewports = {}
 
     LoveEvents.Resize:Connect(function(w,h)
         --printVerbose("Resize detected, Updating Window decorations...")
@@ -112,7 +113,7 @@ function ViewportManager.RenderViewport3D(Viewport, Buffer)
             Runtime.Backend3D.PresentAdorns()
 
             for i,v in pairs(Viewport.RenderContainer.Lights) do
-                Dream:addLight(v)
+                Dream:addLight(v.Light)
             end
 
             Dream:present(Camera and Camera.Drawable, Viewport.Canvases)
@@ -151,9 +152,37 @@ end
 
 local ImageEyes = love.graphics.newImage("Assets/Templates/ImageEyes.png")
 
+function ViewportManager.CreateAdornBillboard(Love2dImage)
+    local BillboardNode = Runtime.Nodes.Get("Billboard")
+    local Billboard = {}
+
+    Billboard.Drawable, Billboard.CanvasIdentifier = BillboardNode.CreateBillboard(Love2dImage)
+    Billboard.Drawable.material:UpdateMaterial()
+
+    Billboard.Position = Vector3.new(0,0,0)
+
+    Billboard.UUID = CreateUUID()
+
+    Runtime.Backend3D.RegisterAdorn(Billboard.Drawable,Billboard.UUID)
+
+    function Billboard:Update()
+        local Env = Runtime.Things.Root:GetEnvironment()
+        if Env then
+            BillboardNode.UpdateTransform(Billboard, Billboard.Position, Env)
+        end
+    end
+
+    function Billboard:Destroy()
+        Runtime.Backend3D.UnregisterAdorn(Billboard.UUID)
+        table.clear(Billboard)
+    end
+
+    return Billboard
+end
+
 function ViewportManager.Render()
     Rendered = 0
-    
+
     local WindowManager = Runtime.WindowManager
 
     if WindowManager.Bar.Enabled then

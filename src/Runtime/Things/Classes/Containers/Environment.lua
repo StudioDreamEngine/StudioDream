@@ -22,11 +22,11 @@ function Environment:new()
     self.CollisionSteps = 1
     self.Gravity = Vector3.new(0,-10,0)
 
-    self.Objects = {} -- Recorded world objects
-    self.WorldBodies = {} -- Informed world objects
+    self.Objects = ThingGroup.new() -- Recorded world objects
+    self.WorldBodies = ThingGroup.new() -- Informed world objects
 
-    self.Lights = {}
-    self.Drawables = {}
+    self.Lights = ThingGroup.new()
+    self.Drawables = ThingGroup.new()
     self.DisplayList = ThingGroup.new()
 
     self.PhysicsWorld = Jolt.NewPhysicsWorld()
@@ -63,38 +63,38 @@ function Environment:Raycast(origin, direction, FilterInformation)
 end
 
 function Environment:Clear()
-    self.WorldBodies = {}
-    
-    table.clear(self.Objects)
-    table.clear(self.Lights)
+
+    self.WorldBodies:Destroy()
+    self.Objects:Destroy()
+    self.Lights:Destroy()
     self.DisplayList:Destroy()
 end
 
 function Environment:ManageWorldChildren(Children)
     for _, Child in pairs(Children) do
         if Child:IsA("Transformable3D") then
-            if (not self.WorldBodies[Child]) then -- Add new body
-                self.WorldBodies[Child] = true
+            if (not self.WorldBodies:FindThing(Child)) then -- Add new body
+                self.WorldBodies:AddThing(Child)
 
                 Child.World = self
                 Child:WorldAdded()
             end
 
-            self.Objects[Child.UUID] = Child
+            self.Objects:AddThing(Child)
         end
 
         if Child:IsA("Drawable3D") then
-            self.Drawables[Child.UUID] = Child
+            self.Drawables:AddThing(Child)
         elseif Child:IsA("Light") then
-            table.insert(self.Lights, Child.Light)
+            self.Lights:AddThing(Child)
         elseif Child:IsA("Line") then
             self.DisplayList:AddThing(Child)
         end
     end
 
-    for Child, _ in pairs(self.WorldBodies) do
-        if (not self.Objects[Child.UUID]) then -- Remove from physics world
-            self.WorldBodies[Child] = nil
+    for _, Child in pairs(self.WorldBodies) do
+        if (not self.Objects:FindThing(Child)) then -- Remove from physics world
+            self.WorldBodies:RemoveThing(Child)
 
             Child.World = nil
             Child:WorldRemoved()
@@ -104,9 +104,9 @@ end
 
 -- Manages how the world is displayed to external packages such as 3DreamEngine and Bullet
 function Environment:ManageWorldHierachy()
-    table.clear(self.Objects)
-    table.clear(self.Drawables)
-    table.clear(self.Lights)
+    self.Objects:Clear()
+    self.Drawables:Clear()
+    self.Lights:Clear()
 
     self:ManageWorldChildren(self:GetDescendants(), Dream.mat4.getIdentity())
 

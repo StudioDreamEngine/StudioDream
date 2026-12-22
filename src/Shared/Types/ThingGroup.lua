@@ -30,6 +30,10 @@ function module:Clear()
     end
 end
 
+function module:FindThing(Thing)
+    return table.find(self.Things,Thing)
+end
+
 function module:AddThing(Thing)
     Utils.AssertType(Thing,"Thing")
     self:SetupThing(Thing)
