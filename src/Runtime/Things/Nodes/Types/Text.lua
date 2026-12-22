@@ -111,9 +111,9 @@ function Text:SearchScaled(ContainerSize)
 
     local TextBounds, Lines
 
-    Profiler.Start("Text - Perform Scaled Wrap")
+    --Profiler.Start("Text - Perform Scaled Wrap")
     if self.ContentText == "" or ContainerSize.Y < 1 then -- Default to size 1
-        Profiler.End()
+        --Profiler.End()
         return self:PerformWrap(1, ContainerSize.X)
     end
 
@@ -142,7 +142,7 @@ function Text:SearchScaled(ContainerSize)
             Min = CurrentSize -- We now know this is our lower limit
         end
     end
-    Profiler.End()
+    --Profiler.End()
 
     return TextBounds, Lines
 end

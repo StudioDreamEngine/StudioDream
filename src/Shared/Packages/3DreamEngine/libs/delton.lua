@@ -76,6 +76,15 @@ function delton:present()
 	love.graphics.setColor(0, 0, 0, 0.5)
 	love.graphics.rectangle("fill", -50, -50, 200, 100, 5)
 	love.graphics.setColor(1, 1, 1)
+
+	if delton.Paused then
+		love.graphics.setFont(bigFont)
+		love.graphics.setColor(1,0,0)
+		love.graphics.printf("HALTED (Check logs)",-45, -45, 400, "left", 0, 0.25)
+		love.graphics.pop()
+
+		return
+	end
 	
 	--prepare data
 	self:prepareData(self.root)
@@ -193,9 +202,17 @@ function delton:prepareData(segment, depth)
 	end
 end
 
+delton.Paused = false
+
 --perform a step, add changes to buffer and reset counters
 function delton:step(noClear, segment)
-	assert(self.current == self.root, "more starts than stops! (" .. tostring(self.current.name) .. ")")
+	if delton.Paused then return end
+
+	if self.current ~= self.root then
+		warn("DELTON PROFILE FAILURE (More starts then stops) @ "..self.current.name..", pausing delton stepping")
+		delton.Paused = true
+		return
+	end
 	
 	if not segment then
 		self:step(noClear, self.root)

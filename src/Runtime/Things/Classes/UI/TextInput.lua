@@ -16,6 +16,8 @@ function TextInput:new()
     self.Placeholder = "Placeholder" -- TODO
     self.PlaceholderActive = false
 
+    self.Multiline = false
+
     self.ClearWhenFocus = false
     self.SinkHovering = true
 
@@ -28,7 +30,7 @@ function TextInput:new()
             if (not self.InputActive) then return end
 
             if (Key == Enum.InputCode.Enter) then
-                if InputService:KeyDown(Enum.InputCode.LeftShift) then
+                if InputService:KeyDown(Enum.InputCode.LeftShift) and self.Multiline then
                     self.RenderClass:HandleKey(Enum.ControlCode.LineBreak)
                 else
                     self:StopFocus(true)
@@ -111,8 +113,9 @@ function TextInput:DefineAPI()
     TextInput.super.DefineAPI(self)
 
     self.Proxy.Icon("TextInput")
-    self.Proxy.Property("boolean Active","string Placeholder","number CursorPos")
-    self.Proxy.Group("Transform","Active","Placeholder","CursorPos")
+    self.Proxy.Property("string Placeholder","boolean Multiline")
+    self.Proxy.Group("Input","Multiline")
+    self.Proxy.Group("Text", "Placeholder")
     self.Proxy.MakeCreatable()
 end
 

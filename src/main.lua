@@ -152,7 +152,7 @@ function love.draw()
 
     Profiler.Step()
 
-    if love.keyboard.isDown("f1") then
+    if love.keyboard.isDown("f3") then
         Shared.RenderStats()
         Profiler.Render()
     end
