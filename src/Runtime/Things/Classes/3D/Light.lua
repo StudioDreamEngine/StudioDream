@@ -21,9 +21,11 @@ function Light:new()
         self.Light = Dream:newLight(self.LightType, Dream.vec3(0, 0, 0), Dream.vec3(1.0, 1.0, 1.0), 1.0)
     end
 
-    local LightImage = Runtime.Resources.LoadResourceFromIdentifier("Internal/Light.png")
-    self.BillboardAdorn = Runtime.Renderer.ViewportManager.CreateAdornBillboard(LightImage)
-
+    if Runtime.GetMode() == "Studio" then
+        local LightImage = Runtime.Resources.LoadResourceFromIdentifier("Internal/Light.png")
+        self.BillboardAdorn = Runtime.Renderer.ViewportManager.CreateAdornBillboard(LightImage)
+    end
+    
     RuntimeService.OnRunning:ConnectOnce(function() Runtime.Backend3D.UnregisterAdorn(self.UUID) end)
 end
 
@@ -55,7 +57,10 @@ end
 
 function Light:OnRemove()
     Light.super.OnRemove(self)
-    self.BillboardAdorn:Destroy()
+
+    if self.BillboardAdorn then
+        self.BillboardAdorn:Destroy()
+    end
 end
 
 function Light:DefineAPI()
@@ -75,7 +80,9 @@ function Light:SetTransform(NewTransform)
     Light.super.SetTransform(self,NewTransform)
     local Pos = NewTransform.Position
 
-    self.BillboardAdorn.Position = Pos
+    if self.BillboardAdorn then
+        self.BillboardAdorn.Position = Pos
+    end
 
     self.Light:setPosition(Pos.X,Pos.Y,Pos.Z) -- im probably just doin some bs
 
@@ -115,7 +122,10 @@ end
 
 function Light:Update(dt)
     Light.super.Update(self, dt)
-    self.BillboardAdorn:Update()
+
+    if self.BillboardAdorn then
+        self.BillboardAdorn:Update()
+    end
 end
 
 return Light
