@@ -111,7 +111,11 @@ function ScriptUtil.PrintScript(Script,...)
     local Output = "["..tostring(os.clock()).."] Root."..Script:GetPath()..":"..(debug.getinfo(2).currentline-1)..": "..text
 
     -- mikl why the fuck did you do it that way :sob:
-    PrintCallback(Output)
+    
+    if PrintCallback then
+        PrintCallback(Output)
+    end
+
     PrintOG(Output)
 end
 

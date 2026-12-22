@@ -64,6 +64,10 @@ function Runtime.PostInit()
     print("Finished PostInit")
 end
 
+function Runtime.GetMode()
+    return FLAGS.Target
+end
+
 -- runs after the target is initalized
 function Runtime.PostTarget(ProjectPath)
     printVerbose("Loading project:",ProjectPath)
