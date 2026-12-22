@@ -28,7 +28,11 @@ function TextInput:new()
             if (not self.InputActive) then return end
 
             if (Key == Enum.InputCode.Enter) then
-                self:StopFocus(true)
+                if InputService:KeyDown(Enum.InputCode.LeftShift) then
+                    self.RenderClass:HandleKey(Enum.ControlCode.LineBreak)
+                else
+                    self:StopFocus(true)
+                end
             elseif (Key == Enum.InputCode.Backspace) then
                 self.RenderClass:HandleKey(Enum.ControlCode.Backspace)
             elseif (Key == Enum.InputCode.LeftArrow) or (Key == Enum.InputCode.RightArrow) then

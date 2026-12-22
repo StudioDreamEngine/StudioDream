@@ -49,7 +49,8 @@ local Enums = {
         Backspace = "backspace",
         Horizontal = "horizontal",
         Vertical = "vertical",
-        Key = "key"
+        Key = "key",
+        LineBreak = "linebreak"
     },
     OpenDialog = {
         Folder = "openfolder",

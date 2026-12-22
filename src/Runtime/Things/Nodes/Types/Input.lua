@@ -9,7 +9,7 @@ local Input = Runtime.Nodes.Get("Text"):extend()
 
 -- TODO: Make placeholder text a part of this class
 function Input:new(TextInput)
-    Input.super.new(self)
+    Input.super.new(self, TextInput)
 
     self.Cursor = {
         Line = 1,
@@ -49,6 +49,10 @@ function Input:CharacterAtPixelPos(PixelPosition, Line)
         if PixelPosition <= Width then
             break
         end
+    end
+
+    if #AllWidths == 0 then
+        return 0, 0
     end
 
     --[[
@@ -160,18 +164,20 @@ function Input:_HandleKey(Control, Key)
 
         -- Get where the cursor should be on the line
         local LineString = self.Lines.Lines[TargetLine]
-
         local Length, PixelPosition = self:CharacterAtPixelPos(self.Cursor.PixelPosition, LineString)
-        print(Length, PixelPosition)
 
         local CurrentPosition = 0
 
         for LineIndex, LineString in pairs(self.Lines.Lines) do
+            if LineIndex > 1 then
+                CurrentPosition += 1
+            end
+
             if LineIndex == TargetLine then
                 break
             end
 
-            CurrentPosition = CurrentPosition + #LineString
+            CurrentPosition += #LineString
         end
 
         self.Cursor.Line = TargetLine
@@ -180,6 +186,8 @@ function Input:_HandleKey(Control, Key)
 
         self:RefreshBlinkCursor(true)
         return
+    elseif Control == Enum.ControlCode.LineBreak then
+        Key = "\n"
     end
 
     local Text, Pos = self:GetNew(Control == Enum.ControlCode.Backspace, Key)
@@ -202,29 +210,10 @@ end
 function Input:GetLineFromPosition(Position)
     if (Position == 0) then return 1, "" end -- dumb hack
 
-    local Total = 0
-    local Line, Character = 0, ""
+    local Line, LinePosition = self:GetLine(string.sub(self.ContentText,1,Position))
+    local CurrentLine = self.Lines.Lines[Line]
 
-    local GotLine = false
-
-    -- idk if this is optimized
-    for LineI, SingleLine in pairs(self.Lines.Lines) do
-        for CharacterI = 1, #SingleLine do
-            Total = Total + 1
-            
-            if Total >= Position then
-                Line = LineI
-                Character = string.sub(SingleLine, 0, CharacterI)
-                GotLine = true
-
-                break
-            end
-        end
-
-        if GotLine then break end
-    end
-
-    return Line, Character
+    return Line, string.sub(CurrentLine, 0, LinePosition)
 end
 
 function Input:UpdateCursor()

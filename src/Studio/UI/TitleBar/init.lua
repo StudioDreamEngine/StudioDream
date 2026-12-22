@@ -9,13 +9,6 @@ return function(TitleBar)
             Parent = TitleBar.Container,
         })
 
-        TitleBar.Container = Components.CreateStyle("Square", {
-            Size = Pivot2D.FromScale(0.6,1),
-            Position = Pivot2D.FromScale(0.4,0),
-            BackgroundTransparency = 1,
-            Parent = TitleBar.Container,
-        })
-
         local Visbility = Components.ExpandButton(TitleBar.Container)
         local MenuVisible = true
 

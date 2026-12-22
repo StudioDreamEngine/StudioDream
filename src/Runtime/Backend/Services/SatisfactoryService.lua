@@ -71,7 +71,7 @@ function SatisfactoryService:ColonThreeify()
 end
 
 function SatisfactoryService:DoForMeAI(Question)
-    return AIErrors[math.random(1,#AIErrors)] 
+    return AIErrors[math.random(1,#AIErrors)]
 end
 
 return SatisfactoryService

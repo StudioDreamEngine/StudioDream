@@ -9,7 +9,7 @@ function Preprocessor.ProcessScript(ScriptContents)
     local Replacements = {}
 
     -- Find self-assigment operators
-    for i,v in string.gfind(ScriptContents,  "[%+%-%/%*]=") do
+    --[[for i,v in string.gfind(ScriptContents,  "[%+%-%/%*]=") do
         local Operator = string.sub(v,1,1)
         
         --[[
@@ -17,7 +17,7 @@ function Preprocessor.ProcessScript(ScriptContents)
 
             There is probably a better way to do this, but this is the best way i could find besides iterating through each character
             - Bloctans
-        ]]
+        ]
         local ToSearch = string.reverse(string.sub(ScriptContents, 0,i-1))
 
         local Start, End = string.find(ToSearch, "[%w.]+")
@@ -27,7 +27,7 @@ function Preprocessor.ProcessScript(ScriptContents)
         -- Now generate
         local Generated = Var.." = "..Var.." "..Operator
         table.insert(Replacements, {VarStart, i+2, Generated})
-    end
+    end]]
 
     -- Find \ escape sequences in pattern matches? (TODO)
 

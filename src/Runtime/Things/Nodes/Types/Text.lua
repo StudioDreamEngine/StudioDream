@@ -19,9 +19,10 @@ end
 ---@class TextRender: ClassicObject
 local Text = Object:extend()
 
-function Text:new()
+function Text:new(TextObj)
     self.RenderFont = nil
     self.ContainerSize  = Vector2.zero
+    self.Object = TextObj
 
     self.Alignment = Enum.Alignment.MiddleLeft
 
@@ -40,7 +41,7 @@ function Text:new()
         Width = 0,
         Lines = {},
         Height = 0
-    } 
+    }
 
     self:SetFont("Roboto")
 end
@@ -68,14 +69,32 @@ function Text:SetFilter(NewFilter)
     self.RenderFont:setFilter(NewFilter,NewFilter)
 end
 
+-- count lines hack because im a lazy chud
+function Text:CountLines(String) 
+    return #string.gsub(String or self.ContentText, "[^\n]", "")+1
+end
+
+function Text:GetLine(String)
+    local _, LastBreak = string.find(string.reverse(String), "\n")
+
+    return self:CountLines(String), (LastBreak and LastBreak-1 or #String)
+end
+
 -- Wrapping
-function Text:PerformWrap(CurrentSize, WrapLength)
+function Text:PerformWrap(CurrentSize, WrapLength, Debug)
     local Scale = 32 / CurrentSize
 
     local Width, Lines = self.RenderFont:getWrap(self.ContentText, WrapLength * Scale)
     local Height = self.RenderFont:getHeight()/Scale
 
     Width = Width/Scale
+
+    -- Nasty fucking hack to get line breaks to behave properly
+    for i = 1, self:CountLines() do
+        if (not Lines[i]) then
+            Lines[i] = ""
+        end
+    end
 
     -- should simplify this y axis equation tbh
     return Vector2.new(Width, (#Lines * Height)), {

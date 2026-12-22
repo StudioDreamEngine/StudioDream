@@ -24,7 +24,7 @@ function Text:new()
 end
 
 function Text:OnReady()
-    self.RenderClass = Runtime.Nodes.Create("Text") ---@class TextRender
+    self.RenderClass = Runtime.Nodes.Create("Text", self) ---@class TextRender
 end
 
 function Text:DefineAPI()
@@ -63,7 +63,7 @@ function Text:SetText(Text)
     self.Text = Text or ""
     self.RenderClass:UpdateText(self.Text)
 
-    self:InvalidateRendering()
+    self:ProcessInvalidations()
 end
 
 function Text:ProcessInvalidations()
