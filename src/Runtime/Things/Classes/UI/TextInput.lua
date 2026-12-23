@@ -103,7 +103,8 @@ function TextInput:StopFocus(IsEnter)
 
     Runtime.InterfaceManager.RemoveToProcessment(self.UUID)
 
-    self.FocusEnd:Invoke(IsEnter)
+    if self.InputActive then self.FocusEnd:Invoke(IsEnter) end -- sorta hack
+    
     self.InputActive = false
 
     self.RenderClass:ToggleFocus(self.InputActive)
