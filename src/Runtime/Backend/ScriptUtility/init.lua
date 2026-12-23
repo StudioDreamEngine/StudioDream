@@ -108,10 +108,10 @@ function ScriptUtil.PrintScript(Script,...)
     end
 
     local text = tostring(table.concat(Rebuilt,", "))
-    local Output = "["..tostring(os.clock()).."] Root."..Script:GetPath()..":"..(debug.getinfo(2).currentline-1)..": "..text
+    local Output = "["..tostring(os.clock()).."] Root."..Script:GetPath()..":"..(debug.getinfo(3).currentline-1)..": "..text
 
     -- mikl why the fuck did you do it that way :sob:
-    
+
     if PrintCallback then
         PrintCallback(Output)
     end
