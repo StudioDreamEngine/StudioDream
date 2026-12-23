@@ -143,7 +143,10 @@ function TextInput:OnInitalParent(NewParent)
 end
 
 function TextInput:OnRemove()
-    self:StopFocus()
+    if self.InputActive then
+        self:StopFocus()
+    end
+    
 
     self.KeyEvent:Disconnect()
     self.FocusEnd:DisconnectAll()
