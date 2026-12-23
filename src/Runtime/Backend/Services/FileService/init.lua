@@ -35,7 +35,7 @@ function FileService.Init()
 end
 
 function FileService:CreateDirectory(Path,Name)
-    local Created = love.filesystem.createDirectory(Path.."/"..Name)
+    local Created = NativeFS.createDirectory(Path.."/"..Name)
     return Created, Path.."/"..Name
 end
 
