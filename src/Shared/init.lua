@@ -166,7 +166,7 @@ function Shared.Update(dt)
 
         Runtime.Update(dt)
 
-        Shared.UpdateTarget(dt) 
+        Shared.UpdateTarget(dt)
     Profiler.End()
 end
 

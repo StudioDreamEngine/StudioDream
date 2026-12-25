@@ -26,6 +26,8 @@ function Drawable3D:new()
     self.Velocity = Vector3.zero
     self.RotationalVelocity = Vector3.zero
 
+    self.OnContact = Signal:New("OnContact")
+
     self.MaterialDirty = true -- Previous dirty number for the material
 
     self.MaterialOverrides = {}
@@ -121,6 +123,7 @@ function Drawable3D:WorldAdded()
     local PhysicsWorld = self.World.PhysicsWorld
 
     self.Physics.Body = Jolt.AddBody(PhysicsWorld)
+    self.Physics.Body:SetIdentifier(self.UUID)
 
     self:UpdateBodyShape()
     self:UpdatePhysicsTransform()

@@ -127,6 +127,9 @@ local function getPoints(width, height, conf)
     table.insert(points, 0)
     table.insert(points, conf.topLeftRadius)
 
+    table.insert(points, width - conf.topRightRadius)
+    table.insert(points, 0)
+
     return points
 end
 

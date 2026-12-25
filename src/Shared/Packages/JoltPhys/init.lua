@@ -42,14 +42,14 @@ local ffi = require("ffi")
 
 ---@diagnostic disable-next-line: param-type-mismatch
 local joltLib
-local jolt = {}
+Jolt = {}
 
 ffi.cdef("void free(void *ptr)")
 
-jolt.JPH_Activation_Activate = 0
-jolt.JPH_Activation_DontActivate = 1
+Jolt.JPH_Activation_Activate = 0
+Jolt.JPH_Activation_DontActivate = 1
 
-function jolt.Load()
+function Jolt.Load()
     joltLib = ffi.load(package.searchpath("libjoltc", package.cpath))
 
     local Header = Filesystem.read("Shared/Packages/JoltPhys/Jolt.h")
@@ -58,26 +58,25 @@ function jolt.Load()
     ffi.cdef(Header)
 end
 
-function jolt.GetEmptyShape()
+function Jolt.GetEmptyShape()
     return ffi.cast("struct JPH_Shape *", Jolt.EmptyShape)
 end
 
 -- Create basic systems needed for jolt, as per the joltc hello world
-function jolt.Init()   
+function Jolt.Init()   
     printVerbose("Initalizing jolt")
-    jolt.Load()
+    Jolt.Load()
 
     joltLib.JPH_RegisterDefaultAllocator()
     joltLib.JPH_SetTraceHandler(function(...)
-        print("Trace handler unimplemented")
-        print(...)
+        
     end)
 
     joltLib.JPH_CreateFactory()
     joltLib.JPH_RegisterTypes()
 
-    jolt.Allocator = joltLib.JPH_TempAllocatorImpl_Create(1 * 1024 * 1024)
-    jolt.JobSystem = joltLib.JPH_JobSystemThreadPool_Create(nil)
+    Jolt.Allocator = joltLib.JPH_TempAllocatorImpl_Create(1 * 1024 * 1024)
+    Jolt.JobSystem = joltLib.JPH_JobSystemThreadPool_Create(nil)
 
     local bplInterface = joltLib.JPH_BroadPhaseLayerInterfaceTable_Create(1,1)
     joltLib.JPH_BroadPhaseLayerInterfaceTable_MapObjectToBroadPhaseLayer(bplInterface, 0,0);
@@ -87,10 +86,10 @@ function jolt.Init()
 
     local objectVsBroadPhaseLayerFilter = joltLib.JPH_ObjectVsBroadPhaseLayerFilterTable_Create(bplInterface, 2, objectLayerPairFilter, 2)
 
-    local EmptySettings = joltLib.JPH_EmptyShapeSettings_Create(jolt.ConvertTo(Vector3.zero));
-    jolt.EmptyShape = joltLib.JPH_EmptyShapeSettings_CreateShape(EmptySettings);
+    local EmptySettings = joltLib.JPH_EmptyShapeSettings_Create(Jolt.ConvertTo(Vector3.zero));
+    Jolt.EmptyShape = joltLib.JPH_EmptyShapeSettings_CreateShape(EmptySettings);
 
-    jolt.DefaultSettings = ffi.new("JPH_PhysicsSystemSettings", {
+    Jolt.DefaultSettings = ffi.new("JPH_PhysicsSystemSettings", {
         maxBodies = 1024,
         numBodyMutexes = 0,
         maxBodyPairs=1024,
@@ -100,27 +99,49 @@ function jolt.Init()
         objectLayerPairFilter = objectLayerPairFilter,
     })
 
+    Jolt.Procs = ffi.new("JPH_ContactListener_Procs", {
+        OnContactValidate = function(...)
+            return 1
+        end,
+        OnContactAdded = function(_, body1, body2, _, _)
+            print(body1, body2)
+        end,
+        OnContactRemoved = function(...)
+            print(...)
+        end,
+        OnContactPersisted = function(...) end
+    })
+
+    joltLib.JPH_ContactListener_SetProcs(Jolt.Procs)
+
     print("Jolt physics is Ready.")
 end
 
-function jolt.NewPhysicsWorld()
-    local PhysicsSystem = joltLib.JPH_PhysicsSystem_Create(jolt.DefaultSettings)
+function Jolt.NewPhysicsWorld()
+    local UUID = ffi.string(CreateUUID())
+
+    local PhysicsSystem = joltLib.JPH_PhysicsSystem_Create(Jolt.DefaultSettings)
     local Interface = joltLib.JPH_PhysicsSystem_GetBodyInterface(PhysicsSystem)
+    local ContactListener = joltLib.JPH_ContactListener_Create(ffi.cast("void *",UUID))
+
+    joltLib.JPH_PhysicsSystem_SetContactListener(PhysicsSystem, ContactListener)
 
     local World = {
         System = PhysicsSystem,
-        Interface = Interface
+        Interface = Interface,
+        ContactListener = ContactListener,
+        UUID = UUID
     }
 
     function World:SetGravity(Gravity)
-        joltLib.JPH_PhysicsSystem_SetGravity(World.System, jolt.ConvertTo(Gravity))
+        joltLib.JPH_PhysicsSystem_SetGravity(World.System, Jolt.ConvertTo(Gravity))
     end
 
     return World
 end
 
 -- Convert StudioDream-format types
-function jolt.ConvertTo(Object, UseReal)
+function Jolt.ConvertTo(Object, UseReal)
     if Object.Type == "Vector3" then -- Convert a list-based Vector3 to a jolt vector3
         local VectorType = UseReal and "JPH_RVec3" or "JPH_Vec3"
         local Vector = ffi.new(VectorType, {
@@ -133,7 +154,7 @@ function jolt.ConvertTo(Object, UseReal)
     end
 end
 
-function jolt.ConvertFrom(Object, Type)
+function Jolt.ConvertFrom(Object, Type)
     if Type == "Vec3" then
         return Vector3.new(
             Object.x,
@@ -143,11 +164,11 @@ function jolt.ConvertFrom(Object, Type)
     end
 end
 
-function jolt.CreateShape(ShapeType, Data)
+function Jolt.CreateShape(ShapeType, Data)
     local Shape
     
     if ShapeType == "Box" then
-        Shape = joltLib.JPH_BoxShape_Create(jolt.ConvertTo(Data.Size), 0.05)
+        Shape = joltLib.JPH_BoxShape_Create(Jolt.ConvertTo(Data.Size), 0.05)
     elseif ShapeType == "Sphere" then
         Shape = joltLib.JPH_SphereShape_Create((Data.Size:Magnitude()/2) * 1.2)
     elseif ShapeType == "Capsule" then
@@ -161,7 +182,7 @@ function jolt.CreateShape(ShapeType, Data)
     return Shape and ffi.cast("const JPH_Shape*", Shape)
 end
 
-function jolt.MakeQuat()
+function Jolt.MakeQuat()
     return ffi.new("JPH_Quat", {
         x = 0,
         y = 0,
@@ -174,16 +195,18 @@ local function BodyPtr(BodyObject)
     return ffi.cast("struct JPH_Body*", BodyObject.BodyPtr)
 end
 
-function jolt.AddBody(World, Dynamic)
+Jolt.IdentifierLookup = {}
+
+function Jolt.AddBody(World, Dynamic)
     local DefaultSettings = joltLib.JPH_BodyCreationSettings_Create3(
-        ffi.cast("const struct JPH_Shape *", jolt.EmptyShape), -- Define body with no/empty shape so Drawable can handle changing of shape during runtime
-        jolt.ConvertTo(Vector3.new(0,0,0), true),
+        ffi.cast("const struct JPH_Shape *", Jolt.EmptyShape), -- Define body with no/empty shape so Drawable can handle changing of shape during runtime
+        Jolt.ConvertTo(Vector3.new(0,0,0), true),
         nil,
         2,
         0
     )
 
-    local Body = joltLib.JPH_BodyInterface_CreateAndAddBody(World.Interface, DefaultSettings, jolt.JPH_Activation_Activate)
+    local Body = joltLib.JPH_BodyInterface_CreateAndAddBody(World.Interface, DefaultSettings, Jolt.JPH_Activation_Activate)
 
     local BodyObject = {
         BodyID = Body,
@@ -196,11 +219,18 @@ function jolt.AddBody(World, Dynamic)
         local Velocity = ffi.new("JPH_Vec3")
         joltLib.JPH_Body_GetLinearVelocity(BodyPtr(BodyObject), Velocity)
 
-        return jolt.ConvertFrom(Velocity, "Vec3")
+        return Jolt.ConvertFrom(Velocity, "Vec3")
+    end
+
+    function BodyObject:SetIdentifier(UUID)
+        Jolt.IdentifierLookup[BodyObject.BodyID] = {
+            Body = BodyObject,
+            ObjectID = UUID
+        }
     end
 
     function BodyObject:SetVelocity(Velocity)
-        local JoltV = jolt.ConvertTo(Velocity)
+        local JoltV = Jolt.ConvertTo(Velocity)
 
         joltLib.JPH_Body_SetLinearVelocity(BodyPtr(BodyObject), ffi.cast("const JPH_Vec3*", JoltV))
         BodyObject:Activate()
@@ -210,11 +240,11 @@ function jolt.AddBody(World, Dynamic)
         local AngularVelocity = ffi.new("JPH_Vec3")
         joltLib.JPH_Body_GetAngularVelocity(BodyPtr(BodyObject), AngularVelocity)
 
-        return jolt.ConvertFrom(AngularVelocity, "Vec3")
+        return Jolt.ConvertFrom(AngularVelocity, "Vec3")
     end
 
     function BodyObject:SetAngularVelocity(Velocity)
-        local JoltA = jolt.ConvertTo(Velocity)
+        local JoltA = Jolt.ConvertTo(Velocity)
 
         return joltLib.JPH_Body_SetAngularVelocity(BodyPtr(BodyObject), JoltA)
     end
@@ -244,17 +274,17 @@ function jolt.AddBody(World, Dynamic)
         RealPosition.z = Position.z
 
         --joltLib.JPH_BodyInterface_SetPosition(BodyObject.World.Interface, BodyObject.BodyID, RealPosition, jolt.JPH_Activation_Activate)
-        joltLib.JPH_BodyInterface_SetPositionAndRotation(BodyObject.World.Interface, BodyObject.BodyID, RealPosition, ffi.cast("const struct JPH_Quat*", Quaternion), jolt.JPH_Activation_Activate)
+        joltLib.JPH_BodyInterface_SetPositionAndRotation(BodyObject.World.Interface, BodyObject.BodyID, RealPosition, ffi.cast("const struct JPH_Quat*", Quaternion), Jolt.JPH_Activation_Activate)
     end
 
     function BodyObject:AddForce(Vector)
-        local JoltF = jolt.ConvertTo(Vector)
+        local JoltF = Jolt.ConvertTo(Vector)
 
         joltLib.JPH_BodyInterface_AddForce(BodyObject.World.Interface, BodyObject.BodyID, JoltF)
     end
 
     function BodyObject:AddTorque(Vector)
-        local JoltF = jolt.ConvertTo(Vector)
+        local JoltF = Jolt.ConvertTo(Vector)
 
         joltLib.JPH_BodyInterface_AddTorque(BodyObject.World.Interface, BodyObject.BodyID, JoltF)
     end
@@ -289,35 +319,38 @@ function jolt.AddBody(World, Dynamic)
     return BodyObject
 end
 
-function jolt.ChangeBodyShape(Body, Shape)
-    joltLib.JPH_BodyInterface_SetShape(Body.World.Interface, Body.BodyID, Shape, true, jolt.JPH_Activation_DontActivate)
+function Jolt.ChangeBodyShape(Body, Shape)
+    joltLib.JPH_BodyInterface_SetShape(Body.World.Interface, Body.BodyID, Shape, true, Jolt.JPH_Activation_DontActivate)
 end
 
 -- Play it safe, destroy the body before adding it to a new physicssystem
-function jolt.DestroyBody(Body)
+function Jolt.DestroyBody(Body)
     print("Remove body")
+
+    Jolt.IdentifierLookup[Body.BodyID] = nil
 
     joltLib.JPH_BodyInterface_RemoveAndDestroyBody(Body.World.Interface, Body.BodyID)
     table.clear(Body)
     Body.Unrefed = true
 end
 
-function jolt.DestroyWorld(World)
+function Jolt.DestroyWorld(World)
     joltLib.JPH_PhysicsSystem_Destroy(World.System)
+    joltLib.JPH_ContactListener_Destroy(World.ContactListener)
 end
 
-function jolt.DestroyShape(Shape)
+function Jolt.DestroyShape(Shape)
     joltLib.JPH_Shape_Destroy(ffi.cast("struct JPH_Shape *", Shape))
 end
 
-function jolt.StepPhysicsWorld(DeltaTime, CollisionSteps, World)
-    joltLib.JPH_PhysicsSystem_Update(World.System, DeltaTime, CollisionSteps, jolt.Allocator, jolt.JobSystem);
+function Jolt.StepPhysicsWorld(DeltaTime, CollisionSteps, World)
+    joltLib.JPH_PhysicsSystem_Update(World.System, DeltaTime, CollisionSteps, Jolt.Allocator, Jolt.JobSystem);
 end
 
-function jolt.Destroy()
+function Jolt.Destroy()
     joltLib.JPH_UnregisterTypes()
     joltLib.JPH_DestroyFactory()
-    joltLib.JPH_JobSystem_Destroy(jolt.JobSystem)
+    joltLib.JPH_JobSystem_Destroy(Jolt.JobSystem)
 end
 
-return jolt
+return Jolt
