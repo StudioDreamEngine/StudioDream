@@ -152,14 +152,14 @@ end
 
 local ImageEyes = love.graphics.newImage("Assets/Templates/ImageEyes.png")
 
-function ViewportManager.CreateAdornBillboard(Love2dImage)
+function ViewportManager.CreateAdornBillboard(Love2dImage,StartPos)
     local BillboardNode = Runtime.Nodes.Get("Billboard")
     local Billboard = {}
 
     Billboard.Drawable, Billboard.CanvasIdentifier = BillboardNode.CreateBillboard(Love2dImage)
     Billboard.Drawable.material:UpdateMaterial()
 
-    Billboard.Position = Vector3.new(0,0,0)
+    Billboard.Position = StartPos or Vector3.new(0,0,0)
 
     Billboard.UUID = CreateUUID()
 
@@ -175,6 +175,10 @@ function ViewportManager.CreateAdornBillboard(Love2dImage)
     function Billboard:Destroy()
         Runtime.Backend3D.UnregisterAdorn(Billboard.UUID)
         table.clear(Billboard)
+    end
+
+    function Billboard:ChangeImage(Image)
+        BillboardNode.ChangeCanvas(Billboard.Drawable,Image)
     end
 
     return Billboard

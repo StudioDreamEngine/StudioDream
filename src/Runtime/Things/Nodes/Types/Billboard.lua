@@ -59,10 +59,16 @@ function BillboardClass.GetQuadMesh(sx, sy, u1, v1, u2, v2)
 	return mesh
 end
 
+function BillboardClass.ChangeCanvas(Material,Canvas)
+	local Buffer = Runtime.Resources.CreateBuffer(Canvas)
+	Material.material:SetColorTexture(Buffer)
+	Material.material:UpdateMaterial()
+end
+
 function BillboardClass.CreateBillboard(Canvas)
     local Drawable = Runtime.Backend3D.CreateAdorn("BillboardClass")
     local Material = Runtime.Things.New("Material")
-
+	
     print("Create buffer")
 
     local Buffer = Runtime.Resources.CreateBuffer(Canvas)
