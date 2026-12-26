@@ -15,7 +15,11 @@ function ToolManager.GetCenter(Objects)
 
     ---@param Selection Transformable3D
     for _, Selection in pairs(Objects) do
-        VectorAverage = VectorAverage + Selection.Object.Position
+        if Selection.Object:IsA("Transformable3D") then
+            VectorAverage = VectorAverage + Selection.Object.Position
+        elseif Selection.Object:IsA("Model") then
+            VectorAverage = VectorAverage + Selection.Object:GetPivot().Position
+        end
     end
 
    return VectorAverage / table.length(Objects)
@@ -26,7 +30,7 @@ function ToolManager.SetupSelection()
     table.clear(Selecting)
 
     for _, Select in pairs(Studio.Editor3D.Selecting) do
-        if Select:IsA("Transformable3D") then
+        if Select:IsA("Transformable3D") or Select:IsA("Model") then
             table.insert(Selecting, { Object = Select, Difference = nil })
         end
     end
@@ -34,9 +38,15 @@ function ToolManager.SetupSelection()
     local Center = ToolManager.GetCenter(Selecting)
 
     for _, Select in pairs(Selecting) do
-        Select.Difference = Select.Object.Position - Center
-        Select.OriginalTransform = Select.Object.Transform
-        Select.Rotation = Select.OriginalTransform:GetBasis()
+        if Select.Object:IsA("Transformable3D") then
+            Select.Difference = Select.Object.Position - Center
+            Select.OriginalTransform = Select.Object.Transform
+            Select.Rotation = Select.OriginalTransform:GetBasis()
+        elseif Select.Object:IsA("Model") then
+            Select.Difference = Select.Object:GetPivot().Position - Center
+            Select.OriginalTransform = Select.Object:GetPivot()
+            Select.Rotation = Select.OriginalTransform:GetBasis()
+        end
     end
 
     Origin = Center
@@ -47,7 +57,11 @@ function ToolManager.ChangeTransform(NewTransform)
     SelectionProxy:SetTransform(Transform3D.FromPosition(Origin) * NewTransform)
 
     for _, Select in pairs(Selecting) do
-        Select.Object:SetTransform(SelectionProxy.Transform * Transform3D.FromPosition(Select.Difference) * Select.Rotation)
+        if Select.Object:IsA("Transformable3D") then
+            Select.Object:SetTransform(SelectionProxy.Transform * Transform3D.FromPosition(Select.Difference) * Select.Rotation)
+        elseif Select.Object:IsA("Model") then
+            Select.Object:PivotTo(SelectionProxy.Transform * Transform3D.FromPosition(Select.Difference) * Select.Rotation)
+        end
     end
 end
 
@@ -65,7 +79,7 @@ function ToolManager.Init()
     ChosenTool = nil
 
     Studio.Editor3D.OnSelect:Connect(function(Thing)
-        if Thing:IsA("Transformable3D") then
+        if Thing:IsA("Transformable3D") or Thing:IsA("Model") then
             LatestSelection = Thing
 
             ToolManager.Select()
@@ -108,6 +122,7 @@ function ToolManager.Select()
     ToolManager.CleanupTool()
 
     CurrentTool = ChosenTool
+
     if (not CurrentTool) then return end
 
     if CurrentTool.SingleSelect then
@@ -115,6 +130,14 @@ function ToolManager.Select()
     else
         ToolManager.SetupSelection()
         CurrentTool.Selection = SelectionProxy
+    end
+
+    if CurrentTool.Selection and CurrentTool.IsScale and CurrentTool.Selection:IsA("Model") then
+
+        CurrentTool.Selection = nil
+        CurrentTool = nil
+        
+        return
     end
 
     CurrentTool.SetupSelection = ToolManager.SetupSelection

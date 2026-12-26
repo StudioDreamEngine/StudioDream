@@ -23,15 +23,26 @@ end
 function Model:GetPivot()
     local positionSum = Vector3.new(0,0,0)
     local numParts = 0
+    local Rotation
 
     for i, part in pairs(self:GetDescendants()) do
         if part:IsA("Transformable3D") then
             numParts += 1
             positionSum += part.Position
+
+            if not Rotation then
+                Rotation = part.Transform
+            end
         end
     end
 
-    return Transform3D.FromPosition(positionSum / numParts)
+    if numParts == 0 then
+        return Transform3D.Identity
+    end
+
+    local RotOnly = Transform3D.FromPosition(-Rotation.Position)*Rotation
+
+    return Transform3D.FromPosition(positionSum / numParts) * RotOnly
 end
 
 function Model:PivotTo(Transform)

@@ -185,4 +185,6 @@ function Transform3D.FromString(Text) -- also need to figure out a good way to i
     return Transform3D.FromPosition((tonumber(SplitText[1]) or DefaultNumber),(tonumber(SplitText[2]) or DefaultNumber),(tonumber(SplitText[3]) or DefaultNumber))*Transform3D.FromAngle(ToRad.X,ToRad.Y,ToRad.Z)
 end
 
+Transform3D.Identity = Transform3D.FromPosition(0,0,0)
+
 return Transform3D
