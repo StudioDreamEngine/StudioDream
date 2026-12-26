@@ -69,7 +69,7 @@ function BillboardClass.CreateBillboard(Canvas)
     local Drawable = Runtime.Backend3D.CreateAdorn("BillboardClass")
     local Material = Runtime.Things.New("Material")
 	
-    print("Create buffer")
+    --print("Create buffer")
 
     local Buffer = Runtime.Resources.CreateBuffer(Canvas)
     Material:SetColorTexture(Buffer)
