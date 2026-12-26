@@ -62,6 +62,18 @@ function Jolt.GetEmptyShape()
     return ffi.cast("struct JPH_Shape *", Jolt.EmptyShape)
 end
 
+local function ContactCallback(BodyID1, BodyID2, Event)
+    local Object1, Object2 = Runtime.Things.Get(BodyID1), Runtime.Things.Get(BodyID2)
+
+    if Object1:IsA("Drawable3D") then
+        Object1[Event]:Invoke(Object2)
+    end
+
+    if Object2:IsA("Drawable3D") then
+        Object2[Event]:Invoke(Object1)
+    end
+end
+
 -- Create basic systems needed for jolt, as per the joltc hello world
 function Jolt.Init()   
     printVerbose("Initalizing jolt")
@@ -104,21 +116,20 @@ function Jolt.Init()
             return 1
         end,
         OnContactAdded = function(_, body1, body2, _, _)
+            printVerbose("Added")
+
             local _, BodyID1 = Jolt.GetBodyFromID(joltLib.JPH_Body_GetID(body1))
             local _, BodyID2 = Jolt.GetBodyFromID(joltLib.JPH_Body_GetID(body2))
 
-            local Object1, Object2 = Runtime.Things.Get(BodyID1), Runtime.Things.Get(BodyID2)
-
-            if Object1:IsA("Drawable3D") then
-                Object1.OnContact:Invoke(Object2)
-            end
-
-            if Object2:IsA("Drawable3D") then
-                Object2.OnContact:Invoke(Object1)
-            end
+            ContactCallback(BodyID1, BodyID2, "ContactStarted")
         end,
-        OnContactRemoved = function(...)
-            print(...)
+        OnContactRemoved = function(_, SubShapePair)
+            printVerbose("Removed")
+
+            local _, BodyID1 = Jolt.GetBodyFromID(SubShapePair.Body1ID)
+            local _, BodyID2 = Jolt.GetBodyFromID(SubShapePair.Body2ID)
+
+            ContactCallback(BodyID1, BodyID2, "ContactStopped")
         end,
         OnContactPersisted = function(...) end
     })

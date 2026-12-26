@@ -26,7 +26,8 @@ function Drawable3D:new()
     self.Velocity = Vector3.zero
     self.RotationalVelocity = Vector3.zero
 
-    self.OnContact = Signal:New("OnContact")
+    self.ContactStarted = Signal:New("OnContactStarted")
+    self.ContactStopped = Signal:New("OnContactStopped")
 
     self.MaterialDirty = true -- Previous dirty number for the material
 

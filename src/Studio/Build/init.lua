@@ -60,7 +60,7 @@ function Build.BuildProject()
     local TargetBuild = Platform.IsWindows and "Windows" or "Linux"
 
     if (not love.filesystem.isFused()) then
-        print("Can only build projects in fused mode.")
+        warn("Can only build projects if the current StudioDream instance was built")
         return
     end
 

@@ -1,6 +1,7 @@
 -- Moveable axis control
 local Things = Runtime.Things
 local Resources = Runtime.Resources
+local RuntimeService = Runtime.Services.Service("RuntimeService") ---@class RuntimeService
 
 ---@class Audio: Thing
 local Audio = Things.Extend("Thing")
@@ -17,6 +18,8 @@ function Audio:new()
     self.Playing = false
     self.DoesLoop = false
     self.Volume = 100
+
+    self.Autoplay = false
 
     self.AbsoluteVolume = 1
 
@@ -36,6 +39,12 @@ function Audio:new()
     self._EffectsConnections = {}
 
     self.StoppedPlaying = Signal:New("AudioStopplaying")
+
+    RuntimeService.OnRunning:ConnectOnce(function()
+        if self.Autoplay then
+            self:Play()
+        end
+    end)
 end
 
 function Audio:DefineAPI()
@@ -45,10 +54,10 @@ function Audio:DefineAPI()
 
     self.Proxy.Property("Resource Resource")
     self.Proxy.Property("number Duration", "number TimePosition", "number Loudness")
-    self.Proxy.Property("number Volume","number Velocity")
+    self.Proxy.Property("number Volume","number Velocity", "boolean Autoplay")
     self.Proxy.Property("boolean DoesLoop","boolean IsSpaceRelative","number SpaceMaxDistance")
 
-    self.Proxy.Group("Audio","Resource","Duration","Volume","DoesLoop")
+    self.Proxy.Group("Audio","Resource","Duration","Volume","DoesLoop", "Autoplay")
     self.Proxy.Icon("Audio")
 
     self.Proxy.Group("Space","IsSpaceRelative","SpaceMaxDistance")
