@@ -170,11 +170,15 @@ function Particle3D:OnRemove()
 end
 
 function Particle3D:SetTimeScale(Number)
+    local Old = self.TimeScale
     self.TimeScale = Number
 
+    if Old == 0 then return end
+
     for i,v in pairs(self.Particles) do
-        v.CreationTick = math.abs((v.CreationTick*(-self.TimeScale))*self.TimeScale)
+        v.CreationTick = (v.CreationTick/Old)*self.TimeScale
     end
+    self.ParticleTick = (self.ParticleTick/Old)*self.TimeScale
 end
 
 function Particle3D:GetTickScaled()
