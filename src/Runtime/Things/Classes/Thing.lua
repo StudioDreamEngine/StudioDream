@@ -69,14 +69,14 @@ function Thing:DefineAPI()
 
     self.Proxy.Property("Thing Parent", "string Name", "boolean Debug")
     self.Proxy.PropertyAccess("Resource Scene")
-    self.Proxy.PropertyAccess("string ClassName")
+    self.Proxy.PropertyAccess("string ClassName", "string UUID")
     
     self.Proxy.SetReadOnly("ClassName")
     self.Proxy.SetReadOnly("Scene")
 
     self.Proxy.TypeDef("Parent <table: Thing>")
 
-    self.Proxy.Group("General", "Parent", "Name", "Debug", "Scene", "ClassName")
+    self.Proxy.Group("General", "Parent", "Name", "Debug", "Scene", "ClassName", "UUID")
 
     self.Proxy.Icon("Unkown")
     --self.Proxy.RegisterProxy("GetChildren", "GetDescendants")

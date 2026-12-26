@@ -104,7 +104,18 @@ function Jolt.Init()
             return 1
         end,
         OnContactAdded = function(_, body1, body2, _, _)
-            print(body1, body2)
+            local _, BodyID1 = Jolt.GetBodyFromID(joltLib.JPH_Body_GetID(body1))
+            local _, BodyID2 = Jolt.GetBodyFromID(joltLib.JPH_Body_GetID(body2))
+
+            local Object1, Object2 = Runtime.Things.Get(BodyID1), Runtime.Things.Get(BodyID2)
+
+            if Object1:IsA("Drawable3D") then
+                Object1.OnContact:Invoke(Object2)
+            end
+
+            if Object2:IsA("Drawable3D") then
+                Object2.OnContact:Invoke(Object1)
+            end
         end,
         OnContactRemoved = function(...)
             print(...)
@@ -317,6 +328,14 @@ function Jolt.AddBody(World, Dynamic)
     end
 
     return BodyObject
+end
+
+function Jolt.GetBodyFromID(BodyID)
+    local Result = Jolt.IdentifierLookup[BodyID]
+
+    if Result then
+        return Result.Body, Result.ObjectID 
+    end
 end
 
 function Jolt.ChangeBodyShape(Body, Shape)
