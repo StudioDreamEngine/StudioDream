@@ -19,6 +19,9 @@ function Particle3D:new()
     self.ParticleTick = os.clock()
 
     self.Active = true
+    self.DeltaTime = 0
+
+    self.TimeScale = 1
 
     if Runtime.GetMode() == "Studio" then
         local LightImage = Runtime.Resources.LoadResourceFromIdentifier("Internal/Particle.png")
@@ -31,14 +34,12 @@ function Particle3D:DefineAPI()
 
     self.Proxy.Icon("Particle3D")
 
-    self.Proxy.Property("Vector3 Spread","Vector3 RandomSpread","Vector3 Gravity","boolean Active","Resource Resource")
-    self.Proxy.Group("Particle", "Spread","RandomSpread","Gravity","Resource")
+    self.Proxy.Property("Vector3 Spread","Vector3 RandomSpread","Vector3 Gravity","boolean Active","Resource Resource","number TimeScale")
+    self.Proxy.Group("Particle", "Spread","RandomSpread","Gravity","Resource","TimeScale")
     self.Proxy.Group("Transform","Active")
 
-    self.Proxy.TypeDef("Spread <table: Vector3>")
-    self.Proxy.TypeDef("RandomSpread <table: Vector3>")
-    self.Proxy.TypeDef("Gravity <table: Vector3>")
-    self.Proxy.TypeDef("Active <boolean: Active>")
+    self.Proxy.TypeDef("Spread <table: Vector3>","Gravity <table: Vector3>","RandomSpread <table: Vector3>")
+    self.Proxy.TypeDef("Active <boolean>","TimeScale <boolean>")
 
     self.Proxy.MakeCreatable()
 end
@@ -55,7 +56,7 @@ function Particle3D:createParticle()
     local SelfParticle3D = self
     local ImageThing = self.ParticleImage or Runtime.Resources.LoadResourceFromIdentifier("Assets/Templates/ImageTemplate.png")
     Particle.Billboard = Runtime.Renderer.ViewportManager.CreateAdornBillboard(ImageThing,self.Transform.Position)
-    Particle.CreationTick = os.clock()
+    Particle.CreationTick = self:GetTickScaled()
     Particle.Billboard:Update()
 
     function Particle:CalculateVelocity()
@@ -119,7 +120,7 @@ end
 
 function Particle3D:UpdateParticles(dt)
     for i,v in pairs(self.Particles) do
-        if not v:Overtime(os.clock(),self.LifeTime) then
+        if not v:Overtime(self:GetTickScaled(),self.LifeTime) then
             v.Velocity = v.Velocity + self.Gravity * dt
             v:SetTransform(Transform3D.FromPosition(v.Billboard.Position+v.Velocity*dt))
             v:Update()
@@ -168,13 +169,19 @@ function Particle3D:OnRemove()
     end
 end
 
+function Particle3D:GetTickScaled()
+    return os.clock()*self.TimeScale
+end
+
 function Particle3D:Update(dt)
     Particle3D.super.Update(self, dt)
+    
+    self.DeltaTime = self.TimeScale * dt
 
-    self:UpdateParticles(dt)
+    self:UpdateParticles(self.DeltaTime)
 
-    if os.clock()-self.ParticleTick >= 1 and self.Active then
-        self.ParticleTick = os.clock()
+    if self:GetTickScaled()-self.ParticleTick >= 1 and self.Active then
+        self.ParticleTick = self:GetTickScaled()
         self:Emit(self.Rate)
     end
 
