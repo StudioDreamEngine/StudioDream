@@ -5,6 +5,8 @@ Scale.SingleSelect = true -- For now
 
 local ScaleControl ---@class ScaleControl
 
+Scale.IsScale = true
+
 -- miklitus
 local Info = {
     OgScale = Vector3.zero,
@@ -24,6 +26,10 @@ local function EndDrag()
 end
 
 function Scale.Init(Snap)
+    print(Scale.Selection)
+    if Scale.Selection:IsA("Model") then
+        print("it is!")
+    end
     ScaleControl = Things.Create("ScaleControl") {
         Parent = Things.RenderRoot
     }
@@ -57,8 +63,7 @@ function Scale.Update()
 end
 
 function Scale.Destroy()
-    ScaleControl:Destroy()
-    ScaleControl = nil
+    ScaleControl = ScaleControl:Destroy()
 end
 
 return Scale
