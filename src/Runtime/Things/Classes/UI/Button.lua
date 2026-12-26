@@ -1,6 +1,5 @@
 local Things = Runtime.Things
 
--- My idea for this is someth like the list layouts, using the constraint system
 ---@class Button: Thing
 local Button = Things.Extend("BaseGui")
 

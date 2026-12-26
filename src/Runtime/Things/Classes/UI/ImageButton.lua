@@ -1,6 +1,5 @@
 local Things = Runtime.Things
 
--- My idea for this is someth like the list layouts, using the constraint system
 ---@class ImageButton: Image2D
 local ImageButton = Things.Extend("Image2D")
 

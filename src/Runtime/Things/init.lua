@@ -72,8 +72,7 @@ function Things.CreateApiDump()
         end)
 
         if (not Success) then
-            print(Message)
-            error("Failed to create API dump for "..Class..", make sure the class is properly formatted, error reported in log.")
+            error("Failed to create API dump for "..Class..", make sure the class is properly formatted, "..Message)
         end
     end
 end
@@ -172,7 +171,7 @@ end
 function Things.SetProperty(Object, Index, Value)
 
     if not Things.ValidateReadOnly(Object,Index) then
-        local ErrorString = "This property is for read only!"
+        local ErrorString = "This property is read only!"
         return false, ErrorString
     end
 
