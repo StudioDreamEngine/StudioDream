@@ -74,11 +74,11 @@ function Particle3D:createParticle()
     end
 
     function Particle:Destroy(doesRemove)
-        Particle.Billboard:Destroy()
         if not doesRemove then
             table.remove(SelfParticle3D.Particles,table.find(SelfParticle3D.Particles,Particle))
         end
         SelfParticle3D = nil
+        Particle.Billboard:Destroy()
         table.clear(Particle)
     end
 
@@ -169,8 +169,17 @@ function Particle3D:OnRemove()
     end
 end
 
+function Particle3D:SetTimeScale(Number)
+    self.TimeScale = Number
+
+    for i,v in pairs(self.Particles) do
+        v.CreationTick = math.abs((v.CreationTick*(-self.TimeScale))*self.TimeScale)
+    end
+end
+
 function Particle3D:GetTickScaled()
-    return os.clock()*self.TimeScale
+    local Original = os.clock()
+    return Original*self.TimeScale
 end
 
 function Particle3D:Update(dt)
