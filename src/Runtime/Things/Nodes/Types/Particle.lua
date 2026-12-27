@@ -3,7 +3,7 @@ local Particle = Object:extend()
 function Particle:new(Particle3D)
     self.ParticleOwner = Particle3D
 
-    local ImageThing = Particle3D.ParticleImage or Runtime.Resources.LoadResourceFromIdentifier("Assets/Templates/ImageTemplate.png")
+    local ImageThing = Particle3D.ParticleImage or Runtime.Resources.LoadResourceFromIdentifier("Internal/Templates/ImageTemplate.png")
     self.Billboard = Runtime.Renderer.ViewportManager.CreateAdornBillboard(ImageThing,Particle3D.Transform.Position)
     self.Billboard:Update()
 end

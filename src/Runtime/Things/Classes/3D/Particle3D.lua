@@ -56,26 +56,31 @@ function Particle3D:createParticle()
     return Particled
 end
 
-function Particle3D:UpdateResources()
+function Particle3D:UpdateVelocity()
     for i,v in pairs(self.Particles) do
         v:CalculateVelocity()
+    end
+end
+
+function Particle3D:UpdateResource()
+    for i,v in pairs(self.Particles) do
         v.Billboard:ChangeImage(self.ParticleImage)
     end
 end
 
 function Particle3D:SetSpeed(Number)
     self.Speed = Vec
-    self:UpdateResources()
+    self:UpdateVelocity()
 end
 
 function Particle3D:SetRandomSpread(Vec)
     self.RandomSpread = Vec
-    self:UpdateResources()
+    self:UpdateVelocity()
 end
 
 function Particle3D:SetSpread(Vec)
     self.Spread = Vec
-    self:UpdateResources()
+    self:UpdateVelocity()
 end
 
 function Particle3D:UpdateParticles(dt)
@@ -104,7 +109,7 @@ function Particle3D:SetResource(Identifier)
     self.ParticleImage, self.Resource = Runtime.Resources.LoadResourceFromIdentifier(Identifier, self.UUID, "Image")
     if (not self.ParticleImage) then return end
 
-    self:UpdateResources()
+    self:UpdateResource()
 end
 
 function Particle3D:ActiveParticles()

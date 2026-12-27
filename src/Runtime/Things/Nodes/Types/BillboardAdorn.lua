@@ -5,6 +5,8 @@ function Adorn:new(Love2dImage,StartPos)
     self.Drawable, self.CanvasIdentifier = BillboardNode.CreateBillboard(Love2dImage)
     self.Drawable.material:UpdateMaterial()
     
+    self.RenderType = "Billboard"
+
     self.Position = StartPos or Vector3.new(0,0,0)
 
     self.UUID = CreateUUID()
@@ -12,10 +14,16 @@ function Adorn:new(Love2dImage,StartPos)
     Runtime.Backend3D.RegisterAdorn(self.Drawable,self.UUID)
 end
 
+function Adorn:RenderTypes(Env)
+    if self.RenderType == "Billboard" then
+        BillboardNode.UpdateTransform(self, self.Position, Env)
+    end
+end
+
 function Adorn:Update()
     local Env = Runtime.Things.Root:GetEnvironment()
     if Env then
-        BillboardNode.UpdateTransform(self, self.Position, Env)
+        self:RenderTypes(Env)
     end
 end
 
