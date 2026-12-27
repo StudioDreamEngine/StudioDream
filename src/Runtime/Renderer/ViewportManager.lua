@@ -174,6 +174,7 @@ function ViewportManager.CreateAdornBillboard(Love2dImage,StartPos)
 
     function Billboard:Destroy()
         Runtime.Backend3D.UnregisterAdorn(Billboard.UUID)
+        Billboard.Drawable.material = Billboard.Drawable.material:Destroy()
         table.clear(Billboard)
     end
 

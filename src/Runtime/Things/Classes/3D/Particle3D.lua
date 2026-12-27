@@ -34,18 +34,19 @@ function Particle3D:DefineAPI()
 
     self.Proxy.Icon("Particle3D")
 
-    self.Proxy.Property("Vector3 Spread","Vector3 RandomSpread","Vector3 Gravity","boolean Active","Resource Resource","number TimeScale")
-    self.Proxy.Group("Particle", "Spread","RandomSpread","Gravity","Resource","TimeScale")
+    self.Proxy.Property("Vector3 Spread","Vector3 RandomSpread","Vector3 Gravity","boolean Active","Resource Resource","number TimeScale","number Rate")
+    self.Proxy.Group("Particle", "Spread","RandomSpread","Gravity","Resource","TimeScale","Rate")
     self.Proxy.Group("Transform","Active")
 
     self.Proxy.TypeDef("Spread <table: Vector3>","Gravity <table: Vector3>","RandomSpread <table: Vector3>")
-    self.Proxy.TypeDef("Active <boolean>","TimeScale <boolean>")
+    self.Proxy.TypeDef("Active <boolean>","TimeScale <boolean>","Rate <number>")
 
     self.Proxy.MakeCreatable()
 end
 
 function Particle3D:Emit(Number)
     for i=1,Number do
+        love.timer.sleep(0.0000001)
         self:createParticle()
     end
 end
@@ -80,6 +81,7 @@ function Particle3D:createParticle()
         SelfParticle3D = nil
         Particle.Billboard:Destroy()
         table.clear(Particle)
+        Particle = nil
     end
 
     function Particle:Overtime(Tick,Time)
