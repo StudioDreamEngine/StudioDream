@@ -15,6 +15,7 @@ function Viewport:new()
     self.RenderContainer = nil -- idk what to name this
 
     self.UseMSAA = true
+    self.UseMat = false
     self.UseBuffer = false
     self.FilterType = Enum.FilterType.Linear
 
@@ -114,12 +115,20 @@ function Viewport:CreateNew()
         self.StencilCanvas:release()
     end
 
+    if self.MatCanvas then
+        self.MatCanvas:release()
+    end
+
     if self.BufferCanvas then
         self.BufferCanvas:release()
         self.BufferCanvas = nil
     end
 
-    self.ViewportCanvas, self.BufferCanvas, self.StencilCanvas = Renderer.ViewportManager.CreateViewport(self, self.AbsoluteSize, self.UseMSAA, self.UseBuffer)
+    self.ViewportCanvas, self.BufferCanvas, self.StencilCanvas, self.MatCanvas = Renderer.ViewportManager.CreateViewport(self, self.AbsoluteSize, {
+        MSAA = self.UseMSAA, 
+        Buffer = self.UseBuffer,
+        Mat = self.UseMat
+    })
     self.ViewportCanvas:setFilter(self.FilterType, self.FilterType)
 
     -- Update buffer

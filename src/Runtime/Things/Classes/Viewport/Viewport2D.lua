@@ -14,6 +14,8 @@ function Viewport2D:new()
     self.Hovering = nil
     self.RenderClient = nil
 
+    self.UseMat = true
+
     self.CurrentOrder = 0
 end
 

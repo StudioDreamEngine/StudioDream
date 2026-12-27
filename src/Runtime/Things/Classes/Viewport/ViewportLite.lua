@@ -8,6 +8,7 @@ function ViewportLite:new()
     ViewportLite.super.new(self)
 
     self.MousePosition = Vector2.zero
+    self.ViewportShader = Runtime.Backend2D.GetFinalShader()
 
     self.TopLayer = {}
     self.Hovering = nil

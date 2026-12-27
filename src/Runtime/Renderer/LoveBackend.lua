@@ -4,6 +4,10 @@ local Backend = {}
 local ShaderFolder = "Assets/Shaders/"
 Backend.InterfaceShader = love.graphics.newShader(ShaderFolder.."Interface.glsl")
 
+Backend.GetFinalShader = function()
+    return love.graphics.newShader(ShaderFolder.."Final.glsl")
+end
+
 local StencilCandidates = {
     "stencil8",
     "depth24stencil8",
@@ -122,12 +126,13 @@ function Backend.SetColor(Color, Transparency)
     love.graphics.setColor(Color.R, Color.G, Color.B, Transparency or Color.A)
 end
 
-function Backend.NewCanvas(Size, Stencil, UseMSAA, UseBuffer)
+function Backend.NewCanvas(Size, Stencil, UseMSAA, UseBuffer, UseMat)
     local StencilCanvas = (Stencil and StencilFormat) and love.graphics.newCanvas(Size.X, Size.Y, { format = StencilFormat, msaa = UseMSAA and 4 })
+    local MatCanvas = UseMat and love.graphics.newCanvas(Size.X, Size.Y, {format="rg8"})
 
     return love.graphics.newCanvas(Size.X, Size.Y, {
         msaa = UseMSAA and 4
-    }), (UseBuffer and love.graphics.newCanvas(Size.X, Size.Y) or nil), StencilCanvas
+    }), (UseBuffer and love.graphics.newCanvas(Size.X, Size.Y) or nil), StencilCanvas, MatCanvas
 end
 
 function Backend.GetCanvas()
