@@ -47,15 +47,15 @@ function ViewportManager.GetRootViewport()
 end
 
 -- Create a canvas object
-function ViewportManager.CreateViewport(Viewport, Size, UseMSAA, UseBuffer)
+function ViewportManager.CreateViewport(Viewport, Size, Flags)
     if Size.X < 10 or Size.Y < 10 then
         Size = Vector2.one * 2
     end
 
-    local Canvas, Buffer, Stencil = Runtime.Backend2D.NewCanvas(Size, true, UseMSAA, UseBuffer)
+    local Canvas, Buffer, Stencil, Mat = Runtime.Backend2D.NewCanvas(Size, true, Flags.MSAA, Flags.Buffer, Flags.Mat)
 
     ViewportManager.Viewports[Viewport.UUID] = Viewport
-    return Canvas, Buffer, Stencil--, Mask
+    return Canvas, Buffer, Stencil, Mat
 end
 
 function ViewportManager.UnregisterViewport(Viewport)
