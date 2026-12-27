@@ -153,6 +153,7 @@ end
 function Drawable3D:UpdatePhysicsShape()
     local Data = {}
     Data.Size = self.Size
+    Data.Mesh = self.Drawable
 
     self.Physics.Shape = Jolt.CreateShape(self.PhysicalShape, Data)
     self:UpdateBodyShape()
@@ -166,7 +167,8 @@ end]]
 
 -- Change the actual body shape of the jolt body if needed
 function Drawable3D:UpdateBodyShape()
-    if (not self.Physics.Body) then return end
+    print("Start update")
+    if (not self.Physics.Body) then print("Cannot update body shape: no physics body found") return end
 
     local TargetShape = Jolt.GetEmptyShape()
 
@@ -174,7 +176,9 @@ function Drawable3D:UpdateBodyShape()
         TargetShape = self.Physics.Shape or TargetShape
     end
 
+    print("Change shape")
     Jolt.ChangeBodyShape(self.Physics.Body, TargetShape)
+    print("Done")
 end
 
 function Drawable3D:SetScale(NewScale)
@@ -197,8 +201,6 @@ function Drawable3D:UpdateMatrix()
 
     if self.Physics.Body then
         self:UpdatePhysicsTransform()
-    else
-        printVerbose("Did not update physics body")
     end
 end
 

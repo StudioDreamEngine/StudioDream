@@ -8,7 +8,6 @@ Rendered = 0
 
 function ViewportManager.Init()
     ViewportManager.Viewports = {}
-    ViewportManager.AdornViewports = {}
 
     LoveEvents.Resize:Connect(function(w,h)
         --printVerbose("Resize detected, Updating Window decorations...")

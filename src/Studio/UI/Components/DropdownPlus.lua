@@ -175,7 +175,7 @@ function DropdownPlus.new(Choices, FakeParent, Size)
             DropdownObject.Container:SetVisible(Visible)
             DropdownObject.MajorParent:SetPivot(Vector2.new(0,Visible and 0 or 1))
             DropdownObject.MajorParent:SetActive(Visible)
-            printVerbose("DropdownObject MajorParent SetActive (2)")
+            --printVerbose("DropdownObject MajorParent SetActive (2)")
         end)
         --printVerbose("Move completed")
     end

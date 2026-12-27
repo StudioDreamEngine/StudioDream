@@ -195,7 +195,7 @@ function Things.SetProperty(Object, Index, Value)
         xpcall(function()
             HasSetter(Object, Value)
         end, function(Error)
-            print("Failed set property "..Index.." for: "..Object.."! "..Error)
+            print("Failed set property "..Index.." for: "..tostring(Object).."! "..Error)
         end)
     else
         Object[Index] = Value
@@ -208,15 +208,15 @@ function Things.SetProperty(Object, Index, Value)
 end
 
 function Things.SetPropertyMassive(Objects, Index, Value)
-    xpcall(function()
+    --xpcall(function()
         for _, Object in pairs(Objects) do
             if Object.Proxy.Serializable[Index] then
                 Things.SetProperty(Object, Index, Value)
             end
         end
-    end, function(Error)
-        print(debug.traceback("Failed set massive property " .. Index .. ": " .. Error))
-    end)
+    --end, function(Error)
+    --    print(debug.traceback("Failed set massive property " .. Index .. ": " .. Error))
+    --end)
 end
 
 function Things.IsPropertiesTheSame(Things, CheckProperty)

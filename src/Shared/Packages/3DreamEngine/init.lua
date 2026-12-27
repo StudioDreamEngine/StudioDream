@@ -87,7 +87,6 @@ LoadSub("render")
 LoadSub("renderLight")
 LoadSub("renderGodrays")
 LoadSub("jobs")
-LoadSub("particleSystem")
 printVerbose("3DreamEngine: Finished Loading SubModules")
 
 --file loader

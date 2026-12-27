@@ -63,14 +63,20 @@ function Jolt.GetEmptyShape()
 end
 
 local function ContactCallback(BodyID1, BodyID2, Event)
-    local Object1, Object2 = Runtime.Things.Get(BodyID1), Runtime.Things.Get(BodyID2)
+    local Success, Message = pcall(function()
+        local Object1, Object2 = Runtime.Things.Get(BodyID1), Runtime.Things.Get(BodyID2)
 
-    if Object1:IsA("Drawable3D") then
-        Object1[Event]:Invoke(Object2)
-    end
+        if Object1:IsA("Drawable3D") then
+            Object1[Event]:Invoke(Object2)
+        end
 
-    if Object2:IsA("Drawable3D") then
-        Object2[Event]:Invoke(Object1)
+        if Object2:IsA("Drawable3D") then
+            Object2[Event]:Invoke(Object1)
+        end
+    end)
+
+    if (not Success) then
+        warn("Failed to resolve contact callback: "..Message)
     end
 end
 
@@ -116,7 +122,7 @@ function Jolt.Init()
             return 1
         end,
         OnContactAdded = function(_, body1, body2, _, _)
-            printVerbose("Added")
+            printVerbose("Contact Started")
 
             local _, BodyID1 = Jolt.GetBodyFromID(joltLib.JPH_Body_GetID(body1))
             local _, BodyID2 = Jolt.GetBodyFromID(joltLib.JPH_Body_GetID(body2))
@@ -124,7 +130,7 @@ function Jolt.Init()
             ContactCallback(BodyID1, BodyID2, "ContactStarted")
         end,
         OnContactRemoved = function(_, SubShapePair)
-            printVerbose("Removed")
+            printVerbose("Contact Stopped")
 
             local _, BodyID1 = Jolt.GetBodyFromID(SubShapePair.Body1ID)
             local _, BodyID2 = Jolt.GetBodyFromID(SubShapePair.Body2ID)
@@ -188,17 +194,60 @@ end
 
 function Jolt.CreateShape(ShapeType, Data)
     local Shape
-    
+
+    printVerbose("Creating collider w/ shape:",ShapeType)
+
     if ShapeType == "Box" then
         Shape = joltLib.JPH_BoxShape_Create(Jolt.ConvertTo(Data.Size), 0.05)
     elseif ShapeType == "Sphere" then
         Shape = joltLib.JPH_SphereShape_Create((Data.Size:Magnitude()/2) * 1.2)
     elseif ShapeType == "Capsule" then
         Shape = joltLib.JPH_CapsuleShape_Create(Data.Size.Y/2, (Vector2.new(Data.Size.X, Data.Size.Z):Magnitude())/2)
-    elseif ShapeType == "Mesh" then
-        local ShapeSettings = joltLib.JPH_MeshShape_Create()
+    --[[elseif ShapeType == "Mesh" then -- Please never let me write ffi interface code again - bloctans
+        local DreamMesh = Data.Mesh
+        local Size = Data.Size
 
+        print(Size)
+
+        local VertexSize = DreamMesh.vertices:getSize()
+        local FaceSize = DreamMesh.faces:getSize()
+
+        local Vertices = ffi.new("JPH_Vec3[?]", VertexSize)
+
+        for i = 1,VertexSize do
+            local v = DreamMesh.vertices:get(i)
+
+            local Vec3 = ffi.new("JPH_Vec3", {
+                x = v.x,-- * Size.X,
+                y = v.y,-- * Size.Y,
+                z = v.z-- * Size.Z
+            })
+
+            Vertices[i-1] = Vec3
+        end
+
+        local Faces = ffi.new("JPH_IndexedTriangle[?]", FaceSize)
+
+        for i = 1,FaceSize do
+            local v = DreamMesh.faces:get(i)
+
+            local Tri = ffi.new("JPH_IndexedTriangle", {
+                i1 = v.x - 1,
+                i2 = v.y - 1,
+                i3 = v.z - 1,
+                materialIndex = 0,
+                userData = 0
+            })
+
+            Faces[i-1] = Tri
+        end
+
+        local ShapeSettings = joltLib.JPH_MeshShapeSettings_Create2(Vertices, VertexSize, Faces, FaceSize)
         Shape = joltLib.JPH_MeshShapeSettings_CreateShape(ShapeSettings)
+
+        print("New mesh collider")]]
+
+        Shape = joltLib.JPH_SphereShape_Create(Data.Size:Magnitude()/2)
     else
         warn("Unsupported Shape "..ShapeType..", defaulting to sphere.")
         Shape = joltLib.JPH_SphereShape_Create(Data.Size:Magnitude()/2)
@@ -353,6 +402,8 @@ function Jolt.GetBodyFromID(BodyID)
 end
 
 function Jolt.ChangeBodyShape(Body, Shape)
+    print(Shape)
+
     joltLib.JPH_BodyInterface_SetShape(Body.World.Interface, Body.BodyID, Shape, true, Jolt.JPH_Activation_DontActivate)
 end
 
