@@ -17,9 +17,9 @@ function Nodes.Get(Type)
     return GetType(Type)
 end
 
-function Nodes.Create(Type, Object)    
+function Nodes.Create(Type, ...)    
     local Typed = GetType(Type)()
-    Typed:new(Object)
+    Typed:new(...)
 
     return Typed
 end

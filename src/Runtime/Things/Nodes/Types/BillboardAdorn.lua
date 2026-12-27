@@ -1,0 +1,34 @@
+local Adorn = Object:extend()
+local BillboardNode = Runtime.Nodes.Get("Billboard")
+
+function Adorn:new(Love2dImage,StartPos)
+    self.Drawable, self.CanvasIdentifier = BillboardNode.CreateBillboard(Love2dImage)
+    self.Drawable.material:UpdateMaterial()
+    
+    self.Position = StartPos or Vector3.new(0,0,0)
+
+    self.UUID = CreateUUID()
+
+    Runtime.Backend3D.RegisterAdorn(self.Drawable,self.UUID)
+end
+
+function Adorn:Update()
+    local Env = Runtime.Things.Root:GetEnvironment()
+    if Env then
+        BillboardNode.UpdateTransform(self, self.Position, Env)
+    end
+end
+
+function Adorn:Destroy()
+    Runtime.Backend3D.UnregisterAdorn(self.UUID)
+    self.Drawable.material:Destroy()
+    self.Drawable.material = nil
+    table.clear(self)
+    self = nil
+end
+
+function Adorn:ChangeImage(Image)
+    BillboardNode.ChangeCanvas(self.Drawable,Image)
+end
+
+return Adorn

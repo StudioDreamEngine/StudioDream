@@ -46,56 +46,14 @@ end
 
 function Particle3D:Emit(Number)
     for i=1,Number do
-        love.timer.sleep(0.0000001)
         self:createParticle()
     end
 end
 
 function Particle3D:createParticle()
-    local Particle = {}
-
-    local SelfParticle3D = self
-    local ImageThing = self.ParticleImage or Runtime.Resources.LoadResourceFromIdentifier("Assets/Templates/ImageTemplate.png")
-    Particle.Billboard = Runtime.Renderer.ViewportManager.CreateAdornBillboard(ImageThing,self.Transform.Position)
-    Particle.CreationTick = self:GetTickScaled()
-    Particle.Billboard:Update()
-
-    function Particle:CalculateVelocity()
-        local Direction = SelfParticle3D.Spread + Vector3.new(
-            (math.random()*2-1)*SelfParticle3D.RandomSpread.X,
-            (math.random()*2-1)*SelfParticle3D.RandomSpread.Y,
-            (math.random()*2-1)*SelfParticle3D.RandomSpread.Z
-        )
-
-        Particle.Velocity = Direction:Unit() * SelfParticle3D.Speed
-    end
-
-    function Particle:SetTransform(Transform) -- make actual suport transform cus we will have other options of particles angles 
-        Particle.Billboard.Position = Transform.Position
-    end
-
-    function Particle:Destroy(doesRemove)
-        if not doesRemove then
-            table.remove(SelfParticle3D.Particles,table.find(SelfParticle3D.Particles,Particle))
-        end
-        SelfParticle3D = nil
-        Particle.Billboard:Destroy()
-        table.clear(Particle)
-        Particle = nil
-    end
-
-    function Particle:Overtime(Tick,Time)
-        return Tick-Particle.CreationTick >= Time
-    end
-
-    function Particle:Update()
-        Particle.Billboard:Update()
-    end
-
-    Particle:CalculateVelocity()
-    table.insert(SelfParticle3D.Particles,Particle)
-
-    return Particle
+    local Particled = Runtime.Nodes.Create("Particle",self)
+    Particled:Init()
+    return Particled
 end
 
 function Particle3D:UpdateResources()

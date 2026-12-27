@@ -9,6 +9,12 @@ function BillboardClass.UpdateTransform(Object, Position, ParentViewport)
     end
 end
 
+function BillboardClass.CustomTransform(Object, ParentViewport, Func)
+	if ParentViewport:IsA("Environment") and ParentViewport.Camera then
+		Func(Object.Drawable)
+	end
+end
+
 function BillboardClass.NewSprite(quad)
 	local u1, v1, u2, v2, ratio
 	if quad then
