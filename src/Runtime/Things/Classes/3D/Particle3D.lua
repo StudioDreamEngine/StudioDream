@@ -18,6 +18,8 @@ function Particle3D:new()
     self.CreationTick = os.clock()
     self.ParticleTick = os.clock()
 
+    self.UpdateOlderParticles = false
+
     self.Active = true
     self.DeltaTime = 0
 
@@ -34,12 +36,12 @@ function Particle3D:DefineAPI()
 
     self.Proxy.Icon("Particle3D")
 
-    self.Proxy.Property("Vector3 Spread","Vector3 RandomSpread","Vector3 Gravity","boolean Active","Resource Resource","number TimeScale","number Rate")
+    self.Proxy.Property("Vector3 Spread","Vector3 RandomSpread","Vector3 Gravity","boolean Active","Resource Resource","number TimeScale","number Rate","boolean UpdateOlderParticles")
     self.Proxy.Group("Particle", "Spread","RandomSpread","Gravity","Resource","TimeScale","Rate")
-    self.Proxy.Group("Transform","Active")
+    self.Proxy.Group("Transform","Active","UpdateOlderParticles")
 
     self.Proxy.TypeDef("Spread <table: Vector3>","Gravity <table: Vector3>","RandomSpread <table: Vector3>")
-    self.Proxy.TypeDef("Active <boolean>","TimeScale <boolean>","Rate <number>")
+    self.Proxy.TypeDef("Active <boolean>","TimeScale <boolean>","Rate <number>","UpdateOlderParticles <boolean>")
 
     self.Proxy.MakeCreatable()
 end
@@ -57,6 +59,8 @@ function Particle3D:createParticle()
 end
 
 function Particle3D:UpdateVelocity()
+    if not self.UpdateOlderParticles then return end
+
     for i,v in pairs(self.Particles) do
         v:CalculateVelocity()
     end

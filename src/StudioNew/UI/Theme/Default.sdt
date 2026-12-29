@@ -1,0 +1,9 @@
+Name: "Newer Concept";
+Description: "The original concept of the new studio UI. New studio UI was inspired on VisualStudio Code UI and Blender UI.";
+
+Outline: (#35335C);
+Text: (#FFFFFF);
+BackgroundTop: (#1F192F);
+BackgroundDown: (#0F091F);
+Error: (#FF2172);
+Select: (#2E3AC0);

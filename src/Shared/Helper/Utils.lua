@@ -35,7 +35,7 @@ function Utils.IsType(Object, Type)
     return IsType
 end
 
-function Utils.AssingReadOnlyKey(Table,...)
+function Utils.ConstTable(Table,...)
     assert(Table, "No table passed")
 
     Table.__ignored = {}
@@ -57,6 +57,10 @@ function Utils.AssingReadOnlyKey(Table,...)
             return pairs(Table)
         end
     })
+
+    function Proxied:setv(value,to)
+        rawset(Proxied,value,to)
+    end
 
     return Proxied
 end

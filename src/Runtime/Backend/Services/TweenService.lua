@@ -41,7 +41,7 @@ function TweenService:CreateGroup()
         end
     end
 
-    Utils.AssingReadOnlyKey(Group,"Type","Playing")
+    Utils.ConstTable(Group,"Type","Playing")
 
     return Group
 end
@@ -148,7 +148,7 @@ function TweenService:Create(Subject, Target, Style, Time)
         Tween:Set(LerpedAlpha)
     end
 
-    Utils.AssingReadOnlyKey(Tween,"Type","Playing")
+    Utils.ConstTable(Tween,"Type","Playing")
 
     return Tween
 end
