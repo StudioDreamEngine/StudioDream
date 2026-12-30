@@ -48,9 +48,9 @@ function Material:DefineAPI()
     
     self.Proxy.Property("Color Color","Color Emission","Color EmissionFactor","number Roughness","number Metallic","boolean Alpha","boolean Stencil","boolean Cutout","boolean Particle"
     ,"number AlphaCutoff","number IOR","number Translucency","Enum.CullMode CullMode","number MultiTextureBlendScale","boolean Reflective","boolean Simple","boolean DepthTest","boolean Wireframe")
-    self.Proxy.Group("Colors","Color","Emission","EmissionFactor","StencilColor")
+    self.Proxy.Group("Colors","Emission","EmissionFactor","StencilColor")
     self.Proxy.Group("Fell","Roughness","Metallic","Reflective")
-    self.Proxy.Group("Shader","Alpha","AlphaCutoff","Stencil","Cutout","Particle","IOR","Translucency","CullMode", "Simple", "DepthTest", "Wireframe")
+    self.Proxy.Group("Shader","Stencil","Cutout","Particle","IOR","Translucency","CullMode", "Simple", "DepthTest", "Wireframe")
     self.Proxy.Property("Resource ColorTexture", "Color StencilColor","Resource NormalTexture")
     self.Proxy.Group("Texture","ColorTexture","MultiTextureBlendScale","NormalTexture")
     self.Proxy.Icon("Material")

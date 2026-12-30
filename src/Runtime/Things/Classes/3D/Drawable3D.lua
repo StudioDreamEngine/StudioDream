@@ -29,6 +29,9 @@ function Drawable3D:new()
     self.ContactStarted = Signal:New("OnContactStarted")
     self.ContactStopped = Signal:New("OnContactStopped")
 
+    self.Transparency = 0
+    self.Color = Color.new(1,1,1)
+
     self.MaterialDirty = true -- Previous dirty number for the material
 
     self.MaterialOverrides = {}
@@ -42,12 +45,33 @@ function Drawable3D:DefineAPI()
     Drawable3D.super.DefineAPI(self)
     
     self.Proxy.Property("Vector3 Scale")--, "boolean Outline")
-    self.Proxy.Property("Thing Material")
+    self.Proxy.Property("Thing Material","number Transparency","Color Color")
     self.Proxy.Property("Vector3 Velocity", "Vector3 RotationalVelocity", "boolean Collidable", "boolean Dynamic", "Enum.PhysicsShape PhysicalShape")
 
     self.Proxy.Group("Physics", "Dynamic", "Velocity", "RotationalVelocity", "Collidable", "PhysicalShape")
     self.Proxy.Group("Transform", "Scale")
-    self.Proxy.Group("Visuals", "Material")
+    self.Proxy.Group("Visuals", "Material","Color","Transparency")
+end
+
+function Drawable3D:UpdateTransferValues()
+    local SentColor = self.Color
+    SentColor.A = 1-self.Transparency
+
+    self:SetMaterialOverride("Color",SentColor)
+end
+
+function Drawable3D:SetColor(Colord)
+    self.Color = Colord
+
+    self:UpdateTransferValues()
+end
+
+function Drawable3D:SetTransparency(number)
+    self:SetMaterialOverride("Alpha",true)
+
+    self.Transparency = number
+
+    self:UpdateTransferValues()
 end
 
 function Drawable3D:SetOutline(Toggle)
