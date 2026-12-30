@@ -16,6 +16,7 @@ function Particle:CalculateVelocity()
     )
 
     self.Velocity = Direction:Unit() * self.ParticleOwner.Speed
+    self.RotationalVelocity = (math.random()*2-1)*self.ParticleOwner.RotationRandom
 end
 
 function Particle:Init()
@@ -25,8 +26,9 @@ function Particle:Init()
     table.insert(self.ParticleOwner.Particles,self)
 end
 
-function Particle:SetTransform(Transform) -- make actual suport transform cus we will have other options of particles angles 
+function Particle:SetTransform(Transform,Rotation) -- make actual suport transform cus we will have other options of particles angles 
     self.Billboard.Position = Transform.Position
+    self.Billboard.Rotation = Rotation
 end
 
 function Particle:Destroy(doesRemove)

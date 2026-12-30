@@ -15,8 +15,13 @@ function Particle3D:new()
     self.RandomSpread = Vector3.new(1,1,1)
     self.Gravity = Vector3.new(0,-10,0)
 
+    self.InitialRotation = 0
+    self.RotationRandom = 10
+
     self.CreationTick = os.clock()
     self.ParticleTick = os.clock()
+
+    self.Elapsed = 0
 
     self.UpdateOlderParticles = false
 
@@ -37,7 +42,8 @@ function Particle3D:DefineAPI()
     self.Proxy.Icon("Particle3D")
 
     self.Proxy.Property("Vector3 Spread","Vector3 RandomSpread","Vector3 Gravity","boolean Active","Resource Resource","number TimeScale","number Rate","boolean UpdateOlderParticles")
-    self.Proxy.Group("Particle", "Spread","RandomSpread","Gravity","Resource","TimeScale","Rate")
+    self.Proxy.Property("number InitialRotation","number RotationRandom")
+    self.Proxy.Group("Particle", "Spread","RandomSpread","Gravity","Resource","TimeScale","Rate","InitialRotation","RotationRandom")
     self.Proxy.Group("Transform","Active","UpdateOlderParticles")
 
     self.Proxy.TypeDef("Spread <table: Vector3>","Gravity <table: Vector3>","RandomSpread <table: Vector3>")
@@ -91,7 +97,7 @@ function Particle3D:UpdateParticles(dt)
     for i,v in pairs(self.Particles) do
         if not v:Overtime(self:GetTickScaled(),self.LifeTime) then
             v.Velocity = v.Velocity + self.Gravity * dt
-            v:SetTransform(Transform3D.FromPosition(v.Billboard.Position+v.Velocity*dt))
+            v:SetTransform(Transform3D.FromPosition(v.Billboard.Position+v.Velocity*dt),self.InitialRotation+v.RotationalVelocity*self.Elapsed)
             v:Update()
         else
             v:Destroy()
@@ -157,8 +163,9 @@ end
 
 function Particle3D:Update(dt)
     Particle3D.super.Update(self, dt)
-    
+
     self.DeltaTime = self.TimeScale * dt
+    self.Elapsed += self.DeltaTime
 
     self:UpdateParticles(self.DeltaTime)
 

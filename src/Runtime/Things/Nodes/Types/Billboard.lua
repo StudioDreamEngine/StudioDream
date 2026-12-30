@@ -1,9 +1,12 @@
 local BillboardClass = {}
 
-function BillboardClass.UpdateTransform(Object, Position, ParentViewport)
+function BillboardClass.UpdateTransform(Object, Position, ParentViewport, RotationAdd)
     if ParentViewport:IsA("Environment") and ParentViewport.Camera then
         local Camera = ParentViewport.Camera ---@class Camera
-        local Rotation = Camera.Transform:GetBasis() ---@class Transform3D
+        local RotationBasic = Camera.Transform:GetBasis() ---@class Transform3D
+
+		RotationAdd = RotationAdd and Transform3D.FromAngle(0,0,math.rad(RotationAdd)) or Transform3D.FromPosition(0,0,0)
+		local Rotation = RotationBasic * RotationAdd
 
         Object.Drawable:setTransform((Transform3D.FromPosition(Position) * Rotation):GetMatrix())
     end

@@ -8,6 +8,7 @@ function Adorn:new(Love2dImage,StartPos)
     self.RenderType = "Billboard"
 
     self.Position = StartPos or Vector3.new(0,0,0)
+    self.Rotation = 0
 
     self.UUID = CreateUUID()
 
@@ -16,7 +17,7 @@ end
 
 function Adorn:RenderTypes(Env)
     if self.RenderType == "Billboard" then
-        BillboardNode.UpdateTransform(self, self.Position, Env)
+        BillboardNode.UpdateTransform(self, self.Position, Env, self.Rotation)
     end
 end
 
