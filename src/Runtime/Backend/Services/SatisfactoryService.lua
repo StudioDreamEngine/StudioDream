@@ -74,4 +74,8 @@ function SatisfactoryService:DoForMeAI(Question)
     return AIErrors[math.random(1,#AIErrors)]
 end
 
+function SatisfactoryService:EyesEmoji()
+    Runtime.Renderer.ViewportManager.ShowEyes()
+end
+
 return SatisfactoryService

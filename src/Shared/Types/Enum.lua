@@ -155,6 +155,10 @@ local Enums = {
         LockAspect = "lockaspect",
         Crop = "crop",
     },
+    OutlineMode = {
+        Content = "content",
+        Box = "box"
+    },
     PhysicsShape = {
         Cube = "Box",
         Sphere = "Sphere",

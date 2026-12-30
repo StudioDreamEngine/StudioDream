@@ -1,7 +1,7 @@
 local Profiler = {}
 
 function Profiler.Init()
-    
+    print("Framecap is targeting "..(Runtime.FrameCap*1000).."ms")
 end
 
 function Profiler.Benchmark(Name, AlertStart)

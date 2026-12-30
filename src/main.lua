@@ -1,4 +1,4 @@
-print("Please Wait (Started love project @ "..os.clock().."s)")
+print("love.init required main @ "..love.timer.getTime().."s")
 require("Shared")
 require("ReportLog")
 
@@ -169,7 +169,7 @@ end
 function love.update(dt)
     Profiler.Frame = true
     Profiler.Start("frame")
-    MYFPSCAPPER9001 = MYFPSCAPPER9001 + 1/60
+    MYFPSCAPPER9001 = MYFPSCAPPER9001 + Runtime.FrameCap
 
     Shared.Update(dt)
 end

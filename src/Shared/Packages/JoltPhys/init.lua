@@ -203,7 +203,7 @@ function Jolt.CreateShape(ShapeType, Data)
         Shape = joltLib.JPH_SphereShape_Create((Data.Size:Magnitude()/2) * 1.2)
     elseif ShapeType == "Capsule" then
         Shape = joltLib.JPH_CapsuleShape_Create(Data.Size.Y/2, (Vector2.new(Data.Size.X, Data.Size.Z):Magnitude())/2)
-    --[[elseif ShapeType == "Mesh" then -- Please never let me write ffi interface code again - bloctans
+    elseif ShapeType == "Mesh" then -- Please never let me write ffi interface code again - bloctans
         local DreamMesh = Data.Mesh
         local Size = Data.Size
 
@@ -245,9 +245,9 @@ function Jolt.CreateShape(ShapeType, Data)
         local ShapeSettings = joltLib.JPH_MeshShapeSettings_Create2(Vertices, VertexSize, Faces, FaceSize)
         Shape = joltLib.JPH_MeshShapeSettings_CreateShape(ShapeSettings)
 
-        print("New mesh collider")]]
+        print("New mesh collider")
 
-        Shape = joltLib.JPH_SphereShape_Create(Data.Size:Magnitude()/2)
+        --Shape = joltLib.JPH_SphereShape_Create(Data.Size:Magnitude()/2)
     else
         warn("Unsupported Shape "..ShapeType..", defaulting to sphere.")
         Shape = joltLib.JPH_SphereShape_Create(Data.Size:Magnitude()/2)
@@ -373,7 +373,7 @@ function Jolt.AddBody(World, Dynamic)
 
     function BodyObject:GetTransform()
         local JoltMatrix = ffi.new("JPH_RMat4")
-        joltLib.JPH_Body_GetCenterOfMassTransform(BodyObject.BodyPtr, JoltMatrix)
+        joltLib.JPH_Body_GetWorldTransform(BodyObject.BodyPtr, JoltMatrix)
 
         local Column1 = JoltMatrix.column[0]
         local Column2 = JoltMatrix.column[1]

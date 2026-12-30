@@ -150,6 +150,10 @@ function ViewportManager.GetMouseOffset()
 end
 
 local ImageEyes = love.graphics.newImage("Assets/Templates/ImageEyes.png")
+local ViewportLerp, ViewportTarget = Vector2.zero, Vector2.zero
+
+-- What the fuck am i doing
+function ViewportManager.ShowEyes() ViewportTarget = Vector2.one * 100 end
 
 function ViewportManager.CreateAdornBillboard(Love2dImage,StartPos)
     local BillboardNode = Runtime.Nodes.Create("BillboardAdorn",Love2dImage,StartPos)
@@ -166,10 +170,12 @@ function ViewportManager.Render()
         WindowViewport:Draw()
     end
 
-    local ViewportOffset = -WindowViewport.Position.Offset
+    ViewportLerp = ViewportLerp:Lerp(ViewportTarget, 0.05)
 
-    love.graphics.translate(ViewportOffset.X, ViewportOffset.Y)
+    local ViewportOffset = ViewportLerp --+ -WindowViewport.Position.Offset
+
     love.graphics.draw(ImageEyes,0,0)
+    love.graphics.translate(ViewportOffset.X, ViewportOffset.Y)
     RootViewport:DrawStyle()
 end
 

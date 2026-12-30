@@ -3,9 +3,10 @@ return {
     Verbose = false,
     DebugDraw = false,
     ExternalOutput = true,
-    Independent = false,
+    Independent = false, -- Simply means that we should treat StudioDream as if it is running a built project, When true, the only project that can be loaded is the project packaged with the build.
     TargetProject = nil,
     ProfileCapture = false,
     AlwaysCrash = false,
     SecondRun = false,
+    ShowDeprecations = false
 }

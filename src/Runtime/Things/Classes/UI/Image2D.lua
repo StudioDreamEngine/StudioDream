@@ -1,5 +1,6 @@
 local Things = Runtime.Things
 local Renderer = Runtime.Renderer
+local Interface = Runtime.Nodes.Get("Interface")
 
 -- using @module here gives the lua language server a base type to use!
 ---@class Image2D: Square
@@ -23,6 +24,9 @@ function Image2D:new()
     self.ImageFile = nil ---@class Texture
     self.ImageRect = Rect.new(Vector2.zero, Vector2.zero) ---@class Rect
     self.ImageQuad = nil
+
+    self.OutlineCanvas = nil
+    self.OutlineMode = Enum.OutlineMode.Box
     
     self.ForegroundColor = Color.new(1)
     self.BackgroundTransparency = 1
@@ -47,8 +51,9 @@ function Image2D:DefineAPI()
     Image2D.super.DefineAPI(self)
 
     self.Proxy.Icon("Image2D")
-    self.Proxy.Property("Rect ImageRect","Resource Resource","Enum.FilterType FilterType","Rect NineSlice","boolean Flipped")
+    self.Proxy.Property("Rect ImageRect","Resource Resource","Enum.FilterType FilterType","Rect NineSlice","boolean Flipped", "Enum.OutlineMode OutlineMode")
     self.Proxy.Group("Visuals","Resource","ImageRect","FilterType","NineSlice","Flipped")
+    self.Proxy.Group("Outline", "OutlineMode")
     self.Proxy.MakeCreatable()
 end
 
@@ -80,7 +85,7 @@ end
 function Image2D:CreateSlices(ImageSize)
     local NineSlice = self.NineSlice
 
-    local SliceData = Renderer.Interface.GetImageSlices(NineSlice, ImageSize)
+    local SliceData = Interface.GetImageSlices(NineSlice, ImageSize)
     self.Slices = {}
 
     -- top 5 most ass code ever - bloctans
@@ -109,8 +114,26 @@ function Image2D:SetImageRect(NewRect)
     self:RefreshQuad()
 end
 
-function Image2D:HandleDrawImage(Scale)
+function Image2D:SetOutlineSize(Number)
+    Image2D.super.SetOutlineSize(self, Number)
+    self:RefreshOutlineCanvas()
+end
+
+function Image2D:SetOutlineMode(Mode)
+    self.OutlineMode = Mode
+    self:RefreshOutlineCanvas()
+end
+
+function Image2D:SetAbsoluteSize(NewSize)
+    Image2D.super.SetAbsoluteSize(self, NewSize)
+    self:RefreshOutlineCanvas()
+end
+
+function Image2D:HandleDrawMode(Scale, Size)
     if (not self.NineSlice.Usable()) then
+        local PivotCenter = (Size/2) - ((self.ImageSize * Scale)/2)
+
+        love.graphics.translate(PivotCenter.X, PivotCenter.Y)
         love.graphics.scale(Scale.X, Scale.Y)
         local X,Y = self.ImageSize.X/2, self.ImageSize.Y/2
 
@@ -148,16 +171,19 @@ function Image2D:HandleDrawImage(Scale)
     end
 end
 
-function Image2D:Draw()
-    Image2D.super.Draw(self)
-    if (not self.ImageQuad) or (not self.ImageFile) then return end -- TODO: Placeholder image
+function Image2D:RefreshOutlineCanvas()
+    if self.OutlineMode == Enum.OutlineMode.Box then
+        return
+    end
 
-    local _,_, w,h = self.ImageQuad:getViewport()
-    local ImageSize = Vector2.new(w,h)
+    local Size = self.AbsoluteSize + self.OutlineSize*2
+
+    self.OutlineCanvas = Runtime.Backend2D.NewBasicCanvas(Size, false)
+end
+
+function Image2D:DrawImage()
     local Size = self.AbsoluteSize
-
-    local Scale = ImageScale[self.ScaleType](Size/ImageSize)
-    ImageSize = ImageSize * Scale
+    local Scale = ImageScale[self.ScaleType](Size/self.ImageSize)
 
     if self:HasStencil() then
         if self.CornerRadius.TL > 0 and (not FLAGS.DebugDraw) then
@@ -170,14 +196,21 @@ function Image2D:Draw()
 
     self:SetColor("Foreground")
 
-    local PivotCenter = (Size/2) - (ImageSize/2)
-
-    love.graphics.push()
-    love.graphics.translate(PivotCenter.X, PivotCenter.Y)
-    self:HandleDrawImage(Scale)
-    love.graphics.pop()
-
+    self:HandleDrawMode(Scale, Size)
     love.graphics.setStencilMode("off")
+end
+
+function Image2D:Draw()
+    local ContentOutline = (self.OutlineMode == Enum.OutlineMode.Content)
+    Image2D.super.Draw(self, ContentOutline)
+
+    if (not self.ImageQuad) or (not self.ImageFile) then return end
+    self:DrawImage()
+
+    if ContentOutline then
+        love.graphics.translate(self.OutlineSize, self.OutlineSize)
+        self:DrawContentOutline()
+    end
 end
 
 return Image2D

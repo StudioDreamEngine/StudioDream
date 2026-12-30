@@ -130,9 +130,13 @@ function Backend.NewCanvas(Size, Stencil, UseMSAA, UseBuffer, UseMat)
     local StencilCanvas = (Stencil and StencilFormat) and love.graphics.newCanvas(Size.X, Size.Y, { format = StencilFormat, msaa = UseMSAA and 4 })
     local MatCanvas = UseMat and love.graphics.newCanvas(Size.X, Size.Y, {format="rg8"})
 
+    return Backend.NewBasicCanvas(Size, UseMSAA), (UseBuffer and love.graphics.newCanvas(Size.X, Size.Y) or nil), StencilCanvas, MatCanvas
+end
+
+function Backend.NewBasicCanvas(Size, UseMSAA)
     return love.graphics.newCanvas(Size.X, Size.Y, {
         msaa = UseMSAA and 4
-    }), (UseBuffer and love.graphics.newCanvas(Size.X, Size.Y) or nil), StencilCanvas, MatCanvas
+    })
 end
 
 function Backend.GetCanvas()

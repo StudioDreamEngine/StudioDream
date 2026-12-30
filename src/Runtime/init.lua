@@ -4,6 +4,8 @@ Runtime.Things = require("Runtime.Things")
 Runtime.Resources = require("Runtime.Resources")
 Runtime.Renderer = require("Runtime.Renderer")
 
+Runtime.FrameCap = 1/60
+
 function Runtime.Init()
     Profiler.Init()
     Platform.Init("StudioDream")
@@ -11,8 +13,7 @@ function Runtime.Init()
     Runtime.Client = (love and true or false)
     Runtime.Server = not Runtime.Client
 
-    print("Client Mode:",Runtime.Client)
-    print("Server Mode:",Runtime.Server)
+    print("Runtime Context: Client -",Runtime.Client,", Server -",Runtime.Server)
 
     if Runtime.Client then
         Runtime.Backend3D = Runtime.Renderer.Get3DBackend()

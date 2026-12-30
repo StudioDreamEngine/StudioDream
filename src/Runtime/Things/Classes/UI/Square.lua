@@ -78,9 +78,10 @@ function Square:SetOutlineSize(number)
     self.OutlineSize = number
 end
 
-function Square:Draw()
+function Square:Draw(IgnoreOutline)
     love.graphics.polygon("fill", self.Corners)
-    
+    if IgnoreOutline then return end
+
     if self.OutlineSize > 0 then
         love.graphics.setLineWidth(self.OutlineSize)
         self:SetColor("Outline")

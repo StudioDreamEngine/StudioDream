@@ -73,6 +73,7 @@ function Shared.Init(Args)
     if love then
         local Thing = love.image.newImageData("/Assets/Icons/"..FLAGS.Target..".png")
         love.window.setIcon(Thing)
+        love.setDeprecationOutput(FLAGS.ShowDeprecations)
     end
 
     Shared.OnQuit = Signal:New("IQUIT!")

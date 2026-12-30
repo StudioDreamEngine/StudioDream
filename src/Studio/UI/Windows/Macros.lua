@@ -7,8 +7,8 @@ return function(Macros)
         ["Unload resources"] = function ()
             Runtime.Resources.Unload()
         end,
-        ["Redraw Explorer"] = function()
-            Runtime.Things.RequestTreeChange()
+        ["Eyes emoji"] = function()
+            Runtime.Services.Service("SatisfactoryService"):EyesEmoji()
         end,
         ["Export Project"] = function()
             Studio.Build.BuildProject()

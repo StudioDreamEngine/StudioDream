@@ -87,6 +87,10 @@ function Drawable3D:OnRemove()
     Drawable3D.super.OnRemove(self)
 end
 
+function Drawable3D:UpdateMaterial()
+    self.MaterialDirty = true
+end
+
 function Drawable3D:SetMaterialOverride(Name, Value)
     self.MaterialOverrides[Name] = Value
     self:UpdateMaterial()
