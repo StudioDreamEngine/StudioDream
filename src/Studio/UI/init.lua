@@ -17,7 +17,7 @@ function UI.Setup()
     })
 
     UI.MainContainer = UI.Components:Object("Square",{
-        Size = Pivot2D.new(1,0,0.915,35),
+        Size = Pivot2D.new(1,0,1,-35),
         Pivot = Vector2.new(0.5,0),
         BackgroundTransparency = 1,
         Position = Pivot2D.new(0.5,0,0,35),
