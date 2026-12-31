@@ -2,11 +2,9 @@
 local Backend = {}
 
 local ShaderFolder = "Assets/Shaders/"
-Backend.InterfaceShader = love.graphics.newShader(ShaderFolder.."Interface.glsl")
 
-Backend.GetFinalShader = function()
-    return love.graphics.newShader(ShaderFolder.."Final.glsl")
-end
+Backend.InterfaceShader = love.graphics.newShader(ShaderFolder.."Interface.glsl")
+Backend.ImageShader = love.graphics.newShader(ShaderFolder.."Image.glsl")
 
 local StencilCandidates = {
     "stencil8",

@@ -35,7 +35,10 @@ function Image2D:new()
     self.FilterType = Enum.FilterType.Linear
 
     self.Flipped = false
+
     self.ImageSize = Vector2.zero
+    self.DisplaySize = Vector2.zero
+
     self.NineSlice = Rect.new(Vector2.zero, Vector2.zero)
     self.Slices = {}
 
@@ -77,8 +80,12 @@ function Image2D:RefreshQuad()
     local Width, Height = self.ImageFile:getDimensions()
     self.ImageSize = Vector2.new(Width, Height)
 
+    local Rect = (self.ImageRect.Usable() and self.ImageRect or Rect.new(Vector2.zero, self.ImageSize))
+
+    self.DisplaySize = Rect.Size
+
     -- ImageRect is optional, if we dont find one, default to the image itself.
-    self.ImageQuad = Runtime.Backend2D.NewQuad(self.ImageRect.Usable() and self.ImageRect or Rect.new(Vector2.zero, self.ImageSize), self.ImageSize)
+    self.ImageQuad = Runtime.Backend2D.NewQuad(Rect, self.ImageSize)
     if self.NineSlice.Usable() then self:CreateSlices(self.ImageSize) end
 end
 
@@ -131,7 +138,7 @@ end
 
 function Image2D:HandleDrawMode(Scale, Size)
     if (not self.NineSlice.Usable()) then
-        local PivotCenter = (Size/2) - ((self.ImageSize * Scale)/2)
+        local PivotCenter = (Size/2) - ((self.DisplaySize * Scale)/2)
 
         love.graphics.translate(PivotCenter.X, PivotCenter.Y)
         love.graphics.scale(Scale.X, Scale.Y)
@@ -183,7 +190,7 @@ end
 
 function Image2D:DrawImage()
     local Size = self.AbsoluteSize
-    local Scale = ImageScale[self.ScaleType](Size/self.ImageSize)
+    local Scale = ImageScale[self.ScaleType](Size/self.DisplaySize)
 
     if self:HasStencil() then
         if self.CornerRadius.TL > 0 and (not FLAGS.DebugDraw) then
@@ -200,17 +207,36 @@ function Image2D:DrawImage()
     love.graphics.setStencilMode("off")
 end
 
+function Image2D:DrawContentOutline()
+    Runtime.Backend2D.CanvasCall(self.OutlineCanvas, function()
+        love.graphics.clear(0,0,0,0)
+        love.graphics.translate(self.OutlineSize, self.OutlineSize)
+        self:DrawImage()
+    end)
+end
+
 function Image2D:Draw()
     local ContentOutline = (self.OutlineMode == Enum.OutlineMode.Content)
     Image2D.super.Draw(self, ContentOutline)
 
     if (not self.ImageQuad) or (not self.ImageFile) then return end
-    self:DrawImage()
 
     if ContentOutline then
-        love.graphics.translate(self.OutlineSize, self.OutlineSize)
+        Profiler.Start("Draw content outline")
+        love.graphics.push()
+        love.graphics.translate(-self.OutlineSize, -self.OutlineSize)
         self:DrawContentOutline()
+
+        Runtime.Backend2D.ShaderCall(function(Shader)
+            Shader:send("outline_size", self.OutlineSize)
+            love.graphics.draw(self.OutlineCanvas)
+        end, Runtime.Backend2D.ImageShader)
+
+        love.graphics.pop()
+        Profiler.End()
     end
+
+    self:DrawImage()
 end
 
 return Image2D
