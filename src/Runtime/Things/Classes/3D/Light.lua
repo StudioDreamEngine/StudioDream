@@ -21,12 +21,16 @@ function Light:new()
         self.Light = Dream:newLight(self.LightType, Dream.vec3(0, 0, 0), Dream.vec3(1.0, 1.0, 1.0), 1.0)
     end
 
-    if Runtime.GetMode() == "Studio" or "StudioOld" then
+    print(Runtime.GetMode())
+
+    if Runtime.GetMode() == "Studio" or Runtime.GetMode() == "StudioOld" then
         local LightImage = Runtime.Resources.LoadResourceFromIdentifier("Internal/Light.png")
 
         self.BillboardAdorn = Runtime.Renderer.ViewportManager.CreateAdornBillboard(LightImage)
-        self.SizeExampleAdorn = Runtime.Nodes.Create("Adorn3D","Internal/DefaultMeshes/cube.obj")
+        self.SizeExampleAdorn = Runtime.Nodes.Create("Adorn3D","Internal/DefaultMeshes/WireCircle.obj")
+        self.SizeExampleAdorn.Material.Simple = true
         self.SizeExampleAdorn.Material.Wireframe = true
+        self.SizeExampleAdorn.Material:UpdateMaterial()
     end
     
     RuntimeService.OnRunning:ConnectOnce(function() Runtime.Backend3D.UnregisterAdorn(self.UUID) end)
@@ -98,6 +102,11 @@ end
 function Light:SetColor(NewColor)
     self.Light:setColor(NewColor.R,NewColor.G,NewColor.B)
     self.Color = NewColor
+
+    if self.BillboardAdorn then
+        self.BillboardAdorn:SetColor(NewColor)
+        self.SizeExampleAdorn:SetColor(NewColor)
+    end
 end
 
 function Light:Reload()
@@ -117,6 +126,10 @@ end
 function Light:SetRange(NewRange)
     self.Light:setSize(NewRange)
     self.Range = NewRange
+
+    if self.BillboardAdorn then
+        self.SizeExampleAdorn:SetScale(Vector3.new(NewRange,NewRange,NewRange))
+    end
 end
 
 function Light:SetBrightness(newBright)

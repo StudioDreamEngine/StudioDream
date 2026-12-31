@@ -23,6 +23,11 @@ function Adorn:RenderTypes(Env)
     end
 end
 
+function Adorn:SetColor(Color)
+    self.Drawable.material.Color = Color
+    self.Drawable.material:UpdateMaterial()
+end
+
 function Adorn:Update()
     local Env = Runtime.Things.Root:GetEnvironment()
     if Env then
