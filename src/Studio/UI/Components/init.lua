@@ -1,14 +1,20 @@
 local Components = {}
 local Things = Runtime.Things
 
-function Components.CreateStyle(Type, Properties, Style)
+function Components:Object(Type, Properties, Style)
     ThingCreated = Things.Create(Type)(Properties)
 
     return ThingCreated
 end
 
+--[[
+    Studio.
+]]
+
 function Components.Init()
-    Components.Presets = require("Studio.UI.Components.Presets")
+    local Layout = require("Studio.UI.Components.Layout")
+
+    Components.Window = Layout.CreateWindow
 end
 
 function Components.Update(dt)

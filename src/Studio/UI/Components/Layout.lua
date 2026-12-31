@@ -1,21 +1,21 @@
-local Styles = {}
+local Layout = {}
 
-function Styles:CreateWindowStyle()
+function Layout:CreateWindow()
     local Window = {}
 
-    Window.Base = Studio.UI.CreateStyle("Square",{
+    Window.Base = Studio.UI.Components:Object("Square",{
         Size = Pivot2D.FromScale(0.5,0.5),
         BackgroundTransparency = 1,
         Parent = Studio.UI.MainContainer,
     })
 
-    Window.Padding = Studio.UI.CreateStyle("Padding",{
+    Window.Padding = Studio.UI.Components:Object("Padding",{
         Parent = Window.Base,
         PaddingX = 5,
         PaddingY = 5,
     })
 
-    Window.Container = Studio.UI.CreateStyle("Square",{
+    Window.Container = Studio.UI.Components:Object("Square",{
         Size = Pivot2D.FromScale(1,1),
         CornerRadius = Corners.new(2,2,2,2),
         BackgroundTransparency = 0,
@@ -33,4 +33,4 @@ function Styles:CreateWindowStyle()
     return Window
 end
 
-return Styles
+return Layout

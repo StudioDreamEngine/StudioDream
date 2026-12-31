@@ -3,20 +3,20 @@ local UI = {}
 function UI.Setup()
     local GradientS = GradientSequence.NewSequence({GradientSequence.NewKey(1,Color.FromHex("#0F091F")),GradientSequence.NewKey(0,Color.FromHex("#1F192F"))},math.rad(90))
 
-    UI.Background = UI.Components.CreateStyle("Square",{
+    UI.Background = UI.Components:Object("Square",{
         Size = Pivot2D.FromScale(1,1),
         --Gradient = GradientS,
         BackgroundColor = Color.FromHex("#0F091F"),
         Parent = UI.GetViewportInternal(),
     })
 
-    UI.TopBar = UI.Components.CreateStyle("Square",{
+    UI.TopBar = UI.Components:Object("Square",{
         Size = Pivot2D.new(1,0,0,35),
         BackgroundTransparency = 1,
         Parent = UI.GetViewportInternal(),
     })
 
-    UI.MainContainer = UI.Components.CreateStyle("Square",{
+    UI.MainContainer = UI.Components:Object("Square",{
         Size = Pivot2D.new(1,0,0.915,35),
         Pivot = Vector2.new(0.5,0),
         BackgroundTransparency = 1,
@@ -26,8 +26,6 @@ function UI.Setup()
 end
 
 function UI.DefineShortcuts()
-    UI.CreateStyle = UI.Components.CreateStyle
-    UI.Presets = UI.Components.Presets
 end
 
 function UI.Init()

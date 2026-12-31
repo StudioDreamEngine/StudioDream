@@ -33,7 +33,10 @@ end
 
 function BaseScript:OnRemove()
     BaseScript.super.OnRemove(self)
+    self:Unload()
+end
 
+function BaseScript:Unload()
     if self.ScriptTask and self.ModuleFunction then
         Scheduler.CancelTask(self.ScriptTask)
         setfenv(self.ModuleFunction, {})

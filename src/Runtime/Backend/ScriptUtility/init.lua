@@ -63,6 +63,10 @@ function ScriptUtil.RequestLoad(Script)
     table.insert(LoadQueued, Script) 
 end
 
+function ScriptUtil.RemoveLoad()
+    table.insert(LoadQueued, Script) 
+end
+
 function ScriptUtil.IsRunningScripts()
     return RunningScripts
 end
