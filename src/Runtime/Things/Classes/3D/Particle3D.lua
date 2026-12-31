@@ -33,6 +33,7 @@ function Particle3D:new()
     if Runtime.GetMode() == "Studio" then
         local LightImage = Runtime.Resources.LoadResourceFromIdentifier("Internal/Particle.png")
         self.BillboardAdorn = Runtime.Renderer.ViewportManager.CreateAdornBillboard(LightImage)
+        --self.BillboardAdorn.RenderType = "Y-Mode"
     end
 end
 

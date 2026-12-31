@@ -12,9 +12,17 @@ function BillboardClass.UpdateTransform(Object, Position, ParentViewport, Rotati
     end
 end
 
-function BillboardClass.CustomTransform(Object, ParentViewport, Func)
+function BillboardClass.UpdateTransformY(Object, Position, ParentViewport, RotationAdd)
 	if ParentViewport:IsA("Environment") and ParentViewport.Camera then
-		Func(Object.Drawable)
+		local Camera = ParentViewport.Camera ---@class Camera
+        local RotationBasic = Transform3D.LookAt(Position,Camera.Transform.Position) ---@class Transform3D
+		local Angles = RotationBasic:AsAngle()
+		
+		RotationAdd = RotationAdd or 0
+
+		local Rotation = Transform3D.FromAngle(0,Angles.Y,math.rad(RotationAdd))
+		
+        Object.Drawable:setTransform((Transform3D.FromPosition(Position) * Rotation):GetMatrix())
 	end
 end
 

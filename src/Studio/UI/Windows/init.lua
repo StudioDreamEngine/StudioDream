@@ -1,7 +1,9 @@
 local Windows = {}
 
 function Windows.Init()
-    Windows.CreateWindow(Configurations)
+    Windows.CreateWindow({
+        Name = "Hello"
+    })
 end
 
 function Windows.CreateWindow(Configurations)
@@ -10,6 +12,10 @@ function Windows.CreateWindow(Configurations)
     Configurations = Configurations or {}
 
     Window.Component = Studio.UI.Components:Window()
+
+    if Configurations.Name then
+        Studio.UI.Components:WindowName(Configurations.Name,Window.Component)
+    end
 
     return Window
 end

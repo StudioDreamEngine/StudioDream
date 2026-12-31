@@ -5,7 +5,7 @@ function Adorn:new(Love2dImage,StartPos)
     self.Drawable, self.CanvasIdentifier = BillboardNode.CreateBillboard(Love2dImage)
     self.Drawable.material:UpdateMaterial()
     
-    self.RenderType = "Billboard"
+    self.RenderType = "Default-Mode"
 
     self.Position = StartPos or Vector3.new(0,0,0)
     self.Rotation = 0
@@ -16,8 +16,10 @@ function Adorn:new(Love2dImage,StartPos)
 end
 
 function Adorn:RenderTypes(Env)
-    if self.RenderType == "Billboard" then
+    if self.RenderType == "Default-Mode" then
         BillboardNode.UpdateTransform(self, self.Position, Env, self.Rotation)
+    elseif self.RenderType == "Y-Mode" then
+        BillboardNode.UpdateTransformY(self, self.Position, Env, self.Rotation)
     end
 end
 
