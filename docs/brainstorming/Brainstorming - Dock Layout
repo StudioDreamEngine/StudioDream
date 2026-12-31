@@ -1,0 +1,7 @@
+STUDIO - DOCK LAYOUT
+
+we can probably allow for some kind of recursive docking
+docks can contain docks
+
+and for every dock, it has the docking direction
+for windows tho, thats a bit more confusing...

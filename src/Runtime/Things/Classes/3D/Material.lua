@@ -58,6 +58,11 @@ function Material:DefineAPI()
     self.Proxy.MakeCreatable()
 end
 
+function Material:OnReady()
+    Material.super.OnReady(self)
+    self:UpdateMaterial()
+end
+
 -- Create a list with overrides for drawables
 function Material:CreateList(Overrides)
     if table.length(self.MaterialList) == 0 then

@@ -2,3 +2,4 @@ TODO: Something that needs to be done
 FUTURE: Something that needs to be done
 PROXY: This returns a thing that isnt proxied, and needs attention
 OPTIMIZATION: Tag that indicates this is something to be optimized
+HACK: Signifies a dumb hack that should be changed, but if it works it works i guess
