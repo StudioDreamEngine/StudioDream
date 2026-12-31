@@ -1,7 +1,6 @@
 local UI = {}
 
 function UI.Setup()
-
     local GradientS = GradientSequence.NewSequence({GradientSequence.NewKey(1,Color.FromHex("#0F091F")),GradientSequence.NewKey(0,Color.FromHex("#1F192F"))},math.rad(90))
 
     UI.Background = UI.Components.CreateStyle("Square",{
@@ -25,15 +24,19 @@ function UI.Setup()
     })
 end
 
+function UI.DefineShortcuts()
+    UI.CreateStyle = UI.Components.CreateStyle
+end
+
 function UI.Init()
-    Studio.Components = require("Studio.UI.Components")
-    Studio.Windows = require("Studio.UI.Windows")
+    UI.Components = require("Studio.UI.Components")
+    UI.Windows = require("Studio.UI.Windows")
 
-    Studio.Components.Init()
-
+    UI.DefineShortcuts()
+    UI.Components.Init()
     UI.Setup()
 
-    Studio.Windows.Init()
+    UI.Windows.Init()
 end
 
 function UI.GetViewportInternal()
@@ -41,8 +44,8 @@ function UI.GetViewportInternal()
 end
 
 function UI.Update(dt)
-    Studio.Components.Update(dt)
-    Studio.Windows.Update(dt)
+    UI.Components.Update(dt)
+    --UI.Windows.Update(dt)
 end
 
 return UI

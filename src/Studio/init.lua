@@ -1,14 +1,12 @@
 Studio = {}
 
-local UI
-
 function Studio.Init()
-    UI = require("Studio.UI")
-    UI.Init()
+    Studio.UI = require("Studio.UI")
+    Studio.UI.Init()
 end
 
 function Studio.Update(dt)
-    UI.Update(dt)
+    Studio.UI.Update(dt)
 end
 
 return Studio
