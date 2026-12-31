@@ -71,7 +71,7 @@ function Drawable3D:SetTransparency(number)
 
     self.Transparency = number
 
-    self:UpdateTransferValues()
+    self:SetColor(self.Color)
 end
 
 function Drawable3D:SetOutline(Toggle)

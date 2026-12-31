@@ -21,9 +21,12 @@ function Light:new()
         self.Light = Dream:newLight(self.LightType, Dream.vec3(0, 0, 0), Dream.vec3(1.0, 1.0, 1.0), 1.0)
     end
 
-    if Runtime.GetMode() == "Studio" then
+    if Runtime.GetMode() == "Studio" or "StudioOld" then
         local LightImage = Runtime.Resources.LoadResourceFromIdentifier("Internal/Light.png")
+
         self.BillboardAdorn = Runtime.Renderer.ViewportManager.CreateAdornBillboard(LightImage)
+        self.SizeExampleAdorn = Runtime.Nodes.Create("Adorn3D","Internal/DefaultMeshes/cube.obj")
+        self.SizeExampleAdorn.Material.Wireframe = true
     end
     
     RuntimeService.OnRunning:ConnectOnce(function() Runtime.Backend3D.UnregisterAdorn(self.UUID) end)
@@ -82,6 +85,7 @@ function Light:SetTransform(NewTransform)
 
     if self.BillboardAdorn then
         self.BillboardAdorn.Position = Pos
+        self.SizeExampleAdorn:SetTransform(Transform3D.FromPosition(Pos))
     end
 
     self.Light:setPosition(Pos.X,Pos.Y,Pos.Z) -- im probably just doin some bs

@@ -60,7 +60,7 @@ function Layout:WindowName(Name,Window)
     })
 
     Window.Line = Studio.UI.Components:Object("Square",{
-        Size = Pivot2D.new(1,10,0,2),
+        Size = Pivot2D.new(1,10,0,1),
         BackgroundTransparency = 0,
         Pivot = Vector2.new(0.5,0),
         Position = Pivot2D.FromScale(0.5,1),
