@@ -1,1 +1,1 @@
-MOVED TO src/Studio/UI/Windows/Credits.lua
+MOVED TO src/StudioOld/UI/Windows/Credits.lua
