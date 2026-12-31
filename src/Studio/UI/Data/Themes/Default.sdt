@@ -3,7 +3,9 @@ Description: "The original concept of the new studio UI. New studio UI was inspi
 
 Outline: (#35335C);
 Text: (#FFFFFF);
-BackgroundTop: (#1F192F);
-BackgroundDown: (#0F091F);
-Error: (#FF2172);
+Background: (#0F091F);
+SubBackground: (#2D244C);
+SubDarkBackground: (#1A1236);
+Warn: (#FFE75D);
+Error: (#FF3094);
 Select: (#2E3AC0);

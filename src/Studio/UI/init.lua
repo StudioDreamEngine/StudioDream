@@ -5,7 +5,8 @@ function UI.Setup()
 
     UI.Background = UI.Components.CreateStyle("Square",{
         Size = Pivot2D.FromScale(1,1),
-        Gradient = GradientS,
+        --Gradient = GradientS,
+        BackgroundColor = Color.FromHex("#0F091F"),
         Parent = UI.GetViewportInternal(),
     })
 
@@ -26,14 +27,16 @@ end
 
 function UI.DefineShortcuts()
     UI.CreateStyle = UI.Components.CreateStyle
+    UI.Styles = UI.Components.Styles
 end
 
 function UI.Init()
     UI.Components = require("Studio.UI.Components")
     UI.Windows = require("Studio.UI.Windows")
 
-    UI.DefineShortcuts()
     UI.Components.Init()
+
+    UI.DefineShortcuts()
     UI.Setup()
 
     UI.Windows.Init()
