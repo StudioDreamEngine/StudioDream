@@ -98,13 +98,7 @@ function ScriptUtil.PrintScript(Script,...)
     local Rebuilt = {}
 
     for i,v in pairs({...}) do
-        if type(v) == "table" then
-            local stringfunc = table.getToString(v)
-
-            table.insert(Rebuilt, (stringfunc and stringfunc or table.format)(v))
-        else
             table.insert(Rebuilt,tostring(v))
-        end
     end
 
     local text = tostring(table.concat(Rebuilt,", "))
