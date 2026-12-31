@@ -27,7 +27,7 @@ end
 
 function UI.DefineShortcuts()
     UI.CreateStyle = UI.Components.CreateStyle
-    UI.Styles = UI.Components.Styles
+    UI.Presets = UI.Components.Presets
 end
 
 function UI.Init()

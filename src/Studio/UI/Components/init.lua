@@ -8,7 +8,7 @@ function Components.CreateStyle(Type, Properties, Style)
 end
 
 function Components.Init()
-    Components.Styles = require("Studio.UI.Components.Styles")
+    Components.Presets = require("Studio.UI.Components.Presets")
 end
 
 function Components.Update(dt)
