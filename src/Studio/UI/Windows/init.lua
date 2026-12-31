@@ -9,7 +9,7 @@ function Windows.CreateWindow(Configurations)
 
     Configurations = Configurations or {}
 
-    Window.Preset = Studio.UI.Components:Window()
+    Window.Component = Studio.UI.Components:Window()
 
     return Window
 end

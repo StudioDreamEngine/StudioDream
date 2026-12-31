@@ -1,3 +1,4 @@
+-- General layout related components
 local Layout = {}
 
 function Layout:CreateWindow()
@@ -18,10 +19,9 @@ function Layout:CreateWindow()
     Window.Container = Studio.UI.Components:Object("Square",{
         Size = Pivot2D.FromScale(1,1),
         CornerRadius = Corners.new(2,2,2,2),
-        BackgroundTransparency = 0,
-        BackgroundColor = Color.FromHex("#0F091F"),
+        BackgroundColor = "Background",
         OutlineSize = 1,
-        OutlineColor = Color.FromHex("#35335C"),
+        OutlineColor = "Outline",
         Parent = Window.Base,
     })
 

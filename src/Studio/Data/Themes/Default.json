@@ -1,0 +1,15 @@
+{
+    "Name": "Newer Concept",
+    "Description": "The original concept of the new studio UI. New studio UI was inspired on VisualStudio Code UI and Blender UI.",
+    "Palette": {
+        "Outline": "#35335C",
+        "Text": "#FFFFFF",
+        "Background": "#0F091F",
+        "Primary": "#2D244C",
+        "Secondary": "#1A1236",
+        "Warning": "#FFE75D",
+        "Error": "#FF3094",
+        "SelectionColor": "#2E3AC0",
+        "UseStudioFont": true
+    }
+}

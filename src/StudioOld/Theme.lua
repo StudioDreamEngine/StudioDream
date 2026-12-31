@@ -22,7 +22,6 @@ local ThemesIn = {
         SecondaryOutline = Color.FromHex("#9090b0"),
 
         Secondary = Color.FromHex("#3B3755"), -- This color is meant to either be for less important stuff or to constrast the primary
-        --Tertiary = Color.FromHex("#13152e"), -- Brighter version of the secondary, meant to distinguish something thats over primary and secondary
         Primary = Color.FromHex("#505268"), -- This color is for the main parts, containers and such
     
         Selecting = Color.FromHex("#2821ff"),

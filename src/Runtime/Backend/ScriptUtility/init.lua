@@ -60,11 +60,11 @@ function ScriptUtil.RequestLoad(Script)
     if StartedScripts then ScriptUtil.LoadScript(Script) return end
 
     printVerbose("Queued Script for loading")
-    table.insert(LoadQueued, Script) 
+    LoadQueued[Script.UUID] = Script
 end
 
-function ScriptUtil.RemoveLoad()
-    table.insert(LoadQueued, Script) 
+function ScriptUtil.RemoveLoad(Script)
+    LoadQueued[Script.UUID] = nil
 end
 
 function ScriptUtil.IsRunningScripts()

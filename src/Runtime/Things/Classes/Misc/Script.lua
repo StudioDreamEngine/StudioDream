@@ -10,6 +10,8 @@ function Script:new()
 
     self.Enabled = true
     self.RestartOnEnable = true -- TODO: Add support
+
+    self:SetEnabled(true)
 end
 
 function Script:DefineAPI()
@@ -17,6 +19,11 @@ function Script:DefineAPI()
     self.Proxy.MakeCreatable()
     self.Proxy.Property("boolean Enabled","boolean RestartOnEnable")--, "boolean RestartOnEnable")
     self.Proxy.Group("Script", "Enabled", "RestartOnEnable")--, "RestartOnEnable")
+end
+
+function Script:OnRemove()
+    Script.super.OnRemove(self)
+    ScriptUtil.RemoveLoad(self)
 end
 
 function Script:AttemptLoad()

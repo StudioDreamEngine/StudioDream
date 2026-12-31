@@ -1,12 +1,9 @@
 local UI = {}
 
 function UI.Setup()
-    local GradientS = GradientSequence.NewSequence({GradientSequence.NewKey(1,Color.FromHex("#0F091F")),GradientSequence.NewKey(0,Color.FromHex("#1F192F"))},math.rad(90))
-
     UI.Background = UI.Components:Object("Square",{
         Size = Pivot2D.FromScale(1,1),
-        --Gradient = GradientS,
-        BackgroundColor = Color.FromHex("#0F091F"),
+        Gradient = "BackGradient",
         Parent = UI.GetViewportInternal(),
     })
 
@@ -25,10 +22,12 @@ function UI.Setup()
     })
 end
 
-function UI.DefineShortcuts()
-end
+function UI.DefineShortcuts() end
 
 function UI.Init()
+    UI.ThemeManager = require("Studio.UI.ThemeManager")
+    UI.ThemeManager.Init()
+
     UI.Components = require("Studio.UI.Components")
     UI.Windows = require("Studio.UI.Windows")
 

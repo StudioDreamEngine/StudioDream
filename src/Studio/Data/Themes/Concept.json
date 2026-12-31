@@ -1,0 +1,15 @@
+{
+    "Name": "Concept",
+    "Description": "A theme loosely based off the old concept ui",
+    "Palette": {
+        "Outline": "#322F4A",
+        "Background": "#9090b0",
+        "Secondary": "#3B3755",
+        "Primary": "#505268",
+        "SelectionColor": "#2821ff",
+        "Text": "#ffffff",
+        "Warning": "#FFE75D",
+        "Error":  "#ff3333",
+        "UseStudioFont": true
+    }
+}
