@@ -38,7 +38,15 @@ function LayoutManager:NewDock()
             Window.Parent = self
         end
 
-        table.insert(self.Children, {
+        local InsertAt = 0
+
+        for i, v in pairs(Dock.Children) do
+            if v.End > End then break end
+
+            InsertAt = i+1
+        end
+
+        table.insert(self.Children, InsertAt, {
             Object = Window,
             End = End
         })
