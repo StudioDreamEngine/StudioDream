@@ -25,9 +25,9 @@ function Windows.Init()
     Dock:Add(Window1, 0.5)
     Dock:Add(Window4, 1)
 
-    MainDock:Add(Dock, 0.2)
-    MainDock:Add(Window2, 0.8)
-    MainDock:Add(Window3, 1)
+    MainDock:Add(Window2, 0.2)
+    MainDock:Add(Window3, 0.8)
+    MainDock:Add(Dock, 1)
 
     Studio.UI:UpdateLayout()
 end

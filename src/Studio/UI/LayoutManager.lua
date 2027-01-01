@@ -68,7 +68,7 @@ function LayoutManager:NewDock()
             local Window = Window.Object
 
             local Size = self.Size * (OpposingAxis + ((End - PreviousEnd) * Axis))
-            local Position = self.Size * (PreviousEnd * Axis)
+            local Position = self.Position + self.Size * (PreviousEnd * Axis)
 
             if Window.Type == "Dock" then
                 Window.Size = Size
