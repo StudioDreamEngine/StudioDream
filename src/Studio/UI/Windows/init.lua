@@ -1,6 +1,49 @@
 local Windows = {}
 local WindowHandles = {}
 
+function Windows.GetDockFilter(Dock, SaveObject, Table)
+    local Filtered = Table or {}
+
+    for _, v in pairs(Dock.Children) do
+        local Object = SaveObject and v.Object or nil
+        local HasChildren = v.Object.Type=="Dock" and {} or nil
+        local Child = {
+            End = v.End,
+            Object = Object,
+            Child = HasChildren
+        }
+        
+        table.insert(Filtered, Child)
+
+        if HasChildren then
+            Windows.GetDockFilter(v.Object, SaveObject, Child.Child)
+        end
+    end
+
+    return Filtered
+end
+
+function Windows.SetByDockData(Table, Dock)
+    local index = -1
+    Dock = Dock or Studio.UI:GetMainDock()
+    for i, v in ipairs(Table) do
+        index += 1
+        local Child = Dock.Children[index]
+        Child.End = v.End
+
+        if v.Child and Child.Object.Type == "Dock" then
+            Windows.SetByDockData(v.Child, Child.Object)
+            Child.Object:Update()
+        end
+    end
+    Studio.UI:GetMainDock():Update()
+end
+
+function Windows.GetDockData()
+    return Windows.GetDockFilter(Studio.UI:GetMainDock(), false)
+    --Windows.SetByDockData(Filtered, Studio.UI:GetMainDock())
+end
+
 function Windows.Init()
     local MainDock = Studio.UI:GetMainDock()
 
@@ -26,12 +69,14 @@ function Windows.Init()
     DockViewport:Add(ToolBar,0.05)
     DockViewport:Add(Viewport,1)
 
-    DockMain:Add(Plugins,0.1)
+    DockMain:Add(Plugins,0.9)
     DockMain:Add(DockViewport,0.8)
     DockMain:Add(Debug,1)
 
     MainDock:Add(DockMain, 0.85)
     MainDock:Add(DockInspectors, 1)
+
+    Studio.Data.Misc.Docking:AssingSavedDockData(Windows.GetDockData())
 end
 
 function Windows.GetHandle(Namespace)

@@ -8,6 +8,9 @@ function Data.Init()
     
     Data.Manager = require("Studio.Data.Manager")
 
+    Data.Misc = require("Studio.Data.Misc")
+    Data.Misc.Init()
+
     Studio.DataManager = Data.Manager
     Studio.Configuration = Data.Configuration
 end

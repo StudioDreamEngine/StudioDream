@@ -3,7 +3,9 @@ local Settings = {}
 
 local DefaultSettings = {
     CodeEditor = nil,
+
     ProjectHistory = {},
+    MiscSaving = {},
     
     Version = 3,
     SFXEnabled = true,
