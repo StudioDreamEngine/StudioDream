@@ -4,4 +4,25 @@ we can probably allow for some kind of recursive docking
 docks can contain docks
 
 and for every dock, it has the docking direction
-for windows tho, thats a bit more confusing...
+then every window in the dock gets a start and end reference
+
+sorta like this:
+Windows: [
+    {
+        Window = "Explorer",
+        End = 2 -- this would place it between one and two, making it fill up the first third
+    },
+    {
+        Window = "Viewport",
+        End = 3, -- Any number outside will be assumed to be one
+    }
+    
+]
+
+Layout: {
+    Direction = "Vertical",
+    Positions = {
+        0.3,
+        0.9,
+    }
+}

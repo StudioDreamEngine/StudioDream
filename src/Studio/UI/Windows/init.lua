@@ -17,6 +17,11 @@ function Windows.CreateWindow(Configurations)
         Studio.UI.Components:WindowName(Configurations.Name,Window.Component)
     end
 
+    function Window:SetTransform(Position, Size)
+        Window.Component.Base:SetPosition(Pivot2D.FromOffset(Position))
+        Window.Component.Base:SetSize(Pivot2D.FromOffset(Size))
+    end
+
     return Window
 end
 

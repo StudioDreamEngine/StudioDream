@@ -46,6 +46,10 @@ function Methods:Unit()
     return Vector2.new(self.X/Methods:Magnitude(),self.Y/Methods:Magnitude())
 end
 
+function Methods:Opposing()
+    return Vector2.one - self
+end
+
 -- Return the sum of all axises, useful for getting the value of one axis if all other axises should be zero
 function Methods:Axis()
     return (self.X + self.Y)

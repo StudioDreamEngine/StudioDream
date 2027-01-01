@@ -36,6 +36,9 @@ function UI.Init()
     UI.DefineShortcuts()
     UI.Setup()
 
+    UI.LayoutManager = require("Studio.UI.LayoutManager")
+    UI.LayoutManager.Init(UI.MainContainer)
+
     UI.Windows.Init()
 end
 
