@@ -52,6 +52,8 @@ function LayoutManager:NewDock()
         })
 
         self:Update()
+
+        return #self.Children
     end
     
     function Dock:Remove(ID)
