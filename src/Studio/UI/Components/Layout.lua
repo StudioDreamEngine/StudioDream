@@ -67,7 +67,7 @@ function Layout:WindowName(Name,Window)
         BackgroundColor = Color.FromHex("#35335C"),
         Parent = Window.Name,
     })
-
+    
     Window.Container:SetSize(Pivot2D.new(1,0,1,-25))
 end
 

@@ -42,10 +42,18 @@ function LayoutManager:NewDock()
             Object = Window,
             End = End
         })
+
+        self:Update()
     end
     
     function Dock:Remove(ID)
         table.remove(self.Children, ID)
+        self:Update()
+    end
+
+    function Dock:Clear()
+        self.Children = {}
+        self:Update()
     end
 
     function Dock:Update()
