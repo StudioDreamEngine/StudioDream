@@ -1,11 +1,8 @@
 Studio = {}
 
 function Studio.Init()
-    Studio.DataManager = require("Studio.DataManager")
-    Studio.DataManager.Init()
-
-    Studio.SettingsManager = require("Studio.SettingsManager")
-    Studio.SettingsManager.Init()
+    Studio.Data = require("Studio.Data")
+    Studio.Data.Init()
 
     Studio.UI = require("Studio.UI")
     Studio.UI.Init()

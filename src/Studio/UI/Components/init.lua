@@ -20,8 +20,7 @@ end
 function Components.Init()
     local Layout = require("Studio.UI.Components.Layout") -- TODO: Component merge system of some kind?
 
-    Components.Window = Layout.CreateWindow
-    Components.WindowName = Layout.WindowName
+    Studio.Data.Unpack:UnpackService(Components,Layout) -- Will Unpack: Window, WindowName
 end
 
 function Components.Update(dt)

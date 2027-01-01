@@ -1,7 +1,7 @@
 -- General layout related components
 local Layout = {}
 
-function Layout:CreateWindow()
+function Layout:Window()
     local Window = {}
 
     Window.Base = Studio.UI.Components:Object("Square",{
