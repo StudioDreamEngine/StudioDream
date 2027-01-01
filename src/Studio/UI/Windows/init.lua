@@ -76,6 +76,7 @@ function Windows.Init()
     MainDock:Add(DockMain, 0.85)
     MainDock:Add(DockInspectors, 1)
 
+    Studio.UI:UpdateLayout() -- hack
     Studio.Data.Misc.Docking:AssingSavedDockData(Windows.GetDockData())
 end
 
