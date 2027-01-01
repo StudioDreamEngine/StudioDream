@@ -19,6 +19,8 @@ function LayoutManager:UpdateLayoutNow()
     LayoutManager.MainDock:Update()
 end
 
+local LastestID = 0
+
 function LayoutManager:NewDock()
     local Dock = {}
 
@@ -40,6 +42,8 @@ function LayoutManager:NewDock()
 
         local InsertAt = 0
 
+        LastestID += 1
+
         for i, v in pairs(Dock.Children) do
             if v.End > End then break end
 
@@ -48,16 +52,22 @@ function LayoutManager:NewDock()
 
         table.insert(self.Children, InsertAt, {
             Object = Window,
-            End = End
+            End = End,
+            ID = LastestID
         })
 
         self:Update()
 
-        return #self.Children
+        return LastestID
     end
     
     function Dock:Remove(ID)
-        table.remove(self.Children, ID)
+        for i, v in pairs(self.Children) do
+            if v.ID == ID then
+                table.remove(self.Children, ID)
+            end
+        end
+
         self:Update()
     end
 
