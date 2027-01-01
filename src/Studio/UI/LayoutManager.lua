@@ -1,15 +1,22 @@
 -- Handle the docking layout of all windows
 local LayoutManager = {}
+local MainContainer
 
----@param MainContainer Square
-function LayoutManager.Init(MainContainer)
+---@param MainContainerIn Square
+function LayoutManager.Init(MainContainerIn)
     -- For creating all window objects, look at Windows/init.lua
     LayoutManager.MainDock = LayoutManager:NewDock()
 
+    MainContainer = MainContainerIn
+
     LayoutManager.SizeChange = MainContainer.PropagatedChange:Connect(function(NewSize)
-        LayoutManager.MainDock.Size = NewSize
-        LayoutManager.MainDock:Update()
+        LayoutManager:UpdateLayoutNow()
     end, "AbsoluteSize")
+end
+
+function LayoutManager:UpdateLayoutNow()
+    LayoutManager.MainDock.Size = MainContainer.AbsoluteSize
+    LayoutManager.MainDock:Update()
 end
 
 function LayoutManager:NewDock()
@@ -27,20 +34,24 @@ function LayoutManager:NewDock()
     Dock.Position = Vector2.zero
 
     function Dock:Add(Window, End)
-        table.insert(Dock.Children, {
+        if Window.Type == "Dock" then
+            Window.Parent = self
+        end
+
+        table.insert(self.Children, {
             Object = Window,
             End = End
         })
     end
     
     function Dock:Remove(ID)
-        table.remove(Dock.Children, ID)
+        table.remove(self.Children, ID)
     end
 
     function Dock:Update()
-        Dock.Layer = (Dock.Parent and Dock.Parent.Layer or 0) + 1
+        self.Layer = (self.Parent and self.Parent.Layer or 0) + 1
         
-        local Axis = (Dock.Direction == Enum.LayoutDirection.Horizontal) and Vector2.xAxis or Vector2.yAxis
+        local Axis = (self.Direction == Enum.LayoutDirection.Horizontal) and Vector2.xAxis or Vector2.yAxis
         local OpposingAxis = Axis:Opposing()
 
         --[[
@@ -49,19 +60,19 @@ function LayoutManager:NewDock()
                 End = 0.5
             }
         ]]
-        for Index, Window in pairs(Dock.Children) do
-            local PreviousEntry = Dock.Children[Index-1]
+        for Index, Window in pairs(self.Children) do
+            local PreviousEntry = self.Children[Index-1]
             
             local End = Window.End
             local PreviousEnd = PreviousEntry and PreviousEntry.End or 0
             local Window = Window.Object
 
-            local Size = Dock.Size * (OpposingAxis + ((End - PreviousEnd) * Axis))
-            local Position = Dock.Size * (End * Axis)
+            local Size = self.Size * (OpposingAxis + ((End - PreviousEnd) * Axis))
+            local Position = self.Size * (PreviousEnd * Axis)
 
             if Window.Type == "Dock" then
-                Dock.Size = Size
-                Dock.Position = Position
+                Window.Size = Size
+                Window.Position = Position
 
                 Window:Update()
             else -- Default window

@@ -22,7 +22,14 @@ function UI.Setup()
     })
 end
 
-function UI.DefineShortcuts() end
+function UI.DefineShortcuts()
+    UI.NewDock = UI.LayoutManager.NewDock
+    UI.UpdateLayout = UI.LayoutManager.UpdateLayoutNow
+end
+
+function UI:GetMainDock()
+    return UI.LayoutManager.MainDock
+end
 
 function UI.Init()
     UI.ThemeManager = require("Studio.UI.ThemeManager")
@@ -33,11 +40,12 @@ function UI.Init()
 
     UI.Components.Init()
 
-    UI.DefineShortcuts()
     UI.Setup()
 
     UI.LayoutManager = require("Studio.UI.LayoutManager")
     UI.LayoutManager.Init(UI.MainContainer)
+
+    UI.DefineShortcuts()
 
     UI.Windows.Init()
 end

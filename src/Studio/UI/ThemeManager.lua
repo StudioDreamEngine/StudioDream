@@ -1,4 +1,5 @@
 local Theme = {}
+local Data = Studio.Data
 
 Theme.Fallback = {
     Name = "Fallback",
@@ -22,7 +23,7 @@ function Theme.Init()
 
     Theme.Changed = Signal:New("ThemeChanged")
     
-    local Themed = Studio.Configuration.Get("Theme")
+    local Themed = Data.Configuration.Get("Theme")
     Theme:SetCurrentTheme(Themed)
 end
 
@@ -59,7 +60,7 @@ function Theme:SetCurrentTheme(NewTheme)
 
     print(self.CurrentTheme)
 
-    self.Config = table.clone(Studio.DataManager.Get("Themes", self.CurrentTheme) or self.Fallback)
+    self.Config = table.clone(Data.Manager.Get("Themes", self.CurrentTheme) or self.Fallback)
 
     self:SetupThemeConfig()
     self.Changed:Invoke()
