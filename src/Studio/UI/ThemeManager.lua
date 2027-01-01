@@ -22,7 +22,7 @@ function Theme.Init()
 
     Theme.Changed = Signal:New("ThemeChanged")
     
-    local Themed = Studio.Data.Settings.Get("Theme")
+    local Themed = Studio.Configuration.Get("Theme")
     Theme:SetCurrentTheme(Themed)
 end
 
@@ -59,7 +59,7 @@ function Theme:SetCurrentTheme(NewTheme)
 
     print(self.CurrentTheme)
 
-    self.Config = table.clone(Studio.Data.Manager.Get("Themes", self.CurrentTheme) or self.Fallback)
+    self.Config = table.clone(Studio.DataManager.Get("Themes", self.CurrentTheme) or self.Fallback)
 
     self:SetupThemeConfig()
     self.Changed:Invoke()

@@ -1,9 +1,7 @@
 local Windows = {}
 
 function Windows.Init()
-    Windows.CreateWindow({
-        Name = "Hello"
-    })
+    
 end
 
 function Windows.CreateWindow(Configurations)

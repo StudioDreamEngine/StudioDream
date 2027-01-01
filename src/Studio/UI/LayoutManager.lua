@@ -3,6 +3,7 @@ local LayoutManager = {}
 
 ---@param MainContainer Square
 function LayoutManager.Init(MainContainer)
+    -- For creating all window objects, look at Windows/init.lua
     LayoutManager.MainDock = LayoutManager:NewDock()
 
     LayoutManager.SizeChange = MainContainer.PropagatedChange:Connect(function(NewSize)
