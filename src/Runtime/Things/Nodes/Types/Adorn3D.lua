@@ -4,6 +4,7 @@ function Adorn:new(Identifier)
     self.Material = Runtime.Things.New("Material")
 
     self.Drawable = Runtime.Backend3D.LoadAdorn(Identifier)
+    self.Material.DepthTest = false
     self.Drawable.material = self.Material
 
     Runtime.Backend3D.RegisterAdorn(self.Drawable, self.Drawable.UUID)

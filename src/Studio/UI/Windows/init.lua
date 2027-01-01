@@ -3,31 +3,51 @@ local Windows = {}
 function Windows.Init()
     local MainDock = Studio.UI:GetMainDock()
 
-    local Window1 = Windows.CreateWindow({
-        Name = "Window 1"
+    local Explorer = Windows.CreateWindow({
+        Name = "Explorer"
     })
 
-    local Window2 = Windows.CreateWindow({
-        Name = "Window 2"
+    local Game = Windows.CreateWindow({
+        Name = "Game"
     })
 
-    local Window3 = Windows.CreateWindow({
-        Name = "Window 3"
+    local ToolBar = Windows.CreateWindow({
+        Name = "ToolBar"
     })
 
-    local Window4 = Windows.CreateWindow({
-        Name = "Window 4"
+    local Plugins = Windows.CreateWindow({
+        Name = "Plugins"
     })
 
-    local Dock = Studio.UI:NewDock()
-    Dock.Direction = Enum.LayoutDirection.Vertical
+    local Inspector = Windows.CreateWindow({
+        Name = "Inspector"
+    })
 
-    Dock:Add(Window1, 0.5)
-    Dock:Add(Window4, 1)
+    local Debug = Windows.CreateWindow({
+        Name = "Debug"
+    })
 
-    MainDock:Add(Window2, 0.2)
-    MainDock:Add(Window3, 0.8)
-    MainDock:Add(Dock, 1)
+    local DockInspectors = Studio.UI:NewDock()
+    DockInspectors.Direction = Enum.LayoutDirection.Vertical
+
+    DockInspectors:Add(Explorer, 0.5)
+    DockInspectors:Add(Inspector, 1)
+
+    local DockMain = Studio.UI:NewDock()
+    DockMain.Direction = Enum.LayoutDirection.Vertical
+
+    local DockViewport = Studio.UI:NewDock()
+    DockViewport.Direction = Enum.LayoutDirection.Horizontal
+
+    DockViewport:Add(ToolBar,0.05)
+    DockViewport:Add(Game,1)
+
+    DockMain:Add(Plugins,0.1)
+    DockMain:Add(DockViewport,0.8)
+    DockMain:Add(Debug,1)
+
+    MainDock:Add(DockMain, 0.85)
+    MainDock:Add(DockInspectors, 1)
 
     Studio.UI:UpdateLayout()
 end
