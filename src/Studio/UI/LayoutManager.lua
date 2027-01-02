@@ -48,7 +48,7 @@ function LayoutManager:LoadFromTable(Table, Dock)
         self:LoadFromTable(v.Children, Object)
     end
 
-    self.MainDock:Update()
+    self:UpdateLayoutNow()
 end
 
 local function GetDockImpl(Dock, Table)
