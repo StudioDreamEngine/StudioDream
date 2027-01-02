@@ -21,11 +21,13 @@ function DataManager.Get(Namespace, Name)
     AsBuiltin = love.filesystem.read(AsBuiltin)
     AsCustom = love.filesystem.read(AsCustom)
 
-    return AttemptDecode(AsBuiltin or AsCustom)
+    return AttemptDecode(AsCustom or AsBuiltin)
 end
 
 function DataManager.Save(Namespace, Name, Table)
     local _, AsCustom = BuildPaths(Namespace, Name)
+
+    love.filesystem.createDirectory(CUSTOM..Namespace)
 
     love.filesystem.write(AsCustom, JSON.encode(Table))
 end

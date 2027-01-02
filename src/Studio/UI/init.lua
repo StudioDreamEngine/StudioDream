@@ -27,6 +27,10 @@ function UI.DefineShortcuts()
     UI.UpdateLayout = UI.LayoutManager.UpdateLayoutNow
 end
 
+function UI:GetWindowHandle(Namespace)
+    return UI.Windows.GetHandle(Namespace)
+end
+
 function UI:GetMainDock()
     return UI.LayoutManager.MainDock
 end

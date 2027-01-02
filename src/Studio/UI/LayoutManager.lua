@@ -19,6 +19,66 @@ function LayoutManager:UpdateLayoutNow()
     LayoutManager.MainDock:Update()
 end
 
+function LayoutManager:LoadLayout(Name)
+    local Table = Studio.DataManager.Get("Layouts", Name)
+
+    if (not Table) then
+        warn("Failed to load studio layout!")
+    end
+
+    LayoutManager:LoadFromTable(Table)
+end
+
+function LayoutManager:LoadFromTable(Table, Dock)
+    Dock = Dock or self.MainDock
+
+    for _, v in ipairs(Table) do
+        local Object
+        local IsDock = (v.Type == "Dock")
+
+        if IsDock then
+            Object = self:NewDock()
+            Object.Direction = v.Direction
+        else
+            Object = Studio.UI:GetWindowHandle(v.Namespace)
+        end
+
+        Dock:Add(Object, v.End)
+
+        self:LoadFromTable(v.Children, Object)
+    end
+
+    self.MainDock:Update()
+end
+
+local function GetDockImpl(Dock, Table)
+    local Filtered = Table or {}
+
+    for _, v in pairs(Dock.Children) do
+        local IsDock = (v.Object.Type == "Dock")
+
+        local Child = {
+            End = v.End,
+            Type = IsDock and "Dock" or "Window",
+            Namespace = v.Object.Namespace,
+            Direction = v.Direction,
+            Children = {}
+        }
+        
+        table.insert(Filtered, Child)
+
+        if IsDock then
+            GetDockImpl(v.Object, Child.Children)
+        end
+    end
+
+    return Filtered
+end
+
+function LayoutManager:GetLayoutTable(Dock)
+    return GetDockImpl(Dock or self.MainDock)
+end
+
 local LastestID = 0
 
 function LayoutManager:NewDock()

@@ -1,0 +1,59 @@
+[
+    {
+        "Type": "Dock",
+        "Direction": "Vertical",
+        "Children": [
+            {
+                "Type": "Dock",
+                "Direction": "Horizontal",
+                "Children": [
+                    {
+                        "Type": "Window",
+                        "Namespace": "ToolBar",
+                        "Children": [],
+                        "End": 0.05
+                    },
+                    {
+                        "Type": "Window",
+                        "Namespace": "Viewport",
+                        "Children": [],
+                        "End": 1
+                    }
+                ],
+                "End": 0.8
+            },
+            {
+                "Type": "Window",
+                "Namespace": "Plugins",
+                "Children": [],
+                "End": 0.1
+            },
+            {
+                "Type": "Window",
+                "Namespace": "Debug",
+                "Children": [],
+                "End": 1
+            }
+        ],
+        "End": 0.85
+    },
+    {
+        "Type": "Dock",
+        "Direction": "Vertical",
+        "Children": [
+            {
+                "Type": "Window",
+                "Namespace": "TestWindow",
+                "Children": [],
+                "End": 0.5
+            },
+            {
+                "Type": "Window",
+                "Namespace": "Inspector",
+                "Children": [],
+                "End": 1
+            }
+        ],
+        "End": 1
+    }
+]
